@@ -506,6 +506,8 @@ window.YVY = {
     // See OPEN_ITEMS.md for the release calendar.
     { title: "Egg Catch", type: "silly", date: "2026-11-18", play: "arcade/egg-catch/", icon: "chicken",
       blurb: "Riot and Beyonce are laying eggs from the coop roof. Catch them in your basket before they crack!" },
+    { title: "Bojjii's Pancake Catch", type: "silly", date: "2026-12-18", play: "arcade/pancake-catch/", icon: "pancakes",
+      blurb: "Tiny holiday pancakes are flying off the pan! Jump for them as Bojjii before Peaches gets them. (No chocolate chips for dogs!)" },
     { title: "??? Mystery Game ???", type: "mystery", date: "2026-10-18", url: "", thumb: "",
       blurb: "Something is sprouting... and it's a secret. Check back soon!" },
   ],

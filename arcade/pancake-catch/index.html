@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bojjii's Pancake Catch ★ YvyGrounds Arcade</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥞</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chewy&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../arcade.css">
+  <style>
+    /* The bottom corners belong to the touch buttons, so sound and pause live up top */
+    .mute, .pause { bottom: auto; top: calc(8.5cqw + 2px); width: max(5.4cqw, 30px); height: max(5.4cqw, 30px); padding: 0; font-size: max(2.4cqw, 13px); }
+    .pause {
+      position: absolute; right: calc(max(5.4cqw, 30px) + 14px);
+      border: 3px solid #2b1a52; border-radius: 50%; background: #fff8e4; color: #2b1a52; line-height: 1; cursor: pointer;
+    }
+    .pause[hidden] { display: none; }
+    .pause:focus-visible { outline: 3px dashed #ff8a1e; outline-offset: 2px; }
+
+    /* Touch controls (only shown on touch screens, while playing) */
+    .pad { position: absolute; left: 0; right: 0; bottom: 1.2cqw; display: flex; justify-content: space-between; padding: 0 1.6cqw; pointer-events: none; }
+    .pad[hidden] { display: none; }
+    .pad-move { display: flex; gap: 1cqw; pointer-events: auto; touch-action: none; }
+    .pad button {
+      width: 14cqw; height: 12cqw; padding: 0; pointer-events: auto;
+      border: .6cqw solid #2b1a52; border-radius: 3cqw;
+      background: rgba(255, 248, 228, .82); color: #2b1a52;
+      font: 3.6cqw/1 "Press Start 2P", monospace;
+      touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+      cursor: pointer;
+    }
+    .pad button.jump { width: 26cqw; background: rgba(255, 210, 63, .9); font-size: 3.2cqw; }
+    .pad button.is-down { background: #ff8cc6; transform: translateY(.4cqw); }
+  </style>
+</head>
+<body>
+  <p class="arcade-back"><a href="../../#games">« Back to YvyGrounds</a></p>
+  <h1 class="arcade-title">Bojjii's Pancake Catch</h1>
+
+  <div class="stage">
+    <canvas id="game" width="960" height="720" tabindex="0"
+      aria-label="Bojjii's Pancake Catch. Holiday pancakes flip off the pan. Run and jump as Bojjii to snap up the tiny ones. Higher catches are worth more. Leave the big chocolate chip pancakes for the people. Peaches eats whatever lands on the floor, and five stolen pancakes end the game."></canvas>
+    <!-- Menus sit at the bottom of the title and results panels (positions match the canvas layout) -->
+    <div class="arcade-menu" id="menu" style="top: 85%; bottom: auto;">
+      <button type="button" id="start">🥞 Start!</button>
+    </div>
+    <div class="arcade-menu" id="overMenu" style="top: 83%; bottom: auto;" hidden>
+      <button type="button" id="again">🐕 Play again!</button>
+    </div>
+    <div class="pad" id="pad" hidden>
+      <div class="pad-move" id="padMove">
+        <button type="button" data-dir="left" aria-label="Run left">◀</button>
+        <button type="button" data-dir="right" aria-label="Run right">▶</button>
+      </div>
+      <button type="button" class="jump" id="padJump">JUMP</button>
+    </div>
+    <button class="pause" id="pause" type="button" aria-label="Pause" hidden>⏸</button>
+    <button class="mute" id="mute" type="button" aria-pressed="false" aria-label="Mute sound">🔊</button>
+  </div>
+
+  <p class="arcade-help">Tiny holiday pancakes are flying off the pan! Run with <kbd>←</kbd> <kbd>→</kbd> or <kbd>A</kbd> <kbd>D</kbd> and jump with <kbd>Space</kbd>, <kbd>↑</kbd> or <kbd>W</kbd> (hold it to jump higher). On a phone, use the buttons on the screen. The higher Bojjii catches a pancake, the more points. Let the big chocolate chip ones go by: chocolate isn't for dogs! Star pancakes win one back from Peaches, and the reindeer antlers give Bojjii a super jump. Anything on the floor is a race with Peaches, and when she's eaten five, it's over. <kbd>P</kbd> pauses, <kbd>M</kbd> mutes.</p>
+
+  <script src="game.js?v=2026-11-29b"></script>
+</body>
+</html>

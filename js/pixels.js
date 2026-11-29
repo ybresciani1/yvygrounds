@@ -105,6 +105,24 @@ window.Pixel = (function () {
         "..PPPPPP..",
       ],
     },
+    pancakes: { // Bojjii's Pancake Catch: a stack with butter and syrup
+      colors: { K: "#2b1a52", Y: "#fff2a8", S: "#a8562a", L: "#f3cf8a", P: "#d88f3e", W: "#ffffff", D: "#b9a8d8" },
+      grid: [
+        ".....YYY.....",
+        "...KKYYYKK...",
+        "..KSSSSSSSK..",
+        ".KPPSSPPSPPK.",
+        ".KLLSLLLSLLK.",
+        "..KKKKKKKKK..",
+        ".KPPPPPPPPPK.",
+        ".KLLLLLLLLLK.",
+        "..KKKKKKKKK..",
+        ".KPPPPPPPPPK.",
+        "KWLLLLLLLLLWK",
+        ".KDDDDDDDDDK.",
+        "..KKKKKKKKK..",
+      ],
+    },
     glove: { // Street Fluffers: a pink boxing glove wearing the Critter of the Month Crown
       colors: { K: "#2b1a52", Y: "#ffd23f", R: "#ff4d6d", P: "#ff6fa8", H: "#ffc2df", W: "#ffffff", D: "#c9579a" },
       grid: [
