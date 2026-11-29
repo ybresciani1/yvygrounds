@@ -638,7 +638,7 @@ window.YVY = {
         "Pick the language when a game starts and stick with it.",
       ],
       tools: ["React", "TypeScript", "Vite", "HTML canvas", "Drawings made in code", "Web Audio synth sounds", "Vercel"],
-      stats: [["🛠️", "commits", "292"], ["🕵️", "possible culprits", "71"], ["🏡", "places", "49"], ["🔍", "clue trails", "17"], ["📄", "lines of code", "~55k"], ["🗣️", "languages", "EN · ES"]],
+      stats: [["🛠️", "commits", "292"], ["🕵️", "possible culprits", "71"], ["🏡", "places", "49"], ["🔍", "clue trails", "17"], ["🎵", "music tracks", "8"], ["📄", "lines of code", "~55k"], ["🗣️", "languages", "EN · ES"]],
     },
   },
 
