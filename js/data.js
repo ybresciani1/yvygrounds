@@ -590,7 +590,7 @@ window.YVY = {
     },
     "Tomato Tussle": {
       made: "Oct 2026", status: "arcade game #1",
-      idea: "A 45-second garden defense: squirrels, crows and raccoons raid the beds, and you splat them with tomatoes to build combos up to ×4. Splat Riot or Beyonce and it's game over.",
+      idea: "A 45-second garden defense: squirrels, crows and raccoons raid the beds, and you splat them with tomatoes to build combos up to ×4. Splat Riot or Beyonce and you lose 20 points and your combo.",
       wrong: ["Tosses felt laggy: every tap waited for a 150 ms tomato flight before the splat. Now the splat happens right on the tap."],
       learned: ["Game feel is all about instant feedback: sound and splash the moment you tap."],
       tools: ["JavaScript (no libraries)", "HTML canvas", "Web Audio synth sounds", "Pixel art in code"],
@@ -621,10 +621,24 @@ window.YVY = {
       stats: [["🐾", "critters", "7"], ["✨", "special moves", "14"], ["💬", "matchup lines", "84"], ["📄", "lines of code", "~3,200"]],
     },
     "Who is my wife cheating with!?": {
-      status: "made with ALCaline",
-      idea: "A crime of passion, investigated entirely in MS Paint, in English or Español.",
-      tools: ["React", "Vite", "Canvas drawings", "Bilingual text"],
-      stats: [["🗣️", "lines of text", "~1,090 × 2"], ["🎵", "music tracks", "8"]],
+      made: "Sep – Oct 2026", status: "made with ALCaline",
+      idea: "A crime of passion, investigated entirely in MS Paint. Your wife has been texting somebody called Smoothie Boo, and it's somebody different every game: 71 people in town could be the one. Follow them around, collect smudged clues, fill up your notebook, and still get the chores done and be home for dinner so she doesn't notice. The whole game plays in English or Español.",
+      wrong: [
+        "It started as one 1,254-line web page. The very next day it got rebuilt into proper pieces.",
+        "Switching languages in the middle of a game put a Spanish menu on top of an English notebook, and some sentences came out half and half. Now every save remembers its language.",
+        "On fast 144 Hz screens, the whole town ran more than twice as fast.",
+        "One trail of clues gave away the answer on day three, with nothing left to solve.",
+        "Two sets of townspeople shared ID numbers, so Aspen showed up as Bert. Houses by the creek could also leave you stuck in the water.",
+        "The new volume knob started at zero, so first-time players got total silence.",
+      ],
+      learned: [
+        "Let the computer play it: 20,000 pretend games showed which clues came up too often, too rarely, or gave too much away.",
+        "A fair mystery never names anybody. Each clue just rules some people out, and the last one standing is your answer.",
+        "Run the game on real time, not on how fast the screen draws.",
+        "Pick the language when a game starts and stick with it.",
+      ],
+      tools: ["React", "TypeScript", "Vite", "HTML canvas", "Drawings made in code", "Web Audio synth sounds", "Vercel"],
+      stats: [["🛠️", "commits", "292"], ["🕵️", "possible culprits", "71"], ["🏡", "places", "49"], ["🔍", "clue trails", "17"], ["📄", "lines of code", "~55k"], ["🗣️", "languages", "EN · ES"]],
     },
   },
 
