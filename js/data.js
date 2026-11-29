@@ -75,6 +75,7 @@ window.YVY = {
     { game: "tomato-tussle", title: "Tomato Tussle", unit: "pts" },
     { game: "bowl-brawl", title: "Bowl Brawl", low: true, unit: "s" },
     { game: "street-fluffers", title: "Street Fluffers", unit: "pts" },
+    { game: "pancake-catch", title: "Pancake Catch", unit: "pts" },   // its tab waits for the game's release date
   ],
 
   // Rabbit & Frog hall of fame: students who finished the game. Yvy adds students (and photos,

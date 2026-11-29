@@ -394,6 +394,12 @@
     pan.kind = null;
     pea.munch = 1e9;
     setState("over");
+    // High scores (arcade/scores.js): after the "Peaches is full!" panel has had a moment
+    if (score > 0 && window.YvyScores) {
+      setTimeout(() => {
+        if (state === "over") YvyScores.show({ game: "pancake-catch", score, onPlayAgain: startGame, onClose: () => canvas.focus({ preventScroll: true }) });
+      }, 1400);
+    }
   }
 
   const progress = () => Math.min(1, elapsed / 120000);
@@ -878,7 +884,7 @@
     panel(22, 40, 276, 192);
     text("Bojjii's", W / 2, 56, { font: "logo", size: 18, color: "#ff8cc6", outline: INK, ow: 4 });
     text("Pancake Catch", W / 2, 78, { font: "logo", size: 32, color: "#ffd23f", outline: INK, ow: 5 });
-    if (best) text(`BEST ${best}`, 290, 50, { size: 5, align: "right", color: "#7d5ad4", outline: false });
+    if (best) text(`BEST ${best}`, 32, 52, { size: 6, align: "left", color: "#7d5ad4", outline: false });
     const rows = [
       [CAKE.tiny[0], "TINY ONES", "+10 TO +30", "#2f8f4e", 1.2],
       [CAKE.star[0], "STAR: ONE BACK FROM PEACHES", "+50", "#c98a00", 0.8],
@@ -888,8 +894,8 @@
     rows.forEach(([img, label, pts, color, s], i) => {
       const y = 102 + i * 17;
       centered(img, 46, y, s);
-      text(label, 64, y, { size: 6, align: "left", color: INK, outline: false });
-      text(pts, 290, y, { size: 6, align: "right", color, outline: false });
+      text(label, 64, y, { size: 7, align: "left", color: INK, outline: false });
+      text(pts, 290, y, { size: 7, align: "right", color, outline: false });
     });
     text("Jump higher for more points!", W / 2 + 18, 170, { size: 6, color: "#7d5ad4", outline: false });
     text("When Peaches eats 5, it's over.", W / 2 + 18, 181, { size: 6, color: "#e8352e", outline: false });
@@ -905,9 +911,9 @@
     if (newBest) {
       if (reduceMotion || Math.floor(now / 300) % 2 === 0) text("NEW BEST!", W / 2, 106, { size: 7, color: "#ff5a3c", outline: false });
     } else text(`BEST ${best}`, W / 2, 106, { size: 7, color: "#7d5ad4", outline: false });
-    text(`CAUGHT ${stats.caught}  SKY SNACKS ${stats.high}`, W / 2, 124, { size: 6, color: INK, outline: false });
-    text(`STARS ${stats.stars}  FLOOR ${stats.floor}  STREAK ${stats.bestStreak}`, W / 2, 137, { size: 6, color: INK, outline: false });
-    text(quip, W / 2, 152, { size: 5, color: "#7d5ad4", outline: false });
+    text(`CAUGHT ${stats.caught}  SKY SNACKS ${stats.high}`, W / 2, 124, { size: 7, color: INK, outline: false });
+    text(`STARS ${stats.stars}  FLOOR ${stats.floor}  STREAK ${stats.bestStreak}`, W / 2, 137, { size: 7, color: INK, outline: false });
+    text(quip, W / 2, 152, { size: 6, color: "#7d5ad4", outline: false });
     text(`RANK: ${rankFor(score).toUpperCase()}`, W / 2, 168, { size: 7, color: "#ff5a3c", outline: false });
     sprite(BOJ.beg, 44, 170);
     sprite(PEA.happy, 244, 194, 1, true);
@@ -932,9 +938,9 @@
     ctx.globalAlpha = 1;
     popups.forEach((p) => {
       ctx.globalAlpha = Math.min(1, 2 - (p.t / 1000) * 2);
-      ctx.font = '7px "Press Start 2P", monospace';
+      ctx.font = '8px "Press Start 2P", monospace';
       const half = ctx.measureText(p.text).width / 2 + 3; // keep text on screen near the edges
-      text(p.text, Math.min(W - half, Math.max(half, p.x)), Math.max(30, p.y - (p.t / 1000) * 16), { size: 7, color: p.color });
+      text(p.text, Math.min(W - half, Math.max(half, p.x)), Math.max(30, p.y - (p.t / 1000) * 16), { size: 8, color: p.color });
     });
     ctx.globalAlpha = 1;
     drawHud();
@@ -964,7 +970,9 @@
   const steering = () => state === "play" || state === "ready";
   function pressJump() { dog.buffer = 120; dog.held = true; }
 
+  const scoresOpen = () => Boolean(window.YvyScores && YvyScores.isOpen());
   function primary() {
+    if (scoresOpen()) return;
     if (state === "title") startGame();
     else if (state === "over" && stateT > 900) startGame();
     else if (state === "paused") resume();
@@ -1020,6 +1028,7 @@
   const JUMP_KEYS = [" ", "arrowup", "w"];
   window.addEventListener("keydown", (e) => {
     if (e.ctrlKey || e.metaKey || e.altKey || e.key === "Tab" || e.key === "Shift") return;
+    if (scoresOpen()) return; // typing initials
     if (e.target.tagName === "BUTTON" && (e.key === " " || e.key === "Enter")) return; // let buttons work
     const key = e.key.toLowerCase();
     let handled = true;

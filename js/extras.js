@@ -302,7 +302,9 @@
 
   /* ---------- Arcade high scores (portal side panel) ---------- */
   function buildHiscores() {
-    const list = D.arcadeScores || [];
+    // A game that's still locked in the portal doesn't get a tab yet
+    const locked = (id) => (D.games || []).some((g) => g.play === `arcade/${id}/` && g.date && new Date(g.date + "T00:00:00") > new Date());
+    const list = (D.arcadeScores || []).filter((g) => !locked(g.game));
     const box = $("#hiscores");
     if (!box || !API || !list.length) return;
     let current = list[0];

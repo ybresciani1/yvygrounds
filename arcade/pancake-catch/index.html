@@ -24,15 +24,27 @@
     .pad[hidden] { display: none; }
     .pad-move { display: flex; gap: 1cqw; pointer-events: auto; touch-action: none; }
     .pad button {
-      width: 14cqw; height: 12cqw; padding: 0; pointer-events: auto;
+      width: 16cqw; height: 13cqw; padding: 0; pointer-events: auto;
       border: .6cqw solid #2b1a52; border-radius: 3cqw;
       background: rgba(255, 248, 228, .82); color: #2b1a52;
       font: 3.6cqw/1 "Press Start 2P", monospace;
       touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
       cursor: pointer;
     }
-    .pad button.jump { width: 26cqw; background: rgba(255, 210, 63, .9); font-size: 3.2cqw; }
+    .pad button.jump { width: 28cqw; background: rgba(255, 210, 63, .9); font-size: 3.2cqw; }
     .pad button.is-down { background: #ff8cc6; transform: translateY(.4cqw); }
+    .mute, .pause, .arcade-menu button { touch-action: manipulation; }
+    .arcade-menu button { font-size: max(2.2cqw, 8px); padding: max(2cqw, 9px) max(2.6cqw, 8px); }
+    .stage { user-select: none; -webkit-user-select: none; }
+    .scores-input { user-select: text; -webkit-user-select: text; }
+
+    /* Phone held sideways: fit the whole game on the screen, buttons and all */
+    @media (orientation: landscape) and (max-height: 600px) {
+      body:not(.embedded) { padding: 6px; }
+      body:not(.embedded) .arcade-title { display: none; }
+      body:not(.embedded) .arcade-back { max-width: none; margin: 0 0 2px; font-size: 11px; }
+      body:not(.embedded) .stage { width: min(100%, 720px, calc((100vh - 44px) * 4 / 3)); width: min(100%, 720px, calc((100svh - 44px) * 4 / 3)); }
+    }
   </style>
 </head>
 <body>
@@ -43,10 +55,10 @@
     <canvas id="game" width="960" height="720" tabindex="0"
       aria-label="Bojjii's Pancake Catch. Holiday pancakes flip off the pan. Run and jump as Bojjii to snap up the tiny ones. Higher catches are worth more. Leave the big chocolate chip pancakes for the people. Peaches eats whatever lands on the floor, and five stolen pancakes end the game."></canvas>
     <!-- Menus sit at the bottom of the title and results panels (positions match the canvas layout) -->
-    <div class="arcade-menu" id="menu" style="top: 85%; bottom: auto;">
+    <div class="arcade-menu" id="menu" style="top: 83%; bottom: auto;">
       <button type="button" id="start">🥞 Start!</button>
     </div>
-    <div class="arcade-menu" id="overMenu" style="top: 83%; bottom: auto;" hidden>
+    <div class="arcade-menu" id="overMenu" style="top: 82%; bottom: auto;" hidden>
       <button type="button" id="again">🐕 Play again!</button>
     </div>
     <div class="pad" id="pad" hidden>
@@ -62,6 +74,7 @@
 
   <p class="arcade-help">Tiny holiday pancakes are flying off the pan! Run with <kbd>←</kbd> <kbd>→</kbd> or <kbd>A</kbd> <kbd>D</kbd> and jump with <kbd>Space</kbd>, <kbd>↑</kbd> or <kbd>W</kbd> (hold it to jump higher). On a phone, use the buttons on the screen. The higher Bojjii catches a pancake, the more points. Let the big chocolate chip ones go by: chocolate isn't for dogs! Star pancakes win one back from Peaches, and the reindeer antlers give Bojjii a super jump. Anything on the floor is a race with Peaches, and when she's eaten five, it's over. <kbd>P</kbd> pauses, <kbd>M</kbd> mutes.</p>
 
-  <script src="game.js?v=2026-11-29b"></script>
+  <script src="../scores.js"></script>
+  <script src="game.js?v=2026-11-29d"></script>
 </body>
 </html>
