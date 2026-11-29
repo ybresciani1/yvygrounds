@@ -76,6 +76,7 @@ window.YVY = {
     { game: "bowl-brawl", title: "Bowl Brawl", low: true, unit: "s" },
     { game: "street-fluffers", title: "Street Fluffers", unit: "pts" },
     { game: "pancake-catch", title: "Pancake Catch", unit: "pts" },   // its tab waits for the game's release date
+    { game: "handstand-hero", title: "Handstand Hero", unit: "pts" },
   ],
 
   // Rabbit & Frog hall of fame: students who finished the game. Yvy adds students (and photos,
@@ -509,6 +510,8 @@ window.YVY = {
       blurb: "Riot and Beyonce are laying eggs from the coop roof. Catch them in your basket before they crack!" },
     { title: "Bojjii's Pancake Catch", type: "silly", date: "2026-12-18", play: "arcade/pancake-catch/", icon: "pancakes",
       blurb: "Tiny holiday pancakes are flying off the pan! Jump for them as Bojjii before Peaches gets them. (No chocolate chips for dogs!)" },
+    { title: "Handstand Hero", type: "silly", date: "2027-01-18", play: "arcade/handstand-hero/", icon: "handstand",
+      blurb: "New year, new resolution: hold Yvy's handstand longer than one hiccup. The chickens would like to help." },
     { title: "??? Mystery Game ???", type: "mystery", date: "2026-10-18", url: "", thumb: "",
       blurb: "Something is sprouting... and it's a secret. Check back soon!" },
   ],

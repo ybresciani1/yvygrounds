@@ -123,6 +123,27 @@ window.Pixel = (function () {
         "..KKKKKKKKK..",
       ],
     },
+    handstand: { // Handstand Hero: Yvy upside down, with a chicken on her feet
+      colors: { K: "#2b1a52", C: "#fbeed6", L: "#c99a62", Y: "#ffb62e", F: "#f2c09c", B: "#7c62d8", P: "#ff6fae", H: "#3a2319", M: "#3fb8b0" },
+      grid: [
+        "....CC.......",
+        "...CCCC..L...",
+        "..YYCCCCLL...",
+        "....CLCLCC...",
+        ".....CCCC....",
+        ".....Y.Y.....",
+        "....KFKFK....",
+        "....KBKBK....",
+        "....KBKBK....",
+        "....KBBBK....",
+        "....KPPPK....",
+        "...KFPPPFK...",
+        "..KFKFFFKFK..",
+        "..KFHFFFHFK..",
+        ".KFKHHHHHKFK.",
+        "MMMMMMMMMMMMM",
+      ],
+    },
     glove: { // Street Fluffers: a pink boxing glove wearing the Critter of the Month Crown
       colors: { K: "#2b1a52", Y: "#ffd23f", R: "#ff4d6d", P: "#ff6fa8", H: "#ffc2df", W: "#ffffff", D: "#c9579a" },
       grid: [
