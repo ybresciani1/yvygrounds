@@ -65,6 +65,8 @@ window.YVY = {
     { game: "Tijuana Estuary Explorer", title: "Theme Music", src: "https://tijuana-estuary-game.vercel.app/Sound/Theme%20Music.mp3" },
     { game: "Tijuana Estuary Explorer", title: "Battle Music 1", src: "https://tijuana-estuary-game.vercel.app/Sound/Battle/Battle%20Music/Battle%20Music%201.mp3" },
     { game: "Tijuana Estuary Explorer", title: "Battle Music 2", src: "https://tijuana-estuary-game.vercel.app/Sound/Battle/Battle%20Music/Battle%20Music%202.mp3" },
+    // This address has a code in it that changes if the game's song file is swapped; update it here if so
+    { game: "Who is my wife cheating with!?", title: "Main Theme", src: "https://who-is-my-wife-cheating-with.vercel.app/assets/Main%20theme-Da0oAnXs.mp3" },
   ],
 
   // Arcade leaderboards shown in the portal's "High Scores" box (scores live in the API).
