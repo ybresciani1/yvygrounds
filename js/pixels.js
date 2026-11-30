@@ -191,6 +191,23 @@ window.Pixel = (function () {
         ".CCCCCCCCC.O.",
       ],
     },
+    paddle: { // Paddleboard Panic: Yvy on a board, with the sun and a paddle
+      colors: { K: "#2b1a52", H: "#3a2319", S: "#f2c09c", P: "#ff6fae", U: "#7c62d8", Y: "#ffd23f", T: "#3fd0c4", D: "#1f8a8a", W: "#ffffff", B: "#4aaede", L: "#bfe6ff" },
+      grid: [
+        ".......HHH...",
+        "......HHSSY..",
+        ".....HHKKKY..",
+        "....H..SSSY..",
+        "......PPPUY..",
+        "......PPPUUS.",
+        "......WWW.Y..",
+        "......UUU.Y..",
+        "......S.S.Y..",
+        "......S.S.D..",
+        "TTTTTTTTTTTTT",
+        "BLBBBLLBBBLBB",
+      ],
+    },
     handstand: { // Handstand Hero: Yvy upside down, with a chicken on her feet
       colors: { K: "#2b1a52", C: "#fbeed6", L: "#c99a62", Y: "#ffb62e", F: "#f2c09c", B: "#7c62d8", P: "#ff6fae", H: "#3a2319", M: "#3fb8b0" },
       grid: [

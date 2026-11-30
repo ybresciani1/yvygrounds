@@ -81,6 +81,7 @@ window.YVY = {
     { game: "watering-can-dash", title: "Watering Can Dash", unit: "pts" },
     { game: "compost-stacker", title: "Compost Stacker", unit: "pts" },
     { game: "coop-roundup", title: "Coop Roundup", unit: "pts" },
+    { game: "paddleboard-panic", title: "Paddleboard Panic", unit: "pts" },
   ],
 
   // Rabbit & Frog hall of fame: students who finished the game. Yvy adds students (and photos,
@@ -524,6 +525,8 @@ window.YVY = {
       blurb: "Happy Earth Day! Stack greens on browns to cook up compost, keep the pile hot, and feed Wallace the worm. No plastic, please." },
     { title: "Coop Roundup", type: "silly", date: "2027-05-18", play: "arcade/coop-roundup/", icon: "coop",
       blurb: "It's bedtime, and nobody told the chickens. Herd the flock into the coop as Bojjii before dark. (Riot can't see where she's going.)" },
+    { title: "Paddleboard Panic", type: "silly", date: "2027-06-18", play: "arcade/paddleboard-panic/", icon: "paddle",
+      blurb: "Paddle around the bay with Peaches as lookout. Hop the buoys, duck the pelicans, and stay (mostly) standing." },
     { title: "??? Mystery Game ???", type: "mystery", date: "2026-10-18", url: "", thumb: "",
       blurb: "Something is sprouting... and it's a secret. Check back soon!" },
   ],
