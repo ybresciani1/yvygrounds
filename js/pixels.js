@@ -123,6 +123,23 @@ window.Pixel = (function () {
         "..KKKKKKKKK..",
       ],
     },
+    kibble: { // Kibble Rush: a pink bowl with a heap of kibble, hearts and a fish cracker
+      colors: { K: "#2b1a52", B: "#b06a34", L: "#e2a860", R: "#ff5a8a", F: "#ffa94d", P: "#ff8cc6", D: "#c9579a", W: "#ffffff" },
+      grid: [
+        ".....KKK.....",
+        "...KKBLBKK...",
+        "..KBRRBRRBK..",
+        ".KLBRRRRRLBK.",
+        "KBLBBRRRBBLFK",
+        "KLBBLBRBLFFFK",
+        "KKKKKKKKKKKKK",
+        "KWPPPPPPPPPPK",
+        ".KWPPDDDPPPK.",
+        ".KPPPDDDPPDK.",
+        "..KPPPPPPDK..",
+        "..KKKKKKKKK..",
+      ],
+    },
     handstand: { // Handstand Hero: Yvy upside down, with a chicken on her feet
       colors: { K: "#2b1a52", C: "#fbeed6", L: "#c99a62", Y: "#ffb62e", F: "#f2c09c", B: "#7c62d8", P: "#ff6fae", H: "#3a2319", M: "#3fb8b0" },
       grid: [
