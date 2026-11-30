@@ -242,6 +242,23 @@ window.Pixel = (function () {
         "..Y.Y...Y.Y..",
       ],
     },
+    riotday: { // Riot's Big Day: Riot peeking out of the kale with a passion fruit overhead
+      colors: { K: "#2b1a52", C: "#fbeed6", L: "#e2c596", Y: "#ffb62e", R: "#e8352e", P: "#7a3a8f", V: "#b07ac4", G: "#4fa64a", N: "#8ad46a", B: "#8f5f38" },
+      grid: [
+        ".GG.....NGG..",
+        "GPPG...GGPPG.",
+        ".PV.CCC..VP..",
+        "...CCCCC.....",
+        "..CCLCCLC....",
+        "..CLCCCCC....",
+        "...CCCCLYY...",
+        "...LCCCCYR...",
+        ".N.CCCCC.R.N.",
+        "NGNCLCLCNGNGN",
+        "GGGGLCLGGGGGG",
+        "BBBBBBBBBBBBB",
+      ],
+    },
     handstand: { // Handstand Hero: Yvy upside down, with a chicken on her feet
       colors: { K: "#2b1a52", C: "#fbeed6", L: "#c99a62", Y: "#ffb62e", F: "#f2c09c", B: "#7c62d8", P: "#ff6fae", H: "#3a2319", M: "#3fb8b0" },
       grid: [

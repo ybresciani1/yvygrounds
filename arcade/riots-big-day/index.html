@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Riot's Big Day ★ YvyGrounds Arcade</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪶</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chewy&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../arcade.css">
+  <style>
+    /* The bottom corners belong to the touch buttons, so sound and pause live up top */
+    .mute, .pause { bottom: auto; top: calc(9cqw + 4px); width: max(5.4cqw, 30px); height: max(5.4cqw, 30px); padding: 0; font-size: max(2.4cqw, 13px); }
+    .pause {
+      position: absolute; right: calc(max(5.4cqw, 30px) + 14px);
+      border: 3px solid #2b1a52; border-radius: 50%; background: #fff8e4; color: #2b1a52; line-height: 1; cursor: pointer;
+    }
+    .pause[hidden] { display: none; }
+    .pause:focus-visible { outline: 3px dashed #ff8a1e; outline-offset: 2px; }
+
+    /* Touch controls (only shown on touch screens, while playing) */
+    .pad { position: absolute; left: 0; right: 0; bottom: 1.2cqw; display: flex; justify-content: space-between; align-items: flex-end; padding: 0 1.6cqw; pointer-events: none; }
+    .pad[hidden] { display: none; }
+    .stick { position: relative; width: 23cqw; height: 23cqw; border: .6cqw solid rgba(43, 26, 82, .8); border-radius: 50%; background: rgba(255, 248, 228, .35); pointer-events: auto; touch-action: none; }
+    .knob { position: absolute; inset: 27%; border: .6cqw solid #2b1a52; border-radius: 50%; background: rgba(255, 140, 198, .92); pointer-events: none; }
+    .pad button {
+      width: 22cqw; height: 12cqw; padding: 0; pointer-events: auto;
+      border: .6cqw solid #2b1a52; border-radius: 3cqw;
+      background: rgba(255, 210, 63, .6); color: #2b1a52;
+      font: 3.2cqw/1 "Press Start 2P", monospace;
+      touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+      cursor: pointer;
+    }
+    .pad-act { display: flex; flex-direction: column; gap: 1cqw; align-items: flex-end; }
+    .pad button.dash { width: 18cqw; height: 9cqw; background: rgba(255, 248, 228, .6); font-size: 2.6cqw; }
+    .pad button.is-down { background: #ff8cc6; transform: translateY(.4cqw); }
+    .arcade-menu button[hidden] { display: none; }
+    .mute, .pause, .arcade-menu button { touch-action: manipulation; }
+    .arcade-menu button { font-size: max(2.2cqw, 8px); padding: max(2cqw, 9px) max(2.6cqw, 8px); }
+    .stage { user-select: none; -webkit-user-select: none; }
+    .scores-input { user-select: text; -webkit-user-select: text; }
+
+    /* Phone held sideways: fit the whole game on the screen, buttons and all */
+    @media (orientation: landscape) and (max-height: 600px) {
+      body:not(.embedded) { padding: 6px; }
+      body:not(.embedded) .arcade-title { display: none; }
+      body:not(.embedded) .arcade-back { max-width: none; margin: 0 0 2px; font-size: 11px; }
+      body:not(.embedded) .stage { width: min(100%, 720px, calc((100vh - 44px) * 4 / 3)); width: min(100%, 720px, calc((100svh - 44px) * 4 / 3)); }
+    }
+  </style>
+</head>
+<body>
+  <p class="arcade-back"><a href="../../#games">« Back to YvyGrounds</a></p>
+  <h1 class="arcade-title">Riot's Big Day</h1>
+
+  <div class="stage">
+    <canvas id="game" width="960" height="720" tabindex="0"
+      aria-label="Riot's Big Day. Guide Riot around the garden to finish her list: eat, drink, take a dust bath, pick passion fruit and sneak noms from the veggie beds, then go home to the coop. Beyonce chases her: hide in bushes, hop into a bed, or stay near Yvy. Get out of the beds before Yvy or the Garden Society shoos her."></canvas>
+    <!-- Menus sit at the bottom of the title and results panels (positions match the canvas layout) -->
+    <div class="arcade-menu" id="menu" style="top: 84%; bottom: auto;">
+      <button type="button" id="start">🐔 Start!</button>
+    </div>
+    <div class="arcade-menu" id="overMenu" style="top: 82%; bottom: auto;" hidden>
+      <button type="button" id="again">🐔 Play again!</button>
+    </div>
+    <div class="pad" id="pad" hidden>
+      <div class="stick" id="stick" role="img" aria-label="Joystick: drag to run"><div class="knob" id="knob"></div></div>
+      <div class="pad-act">
+        <button type="button" class="dash" id="padDash">DASH</button>
+        <button type="button" class="pour" id="padPeck">PECK</button>
+      </div>
+    </div>
+    <button class="pause" id="pause" type="button" aria-label="Pause" hidden>⏸</button>
+    <button class="mute" id="mute" type="button" aria-pressed="false" aria-label="Mute sound">🔊</button>
+  </div>
+
+  <p class="arcade-help">Riot has a list! Run with <kbd>←</kbd> <kbd>↑</kbd> <kbd>↓</kbd> <kbd>→</kbd> or <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd>. Hold <kbd>Space</kbd> to peck: eat at a feeder, drink, dust-bathe in the sand, pick passion fruit off the vine, or nom on the veggies in a bed. Hold <kbd>Shift</kbd> or <kbd>X</kbd> to dash. Noms only count once you hop out of the bed, so don't let Yvy or the Garden Society spot you and shoo you away first. Beyonce will chase you: hide in a bush, hop in a bed, or stay near Yvy, and a dust bath makes you too fluffy to hurt once. Finish the list, then head home to the coop. On a phone, drag the joystick (or anywhere in the garden) and use PECK and DASH. <kbd>P</kbd> pauses, <kbd>M</kbd> mutes.</p>
+
+  <script src="../scores.js"></script>
+  <script src="game.js?v=2026-11-29r"></script>
+</body>
+</html>
