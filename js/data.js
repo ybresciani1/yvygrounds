@@ -78,6 +78,7 @@ window.YVY = {
     { game: "pancake-catch", title: "Pancake Catch", unit: "pts" },   // its tab waits for the game's release date
     { game: "handstand-hero", title: "Handstand Hero", unit: "pts" },
     { game: "kibble-rush", title: "Kibble Rush", unit: "pts" },
+    { game: "watering-can-dash", title: "Watering Can Dash", unit: "pts" },
   ],
 
   // Rabbit & Frog hall of fame: students who finished the game. Yvy adds students (and photos,
@@ -515,6 +516,8 @@ window.YVY = {
       blurb: "New year, new resolution: hold Yvy's handstand longer than one hiccup. The chickens would like to help." },
     { title: "Kibble Rush", type: "silly", date: "2027-02-18", play: "arcade/kibble-rush/", icon: "kibble",
       blurb: "The kibble bag tipped over! Peaches races Lychee to gobble the most. Burp to bowl over your rival. Play as either pet, or with a friend." },
+    { title: "Watering Can Dash", type: "garden", date: "2027-03-18", play: "arcade/watering-can-dash/", icon: "wateringcan",
+      blurb: "Spring planting! Water the wilting plants before they droop. Dashing is fast, but it spills. (The cactus says no thanks.)" },
     { title: "??? Mystery Game ???", type: "mystery", date: "2026-10-18", url: "", thumb: "",
       blurb: "Something is sprouting... and it's a secret. Check back soon!" },
   ],

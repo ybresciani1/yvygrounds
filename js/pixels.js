@@ -140,6 +140,23 @@ window.Pixel = (function () {
         "..KKKKKKKKK..",
       ],
     },
+    wateringcan: { // Watering Can Dash: a teal can pouring on a sprout
+      colors: { K: "#2b1a52", T: "#3fb8b0", L: "#8ae8dc", D: "#2a8f90", B: "#4ab0ff", G: "#4fa64a", N: "#7fd06a", W: "#ffffff", Y: "#ffb62e", S: "#6b4a30" },
+      grid: [
+        "...KKKKK.....",
+        "..KD...DK....",
+        ".KKKKKKKKK.KK",
+        "KDKLLLLTTKKLK",
+        "K.KLTWWTDDDLK",
+        "KDKLTYWTDKKDK",
+        ".KKLTTTTDK.K.",
+        "..KLTTTDDK.B.",
+        "..KKKKKKKKB.B",
+        "........NN.B.",
+        ".......KGNGN.",
+        "......SSSGSSS",
+      ],
+    },
     handstand: { // Handstand Hero: Yvy upside down, with a chicken on her feet
       colors: { K: "#2b1a52", C: "#fbeed6", L: "#c99a62", Y: "#ffb62e", F: "#f2c09c", B: "#7c62d8", P: "#ff6fae", H: "#3a2319", M: "#3fb8b0" },
       grid: [

@@ -70,6 +70,7 @@ const GAMES = {
   "pancake-catch": { order: "high", min: 1, max: 100000 },
   "handstand-hero": { order: "high", min: 1, max: 100000 },
   "kibble-rush": { order: "high", min: 1, max: 100000 },
+  "watering-can-dash": { order: "high", min: 1, max: 200000 },
 };
 const SCORES_PER_HOUR = 20;
 // 3-letter initials that aren't allowed on the board
