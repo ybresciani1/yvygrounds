@@ -80,6 +80,7 @@ window.YVY = {
     { game: "kibble-rush", title: "Kibble Rush", unit: "pts" },
     { game: "watering-can-dash", title: "Watering Can Dash", unit: "pts" },
     { game: "compost-stacker", title: "Compost Stacker", unit: "pts" },
+    { game: "coop-roundup", title: "Coop Roundup", unit: "pts" },
   ],
 
   // Rabbit & Frog hall of fame: students who finished the game. Yvy adds students (and photos,
@@ -521,6 +522,8 @@ window.YVY = {
       blurb: "Spring planting! Water the wilting plants before they droop. Dashing is fast, but it spills. (The cactus says no thanks.)" },
     { title: "Compost Stacker", type: ["garden", "silly"], date: "2027-04-18", play: "arcade/compost-stacker/", icon: "wallace",
       blurb: "Happy Earth Day! Stack greens on browns to cook up compost, keep the pile hot, and feed Wallace the worm. No plastic, please." },
+    { title: "Coop Roundup", type: "silly", date: "2027-05-18", play: "arcade/coop-roundup/", icon: "coop",
+      blurb: "It's bedtime, and nobody told the chickens. Herd the flock into the coop as Bojjii before dark. (Riot can't see where she's going.)" },
     { title: "??? Mystery Game ???", type: "mystery", date: "2026-10-18", url: "", thumb: "",
       blurb: "Something is sprouting... and it's a secret. Check back soon!" },
   ],

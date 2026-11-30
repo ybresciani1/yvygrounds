@@ -72,6 +72,7 @@ const GAMES = {
   "kibble-rush": { order: "high", min: 1, max: 100000 },
   "watering-can-dash": { order: "high", min: 1, max: 200000 },
   "compost-stacker": { order: "high", min: 1, max: 500000 },
+  "coop-roundup": { order: "high", min: 1, max: 500000 },
 };
 const SCORES_PER_HOUR = 20;
 // 3-letter initials that aren't allowed on the board

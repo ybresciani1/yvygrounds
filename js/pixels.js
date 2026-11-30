@@ -174,6 +174,23 @@ window.Pixel = (function () {
         "KSSSSSSSSSSSK",
       ],
     },
+    coop: { // Coop Roundup: the coop at bedtime, with a hen on her way in
+      colors: { K: "#2b1a52", R: "#e8604f", D: "#c9483a", P: "#7a66c4", L: "#a08ee6", Y: "#ffe27a", W: "#fff8e4", B: "#e8a84a", C: "#c98f5e", O: "#ff8a1e", S: "#fff6c2" },
+      grid: [
+        "S....PPP....S",
+        "...PPLLLPP...",
+        ".SPPLLLLLPP..",
+        ".PPPPPPPPPPP.",
+        ".WWWWWWWWWWW.",
+        "..RRRWYWRRR.S",
+        "..RDRYYYRDR..",
+        "..RRRYYYRRR.R",
+        "..DDDYYYDDBBB",
+        "..RRRYYYROBKB",
+        "..CCCCCCC.BBB",
+        ".CCCCCCCCC.O.",
+      ],
+    },
     handstand: { // Handstand Hero: Yvy upside down, with a chicken on her feet
       colors: { K: "#2b1a52", C: "#fbeed6", L: "#c99a62", Y: "#ffb62e", F: "#f2c09c", B: "#7c62d8", P: "#ff6fae", H: "#3a2319", M: "#3fb8b0" },
       grid: [
