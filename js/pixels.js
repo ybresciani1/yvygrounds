@@ -225,6 +225,23 @@ window.Pixel = (function () {
         "..OOOOOOOOO..",
       ],
     },
+    mealworm: { // Mealworm Mayhem: a wiggly worm between Riot's beak and Beyonce's
+      colors: { K: "#2b1a52", C: "#fbeed6", L: "#e2c596", B: "#40281c", G: "#c9862e", Y: "#ffb62e", W: "#f2bc74", D: "#a8641e", R: "#e8352e" },
+      grid: [
+        ".CCC.....BBB.",
+        "CCCCC...BGBBB",
+        "CLCCC...BBBGB",
+        "CCCLC...BGBBB",
+        ".CCCK...KBBB.",
+        ".CCCYY.YYGGG.",
+        ".CCCYWDWYGGG.",
+        ".CCRDWDWDRGG.",
+        "LCCC.....GGGB",
+        "LLCCC...GGGBB",
+        ".LCCC...GGGB.",
+        "..Y.Y...Y.Y..",
+      ],
+    },
     handstand: { // Handstand Hero: Yvy upside down, with a chicken on her feet
       colors: { K: "#2b1a52", C: "#fbeed6", L: "#c99a62", Y: "#ffb62e", F: "#f2c09c", B: "#7c62d8", P: "#ff6fae", H: "#3a2319", M: "#3fb8b0" },
       grid: [

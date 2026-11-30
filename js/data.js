@@ -83,6 +83,7 @@ window.YVY = {
     { game: "coop-roundup", title: "Coop Roundup", unit: "pts" },
     { game: "paddleboard-panic", title: "Paddleboard Panic", unit: "pts" },
     { game: "battle-bowl", title: "Battle for the Bowl", unit: "pts" },
+    { game: "mealworm-mayhem", title: "Mealworm Mayhem", unit: "pts" },
   ],
 
   // Rabbit & Frog hall of fame: students who finished the game. Yvy adds students (and photos,
@@ -530,6 +531,8 @@ window.YVY = {
       blurb: "Paddle around the bay with Peaches as lookout. Hop the buoys, duck the pelicans, and stay (mostly) standing." },
     { title: "Battle for the Bowl", type: "silly", date: "2027-07-18", play: "arcade/battle-bowl/", icon: "dignity",
       blurb: "The big one! Peaches and Lychee fight over five meals without a single ouch: just boops, poses and cucumbers. First to run out of dignity loses. Two players can share a keyboard." },
+    { title: "Mealworm Mayhem", type: "silly", date: "2027-08-18", play: "arcade/mealworm-mayhem/", icon: "mealworm",
+      blurb: "Yvy is tossing mealworms, and Riot and Beyonce do not share. Grab one, get away and gulp it before your rival snatches it. Two players can share a keyboard." },
     { title: "??? Mystery Game ???", type: "mystery", date: "2026-10-18", url: "", thumb: "",
       blurb: "Something is sprouting... and it's a secret. Check back soon!" },
   ],
