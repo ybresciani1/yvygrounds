@@ -79,6 +79,7 @@ window.YVY = {
     { game: "handstand-hero", title: "Handstand Hero", unit: "pts" },
     { game: "kibble-rush", title: "Kibble Rush", unit: "pts" },
     { game: "watering-can-dash", title: "Watering Can Dash", unit: "pts" },
+    { game: "compost-stacker", title: "Compost Stacker", unit: "pts" },
   ],
 
   // Rabbit & Frog hall of fame: students who finished the game. Yvy adds students (and photos,
@@ -518,6 +519,8 @@ window.YVY = {
       blurb: "The kibble bag tipped over! Peaches races Lychee to gobble the most. Burp to bowl over your rival. Play as either pet, or with a friend." },
     { title: "Watering Can Dash", type: "garden", date: "2027-03-18", play: "arcade/watering-can-dash/", icon: "wateringcan",
       blurb: "Spring planting! Water the wilting plants before they droop. Dashing is fast, but it spills. (The cactus says no thanks.)" },
+    { title: "Compost Stacker", type: ["garden", "silly"], date: "2027-04-18", play: "arcade/compost-stacker/", icon: "wallace",
+      blurb: "Happy Earth Day! Stack greens on browns to cook up compost, keep the pile hot, and feed Wallace the worm. No plastic, please." },
     { title: "??? Mystery Game ???", type: "mystery", date: "2026-10-18", url: "", thumb: "",
       blurb: "Something is sprouting... and it's a secret. Check back soon!" },
   ],

@@ -157,6 +157,23 @@ window.Pixel = (function () {
         "......SSSGSSS",
       ],
     },
+    wallace: { // Compost Stacker: Wallace the worm in his hat, on a heap of scraps
+      colors: { K: "#2b1a52", P: "#ff9eb5", L: "#ffd0da", D: "#e0718f", H: "#f2d489", G: "#4fa64a", N: "#8ad46a", B: "#c9955e", S: "#6b4632", R: "#e0263e" },
+      grid: [
+        "......HHH....",
+        ".....HGGGH...",
+        "...HHHHHHHHH.",
+        "....KPPPPPK..",
+        "....PKPPKPP..",
+        "....PPPPPPD..",
+        "....DPRRPPD..",
+        ".....DPPPD...",
+        "..KKK.LLL.KK.",
+        ".KNNBKPPPKBNK",
+        "KNRNBBDPPNNBK",
+        "KSSSSSSSSSSSK",
+      ],
+    },
     handstand: { // Handstand Hero: Yvy upside down, with a chicken on her feet
       colors: { K: "#2b1a52", C: "#fbeed6", L: "#c99a62", Y: "#ffb62e", F: "#f2c09c", B: "#7c62d8", P: "#ff6fae", H: "#3a2319", M: "#3fb8b0" },
       grid: [

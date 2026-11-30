@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compost Stacker ★ YvyGrounds Arcade</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪱</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chewy&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../arcade.css">
+  <style>
+    /* The bottom corners belong to the touch buttons, so sound and pause live up top */
+    .mute, .pause { bottom: auto; top: 4px; width: max(5cqw, 24px); height: max(5cqw, 24px); padding: 0; font-size: max(2.4cqw, 13px); }
+    .pause {
+      position: absolute; right: calc(max(5cqw, 24px) + 14px);
+      border: 3px solid #2b1a52; border-radius: 50%; background: #fff8e4; color: #2b1a52; line-height: 1; cursor: pointer;
+    }
+    .pause[hidden] { display: none; }
+    .pause:focus-visible { outline: 3px dashed #ff8a1e; outline-offset: 2px; }
+
+    /* Touch controls (only shown on touch screens, while playing) */
+    .pad { position: absolute; left: 0; right: 0; bottom: 1.2cqw; display: flex; justify-content: space-between; align-items: flex-end; padding: 0 1.6cqw; pointer-events: none; }
+    .pad[hidden] { display: none; }
+    .pad > div { display: flex; gap: 1cqw; pointer-events: auto; }
+    .pad button {
+      width: 13cqw; height: 17cqw; padding: 0;
+      border: .6cqw solid #2b1a52; border-radius: 3cqw;
+      background: rgba(255, 248, 228, .9); color: #2b1a52;
+      font: 3.6cqw/1 "Press Start 2P", monospace;
+      touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+      cursor: pointer;
+    }
+    .pad button.drop { background: rgba(255, 210, 63, .94); font-size: 2.6cqw; }
+    .pad button.turn { background: rgba(184, 255, 122, .94); font-size: 5cqw; }
+    .pad button.is-down { background: #ff8cc6; transform: translateY(.4cqw); }
+    .arcade-menu button[hidden] { display: none; }
+    .mute, .pause, .arcade-menu button { touch-action: manipulation; }
+    .arcade-menu button { font-size: max(2.2cqw, 8px); padding: max(2cqw, 9px) max(2.6cqw, 8px); }
+    .stage { user-select: none; -webkit-user-select: none; }
+    .scores-input { user-select: text; -webkit-user-select: text; }
+
+    /* Phone held sideways: fit the whole game on the screen, buttons and all */
+    @media (orientation: landscape) and (max-height: 600px) {
+      body:not(.embedded) { padding: 6px; }
+      body:not(.embedded) .arcade-title { display: none; }
+      body:not(.embedded) .arcade-back { max-width: none; margin: 0 0 2px; font-size: 11px; }
+      body:not(.embedded) .stage { width: min(100%, 720px, calc((100vh - 44px) * 4 / 3)); width: min(100%, 720px, calc((100svh - 44px) * 4 / 3)); }
+    }
+  </style>
+</head>
+<body>
+  <p class="arcade-back"><a href="../../#games">« Back to YvyGrounds</a></p>
+  <h1 class="arcade-title">Compost Stacker</h1>
+
+  <div class="stage">
+    <canvas id="game" width="960" height="720" tabindex="0"
+      aria-label="Compost Stacker. Loads of two or three scraps fall into the compost bin. Move and turn them to build layers: three greens touching three browns cook into compost. Plastic does not compost unless you cook right beside it. Feed Wallace the worm and he eats the bottom two rows. If the bin fills to the top, the game is over."></canvas>
+    <!-- Menus sit at the bottom of the title and results panels (positions match the canvas layout) -->
+    <div class="arcade-menu" id="menu" style="top: 84%; bottom: auto;">
+      <button type="button" id="start">🪱 Start!</button>
+    </div>
+    <div class="arcade-menu" id="overMenu" style="top: 82%; bottom: auto;" hidden>
+      <button type="button" id="again">🪱 Play again!</button>
+    </div>
+    <div class="pad" id="pad" hidden>
+      <div>
+        <button type="button" data-act="l" aria-label="Move left">◀</button>
+        <button type="button" data-act="r" aria-label="Move right">▶</button>
+      </div>
+      <div>
+        <button type="button" class="turn" data-act="turn" aria-label="Turn">↻</button>
+        <button type="button" class="drop" data-act="drop">DROP</button>
+      </div>
+    </div>
+    <button class="pause" id="pause" type="button" aria-label="Pause" hidden>⏸</button>
+    <button class="mute" id="mute" type="button" aria-pressed="false" aria-label="Mute sound">🔊</button>
+  </div>
+
+  <p class="arcade-help">Happy Earth Day! Scraps fall into the bin. Move with <kbd>←</kbd> <kbd>→</kbd>, turn with <kbd>↑</kbd>, hurry with <kbd>↓</kbd> and drop with <kbd>Space</kbd> (or <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd>). Build layers: three or more greens side by side, right on top of three browns (or the other way around), cook into compost. Scraps come apart when they land, so cooking can set off a chain. Cook on every load to heat the pile and multiply your points. Water goes with either kind. Plastic never cooks, but it gets sorted out when you cook right beside it. When Wallace is hungry, press <kbd>Shift</kbd> (or tap him) and he eats the bottom two rows. On a phone, use the buttons on the screen. <kbd>P</kbd> pauses, <kbd>M</kbd> mutes.</p>
+
+  <script src="../scores.js"></script>
+  <script src="game.js?v=2026-11-29k"></script>
+</body>
+</html>
