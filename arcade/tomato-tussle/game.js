@@ -34,131 +34,167 @@
     document.fonts.load('40px "Chewy"');
   }
 
-  /* ---------- Pixel sprites (letter grids, like js/pixels.js) ---------- */
-  const ART = {
-    squirrel: {
-      colors: { B: "#b0683a", T: "#f2c79a", K: "#2b1a52", W: "#ffffff", P: "#ff6fa8" },
-      grid: [
-        ".B....B.....",
-        "BTB..BTB.BB.",
-        "BBBBBBBB.BBB",
-        "BBBBBBBBBBTB",
-        "BKWBBKWBBBTB",
-        "BKKBBKKBBBTB",
-        "BBBPPBBB.BTB",
-        "TBBBBBBT.BB.",
-        ".TTWWTT.BB..",
-        ".TTTTTT.B...",
-        "BTTTTTTB....",
-        "BBTTTTBB....",
-      ],
-    },
-    crow: {
-      colors: { K: "#2a2438", G: "#5b4f78", W: "#ffffff", Y: "#ffb62e" },
-      grid: [
-        "....KKKK....",
-        "...KKKKKK...",
-        "..KKKKKKKK..",
-        "..KWKKKKWK..",
-        "..KKKYYKKK..",
-        ".KKKYYYYKKK.",
-        "KKKKKYYKKKKK",
-        "KGKKKKKKKKGK",
-        "KGGKKKKKKGGK",
-        ".KGKKKKKKGK.",
-        "..KKKKKKKK..",
-        "...KK..KK...",
-      ],
-    },
-    raccoon: {
-      colors: { G: "#9a94a8", D: "#5f5870", K: "#2b2433", W: "#f4f0f7" },
-      grid: [
-        ".GG......GG.",
-        "GDGG....GGDG",
-        "GGGGGGGGGGGG",
-        "GGWWGGGGWWGG",
-        "GKKKKGGKKKKG",
-        "KKWKKGGKKWKK",
-        "GKKKGGGGKKKG",
-        "GWWWGKKGWWWG",
-        ".WWWWWWWWWW.",
-        "..WWWWWWWW..",
-        ".GGWWWWWWGG.",
-        "GGGGGGGGGGGG",
-      ],
-    },
-    // Polish chicken: the pom-pom crest covers her eyes (very accurate)
-    chicken: {
-      colors: { C: "#fbe7c2", W: "#f3d59f", G: "#d9b278", K: "#2b1a52", Y: "#ffb62e", R: "#ff4d6d" },
-      grid: [
-        "...CCCCCC...",
-        "..CCCCCCCC..",
-        "..CCCCCCCC..",
-        "..WCCCCCCW..",
-        "..WKWWWWKW..",
-        "..WWWYYWWW..",
-        ".WWWWYYWWWW.",
-        ".WWWWRRWWWW.",
-        "WWWWWWWWWWWW",
-        "WGWWWWWWWWGW",
-        "WGGWWWWWWGGW",
-        ".WWWWWWWWWW.",
-      ],
-    },
-    tomato: {
-      colors: { G: "#3f8f2e", R: "#e8352e", W: "#ffb3a8" },
-      grid: [
-        "...G.G...",
-        "..RGGGR..",
-        ".RRRGRRR.",
-        "RRWRRRRRR",
-        "RWRRRRRRR",
-        "RRRRRRRRR",
-        ".RRRRRRR.",
-        "..RRRRR..",
-      ],
-    },
-    plant: {
-      colors: { S: "#9a5427", G: "#3f8f2e", R: "#e8352e" },
-      grid: [
-        "...S....",
-        ".GGSGG..",
-        "GGRSGGG.",
-        ".RRS.RR.",
-        "..GSGRR.",
-        ".GGSGG..",
-        "GRRS.GG.",
-        ".RRSGGG.",
-        "..GS.RR.",
-        ".GGSGRR.",
-        "...S....",
-        "...S....",
-      ],
-    },
-  };
-
-  function bake(name, overrides) {
-    const art = ART[name];
-    const colors = Object.assign({}, art.colors, overrides);
+  /* ---------- Pixel painter: crisp little sprites built from pixel ovals and lines ---------- */
+  function pix(w, h, paint) {
     const c = document.createElement("canvas");
-    c.width = art.grid[0].length;
-    c.height = art.grid.length;
+    c.width = w;
+    c.height = h;
     const g = c.getContext("2d");
-    art.grid.forEach((row, y) => [...row].forEach((ch, x) => {
-      if (colors[ch]) { g.fillStyle = colors[ch]; g.fillRect(x, y, 1, 1); }
-    }));
+    const r = (x, y, rw, rh, color) => { g.fillStyle = color; g.fillRect(x, y, rw, rh); };
+    const oval = (cx, cy, rx, ry, color) => {
+      g.fillStyle = color;
+      for (let y = Math.floor(cy - ry); y <= cy + ry; y++) for (let x = Math.floor(cx - rx); x <= cx + rx; x++) {
+        const dx = (x + 0.5 - cx) / rx, dy = (y + 0.5 - cy) / ry;
+        if (dx * dx + dy * dy <= 1) g.fillRect(x, y, 1, 1);
+      }
+    };
+    const line = (x0, y0, x1, y1, size, color) => {
+      const n = Math.max(1, Math.ceil(Math.hypot(x1 - x0, y1 - y0)));
+      g.fillStyle = color;
+      for (let i = 0; i <= n; i++) g.fillRect(Math.round(x0 + ((x1 - x0) * i) / n - size / 2), Math.round(y0 + ((y1 - y0) * i) / n - size / 2), size, size);
+    };
+    const tri = (pts, color) => {
+      const [[ax, ay], [bx, by], [cx, cy]] = pts;
+      const side = (px, py, qx, qy, x, y) => (x - qx) * (py - qy) - (px - qx) * (y - qy);
+      g.fillStyle = color;
+      for (let y = Math.floor(Math.min(ay, by, cy)); y <= Math.max(ay, by, cy); y++) for (let x = Math.floor(Math.min(ax, bx, cx)); x <= Math.max(ax, bx, cx); x++) {
+        const s1 = side(ax, ay, bx, by, x + 0.5, y + 0.5), s2 = side(bx, by, cx, cy, x + 0.5, y + 0.5), s3 = side(cx, cy, ax, ay, x + 0.5, y + 0.5);
+        if ((s1 >= 0 && s2 >= 0 && s3 >= 0) || (s1 <= 0 && s2 <= 0 && s3 <= 0)) g.fillRect(x, y, 1, 1);
+      }
+    };
+    paint({ g, r, oval, line, tri });
     return c;
   }
 
+  const INK = "#2b1a52";
+  // Eyes when there's a tomato on your face
+  const ouch = (r, x, y) => { r(x, y, 1, 1, INK); r(x + 4, y, 1, 1, INK); r(x + 1, y + 1, 1, 1, INK); r(x + 3, y + 1, 1, 1, INK); r(x + 2, y + 2, 1, 1, INK); r(x + 1, y + 3, 1, 1, INK); r(x + 3, y + 3, 1, 1, INK); r(x, y + 4, 1, 1, INK); r(x + 4, y + 4, 1, 1, INK); };
+  const both = (paint) => [0, 1].map((hit) => pix(52, 46, (p) => paint(p, hit)));
+
+  const squirrel = both(({ r, oval, line, tri }, hit) => {
+    const B = "#b0683a", D = "#8a4a26", L = "#d49462", C = "#f8e0bd";
+    // Big question-mark tail
+    [[40, 40, 7], [43, 32, 8], [43, 23, 8], [40, 15, 7], [35, 11, 4.6]].forEach(([x, y, n]) => oval(x, y, n, n, D));
+    [[41, 38, 4.6], [43, 30, 5.6], [42, 22, 5.4], [39, 15, 4.4]].forEach(([x, y, n]) => oval(x, y, n, n, B));
+    [[43, 33, 2.4], [43, 26, 2.6], [40, 18, 2.4]].forEach(([x, y, n]) => oval(x, y, n, n, L));
+    // Body, belly
+    oval(22, 39, 13, 11, B); oval(22, 41, 8, 10, C); oval(11, 41, 4, 6, D);
+    // Ears with tufts
+    tri([[10, 16], [9, 2], [18, 10]], D); tri([[34, 16], [35, 2], [26, 10]], D); tri([[12, 14], [11, 6], [17, 11]], "#f2a58e"); tri([[32, 14], [33, 6], [27, 11]], "#f2a58e"); r(9, 1, 1, 3, C); r(35, 1, 1, 3, C);
+    // Head, cheeks
+    oval(22, 19, 14, 12, B); oval(22, 11, 8, 3, L); r(21, 8, 2, 6, D);
+    oval(14, 23, 6, 5.4, C); oval(30, 23, 6, 5.4, C); oval(22, 23, 6, 5, C);
+    if (hit) { ouch(r, 12, 15); ouch(r, 27, 15); }
+    else [[12], [27]].forEach(([x]) => { r(x, 14, 5, 7, "#1d1018"); r(x + 1, 13, 3, 9, "#1d1018"); r(x + 1, 14, 2, 3, "#ffffff"); r(x + 3, 19, 1, 1, "#8a6a5a"); });
+    r(9, 22, 4, 2, "#ff9e8a"); r(31, 22, 4, 2, "#ff9e8a");
+    r(20, 21, 5, 2, "#5a2a1e"); r(21, 23, 3, 1, "#5a2a1e"); r(22, 24, 1, 2, "#5a2a1e");
+    if (hit) oval(22, 27.5, 3, 2.4, "#7a2238"); else { r(19, 26, 3, 1, "#5a2a1e"); r(23, 26, 3, 1, "#5a2a1e"); r(21, 27, 3, 4, "#ffffff"); r(22, 27, 1, 4, "#dcd6e4"); }
+    // Paws, and the strawberry it came for
+    oval(22, 38, 5, 5, "#e0263e"); oval(21, 37, 3.6, 3.4, "#ff4f5e"); r(18, 32, 9, 2, "#4fa64a"); r(21, 31, 2, 2, "#7fd06a"); [[20, 37], [24, 38], [21, 40]].forEach(([x, y]) => r(x, y, 1, 1, "#ffd08a"));
+    oval(15, 38, 4, 3, B); oval(29, 38, 4, 3, B); r(17, 37, 1, 3, D); r(27, 37, 1, 3, D);
+  });
+
+  const crow = both(({ r, oval, line, tri }, hit) => {
+    const N = "#2d2742", M = "#443b66", H = "#6f62a0", S = "#8fb0e6";
+    // Wings tucked at the sides, body
+    tri([[6, 20], [2, 45], [18, 45]], "#221c34"); tri([[46, 20], [50, 45], [34, 45]], "#221c34");
+    oval(26, 36, 15, 13, N); oval(26, 39, 10, 10, M);
+    [[20, 34], [26, 37], [32, 34], [23, 41], [29, 41]].forEach(([x, y]) => { r(x - 1, y, 4, 1, H); r(x, y + 1, 2, 1, H); });
+    line(9, 28, 7, 44, 3, M); line(43, 28, 45, 44, 3, M); line(12, 30, 11, 44, 1, H); line(40, 30, 41, 44, 1, H);
+    // Head, with a scruffy top
+    tri([[22, 8], [17, 1], [27, 6]], N); tri([[27, 7], [29, 0], [32, 8]], N);
+    oval(26, 18, 13, 12, N); oval(24, 10, 7, 3, M); r(18, 9, 5, 1, S);
+    if (hit) { oval(19, 18, 4.6, 4.6, "#ffffff"); oval(33, 18, 4.6, 4.6, "#ffffff"); ouch(r, 17, 16); ouch(r, 31, 16); }
+    else [[19], [33]].forEach(([x], i) => { oval(x, 17.5, 4.6, 5, "#ffffff"); oval(x + (i ? -1 : 1), 18.5, 2.4, 2.8, "#1d1018"); r(x + (i ? -2 : 0), 16, 2, 2, "#ffffff"); r(x - 5, i ? 13 : 12, 5, 1, N); r(x, i ? 12 : 13, 5, 1, N); });
+    if (!hit) { tri([[14, 12], [25, 15], [14, 16]], N); tri([[38, 12], [27, 15], [38, 16]], N); }
+    // Beak
+    tri([[20, 22], [32, 22], [26, 34]], "#e0902a"); tri([[21, 21], [31, 21], [26, 28]], "#ffc247"); r(23, 22, 2, 1, "#fff0b8"); r(20, 25, 12, 1, "#a8641a");
+    if (hit) { oval(26, 31, 2.4, 2.6, "#b03a56"); }
+    // A pilfered pea pod
+    else { line(30, 29, 40, 33, 4, "#4fa64a"); line(31, 28, 39, 31, 1, "#9ade7a"); [[33, 30], [36, 31]].forEach(([x, y]) => oval(x, y, 1.6, 1.6, "#b8ec8a")); }
+  });
+
+  const raccoon = both(({ r, oval, line, tri }, hit) => {
+    const G = "#9a94a8", D = "#6c647e", L = "#c4bfd0", M = "#2f2740", C = "#f7f3fa";
+    // Ringed tail
+    [[43, 42, 6], [46, 36, 6], [47, 29, 5.6], [46, 22, 5], [43, 16, 4]].forEach(([x, y, n], i) => oval(x, y, n, n, i % 2 ? D : G));
+    oval(43, 15, 3, 3, M);
+    oval(23, 40, 15, 10, G); oval(23, 42, 10, 9, L);
+    // Ears
+    oval(9, 8, 6, 6.4, D); oval(37, 8, 6, 6.4, D); oval(9, 9, 3.6, 4, "#f2b8c6"); oval(37, 9, 3.6, 4, "#f2b8c6");
+    oval(23, 20, 18, 13, G); oval(23, 10, 9, 4, L); oval(23, 11, 2.6, 6, D);
+    // Bandit mask
+    oval(13, 20, 9, 6, C); oval(33, 20, 9, 6, C); oval(13.5, 21, 8, 5.4, M); oval(32.5, 21, 8, 5.4, M); tri([[6, 20], [2, 28], [12, 26]], M); tri([[40, 20], [44, 28], [34, 26]], M);
+    oval(23, 27, 9, 6, C);
+    if (hit) { [[10], [30]].forEach(([x]) => { r(x, 18, 1, 1, "#fff"); r(x + 4, 18, 1, 1, "#fff"); r(x + 1, 19, 3, 3, "#fff"); r(x, 22, 1, 1, "#fff"); r(x + 4, 22, 1, 1, "#fff"); }); }
+    else [[12], [30]].forEach(([x], i) => { oval(x + 2, 20.5, 3.2, 3.4, "#ffffff"); oval(x + (i ? 1.4 : 2.6), 20.8, 2, 2.4, "#1d1018"); r(x + 1, 19, 1, 1, "#fff"); });
+    oval(23, 24.5, 3.6, 2.4, "#1d1018"); r(21, 23, 2, 1, "#7a6a7e");
+    if (hit) oval(23, 29.5, 3, 2.2, "#7a2238"); else { r(22, 27, 2, 2, M); line(22, 29, 17, 28, 1, M); line(24, 29, 29, 28, 1, M); r(19, 29, 2, 2, "#ffffff"); r(26, 29, 2, 2, "#ffffff"); }
+    [[10, 29], [8, 27], [36, 29], [38, 27]].forEach(([x, y]) => r(x - 1, y, 3, 1, "#e6e0ee"));
+    // Stolen carrot, little black hands
+    tri([[13, 36], [13, 43], [34, 40]], "#ff8a1e"); r(17, 38, 1, 3, "#d9661a"); r(22, 38, 1, 3, "#d9661a"); r(15, 37, 9, 1, "#ffb66b"); line(13, 39, 6, 36, 2, "#4fa64a"); line(13, 40, 5, 41, 2, "#7fd06a"); line(13, 38, 8, 33, 1, "#4fa64a");
+    oval(18, 42, 3.6, 2.8, M); oval(29, 41, 3.6, 2.8, M); r(15, 44, 2, 1, M); r(30, 43, 2, 1, M);
+  });
+
+  // Polish chickens from the front: the pom-pom covers their eyes (very accurate)
+  const hen = (c, glare) => both(({ r, oval, line, tri }, hit) => {
+    oval(26, 37, 18, 12, c.mid); oval(26, 37, 13, 11, c.base);
+    tri([[9, 28], [5, 45], [19, 45]], c.mid); tri([[43, 28], [47, 45], [33, 45]], c.mid); line(9, 33, 9, 44, 1, c.lace); line(43, 33, 43, 44, 1, c.lace); line(13, 34, 13, 44, 1, c.lace); line(39, 34, 39, 44, 1, c.lace);
+    [[20, 32], [26, 34], [32, 32], [17, 37], [23, 39], [29, 39], [35, 37], [20, 43], [26, 44], [32, 43]].forEach(([x, y]) => { r(x - 2, y, 2, 1, c.lace); r(x - 1, y + 1, 3, 1, c.lace); r(x + 1, y, 2, 1, c.lace); });
+    oval(26, 25, 9, 8, c.light);
+    // Wattles, beak
+    oval(23.5, 31, 2.4, 3.4, "#e0263e"); oval(28.5, 31, 2.4, 3.4, "#ff4f5e");
+    tri([[21, 24], [31, 24], [26, hit ? 29 : 31]], "#e0902a"); tri([[22, 23], [30, 23], [26, 27]], "#ffc247"); r(24, 24, 1, 1, "#fff0b8"); if (hit) { tri([[22, 28], [30, 28], [26, 33]], "#d9801a"); oval(26, 28, 2.6, 1.6, "#7a2238"); }
+    // The hairdo
+    [[14, 14, 6], [38, 14, 6], [18, 8, 7], [34, 8, 7], [26, 6, 7], [13, 19, 4], [39, 19, 4]].forEach(([x, y, n]) => oval(x, y, n, n, c.pomD));
+    oval(26, 13, 13, 9, c.pom); [[15, 13, 5], [37, 13, 5], [19, 8, 5.6], [33, 8, 5.6], [26, 6, 5.6], [20, 18, 4.4], [32, 18, 4.4], [26, 18, 5]].forEach(([x, y, n]) => oval(x, y, n, n, c.pom));
+    [[17, 8], [23, 4], [30, 4], [35, 9], [14, 14], [20, 13], [27, 10], [33, 15], [24, 17], [38, 16]].forEach(([x, y]) => { r(x, y, 3, 1, c.pomL); r(x + 1, y + 1, 1, 1, c.pomL); });
+    [[18, 20], [22, 22], [26, 21], [30, 22], [34, 20]].forEach(([x, y]) => tri([[x - 2, y - 3], [x + 3, y - 3], [x, y + 2]], c.pom));
+    if (hit) { oval(20, 18, 3.6, 3.6, "#fff6dc"); oval(32, 18, 3.6, 3.6, "#fff6dc"); ouch(r, 18, 16); ouch(r, 30, 16); }
+    else if (glare) [[18], [30]].forEach(([x], i) => { r(x, 18, 5, 3, "#fff6dc"); r(x + (i ? 1 : 2), 18, 2, 3, "#1d1018"); r(x - 1, 17, 7, 1, "#1d1018"); r(i ? x - 1 : x + 5, 18, 1, 1, "#1d1018"); });
+  });
+  const RIOT = { base: "#f2dcb8", light: "#f9ead0", mid: "#e0bd8a", lace: "#c99a62", pom: "#fbeed6", pomD: "#e2c596", pomL: "#e8cfa4" };
+  const BEYONCE = { base: "#a8662a", light: "#c98a3e", mid: "#7a4a1c", lace: "#33201a", pom: "#40281c", pomD: "#26150f", pomL: "#c9862e" };
+
+  // Tomatoes: red ones to throw, golden ones to hit
+  const ripe = (w, h, gold) => pix(w, h, ({ r, oval, line, tri }) => {
+    const [D, M, L] = gold ? ["#e09a12", "#ffd23f", "#fff0a8"] : ["#b0211a", "#e8352e", "#ff6a55"], cx = w / 2, cy = h * 0.58;
+    oval(cx, cy, w * 0.46, h * 0.4, D); oval(cx - w * 0.02, cy - h * 0.03, w * 0.41, h * 0.35, M); oval(cx - w * 0.14, cy - h * 0.1, w * 0.18, h * 0.14, L); r(Math.round(cx - w * 0.22), Math.round(cy - h * 0.16), Math.max(1, Math.round(w * 0.08)), Math.max(1, Math.round(h * 0.06)), "#ffffff");
+    [[-0.3, 0.02], [0.3, 0.02], [-0.14, 0.12], [0.16, 0.12], [0, 0]].forEach(([a, b]) => line(cx, h * 0.22, cx + a * w, h * (0.22 + b), Math.max(1, w * 0.06), "#3f8f2e")); line(cx, h * 0.22, cx + w * 0.06, h * 0.04, Math.max(1, w * 0.08), "#2f6b24");
+  });
+  const golden = [0, 1].map((hit) => pix(52, 46, ({ g, r }) => {
+    g.drawImage(ripe(36, 34, true), 8, 10);
+    if (hit) { r(19, 28, 5, 1, INK); r(29, 28, 5, 1, INK); r(24, 33, 5, 3, "#7a2238"); }
+    else { r(19, 27, 3, 4, INK); r(30, 27, 3, 4, INK); r(20, 27, 1, 1, "#fff"); r(31, 27, 1, 1, "#fff"); r(24, 32, 5, 1, INK); r(23, 31, 1, 1, INK); r(29, 31, 1, 1, INK); }
+    r(15, 31, 3, 2, "#ff9e6b"); r(34, 31, 3, 2, "#ff9e6b");
+  }));
+
   const IMG = {
-    squirrel: bake("squirrel"),
-    crow: bake("crow"),
-    raccoon: bake("raccoon"),
-    riot: bake("chicken"),
-    beyonce: bake("chicken", { C: "#f2c96b", W: "#e7a63c", G: "#9a5b1d" }),
-    tomato: bake("tomato"),
-    golden: bake("tomato", { R: "#ffcf33", W: "#fff6c2", G: "#3f8f2e" }),
-    plant: bake("plant"),
+    squirrel, crow, raccoon, golden,
+    riot: hen(RIOT, false), beyonce: hen(BEYONCE, true),
+    tomato: ripe(20, 18, false),
+    // A staked tomato plant
+    plant: pix(30, 44, ({ r, oval, line }) => {
+      r(14, 1, 3, 43, "#c98f5e"); r(14, 1, 1, 43, "#e6b684"); r(16, 1, 1, 43, "#a06c3e");
+      line(15, 43, 13, 24, 2, "#2f7a38"); line(13, 24, 17, 6, 2, "#2f7a38");
+      [[8, 34, 6], [22, 36, 6], [7, 24, 6.4], [23, 25, 6.4], [9, 14, 5.6], [21, 14, 5.6], [15, 8, 5], [15, 30, 5], [15, 19, 5]].forEach(([x, y, n]) => oval(x, y, n, n * 0.7, "#2f7a38"));
+      [[7, 33, 4.6], [21, 35, 4.6], [6, 23, 5], [22, 24, 5], [8, 13, 4.4], [20, 13, 4.4], [15, 7, 3.8]].forEach(([x, y, n]) => oval(x, y, n, n * 0.6, "#4fa64a"));
+      [[6, 32], [20, 34], [5, 22], [21, 23], [7, 12], [19, 12], [14, 6]].forEach(([x, y]) => r(x - 2, y, 4, 1, "#8ad46a"));
+      [[9, 38, 4], [22, 30, 4], [7, 28, 3.6], [21, 19, 3.6], [11, 18, 3], [23, 40, 3]].forEach(([x, y, n], i) => { oval(x, y, n, n, i > 3 ? "#c97a1e" : "#b0211a"); oval(x - 0.4, y - 0.4, n - 1, n - 1, i > 3 ? "#ffb03f" : "#ff4a36"); r(x - 2, y - 2, 1, 1, "#ffe0d6"); r(x - 1, y - n, 3, 1, "#7fd06a"); });
+    }),
+    sunflower: pix(22, 40, ({ r, oval, line }) => {
+      line(11, 40, 11, 12, 2, "#3f8f3a"); oval(6, 28, 4, 2.4, "#4fa64a"); oval(16, 32, 4, 2.4, "#4fa64a");
+      for (let i = 0; i < 12; i++) { const a = (i / 12) * Math.PI * 2; oval(11 + Math.cos(a) * 7, 10 + Math.sin(a) * 7, 2.6, 2.6, i % 2 ? "#ffd23f" : "#ffa31a"); }
+      oval(11, 10, 5.4, 5.4, "#6b3d1e"); r(9, 9, 1, 2, "#26150f"); r(13, 9, 1, 2, "#26150f"); r(10, 12, 3, 1, "#26150f"); r(7, 11, 2, 1, "#ff9a8a"); r(14, 11, 2, 1, "#ff9a8a");
+    }),
+    cloud: pix(54, 22, ({ oval }) => { oval(27, 15, 26, 6, "#e6def8"); oval(17, 11, 10, 7, "#f6f2ff"); oval(31, 9, 12, 8, "#ffffff"); oval(42, 13, 8, 5, "#f6f2ff"); oval(27, 14, 22, 5, "#ffffff"); }),
+    splat: [0, 1].map((small) => pix(30, 34, ({ r, oval, line, tri }) => {
+      const k = small ? 0.55 : 1, cx = 15, cy = 14;
+      [[-11, -5, 2.6], [10, -8, 2.2], [12, 3, 3], [-12, 4, 2.4], [5, -12, 2], [-5, -12, 1.8]].forEach(([x, y, n]) => { line(cx, cy, cx + x * k, cy + y * k, 2, "#c42a24"); oval(cx + x * k, cy + y * k, n * k + 0.4, n * k + 0.4, "#e8352e"); });
+      oval(cx, cy, 10 * k, 9 * k, "#c42a24"); oval(cx - 0.5, cy - 0.5, 9 * k, 8 * k, "#e8352e"); oval(cx - 3 * k, cy - 3 * k, 3.4 * k, 2.4 * k, "#ff7a66");
+      [[-5, 9], [2, 14], [7, 8]].forEach(([x, n]) => { line(cx + x * k, cy + 3, cx + x * k, cy + n * k + 3, 2, "#e8352e"); oval(cx + x * k, cy + n * k + 4, 1.8 * k + 0.4, 1.8 * k + 0.4, "#e8352e"); });
+      [[-3, 1], [3, -2], [1, 4], [5, 3], [-6, -1]].forEach(([x, y]) => r(cx + x * k, cy + y * k, 1, 2, "#ffd23f"));
+    })),
   };
 
   // What can pop out of a hole
@@ -490,118 +526,106 @@
     return c;
   }
   const SKY = layer((g) => {
-    const sky = g.createLinearGradient(0, 0, 0, 80);
-    sky.addColorStop(0, "#c9b8f2");
-    sky.addColorStop(1, "#ffd6ec");
-    g.fillStyle = sky;
-    g.fillRect(0, 0, W, 80);
-
-    // Kawaii sun
-    g.fillStyle = "#ffd23f";
-    g.beginPath(); g.arc(286, 42, 14, 0, Math.PI * 2); g.fill();
-    g.fillStyle = "#2b1a52";
-    g.fillRect(280, 39, 2, 3); g.fillRect(290, 39, 2, 3);
-    g.fillStyle = "#ff8cc6";
-    g.fillRect(277, 45, 3, 2); g.fillRect(292, 45, 3, 2);
-    g.fillStyle = "#2b1a52";
-    g.fillRect(284, 46, 4, 1);
+    const r = (x, y, w, h, color) => { g.fillStyle = color; g.fillRect(x, y, w, h); };
+    ["#bfaef0", "#c9b8f2", "#d6c2f2", "#e4caf0", "#f2d0ee", "#ffd6ec"].forEach((c, i) => r(0, i * 13, W, 14, c));
+    // Kawaii sun, with rays
+    const sun = pix(48, 48, ({ r: p, oval, line }) => {
+      for (let i = 0; i < 12; i++) { const a = (i / 12) * Math.PI * 2; line(24 + Math.cos(a) * 17, 24 + Math.sin(a) * 17, 24 + Math.cos(a) * (i % 2 ? 20 : 22), 24 + Math.sin(a) * (i % 2 ? 20 : 22), 2, "#ffc247"); }
+      oval(24, 24, 15, 15, "#ffb62e"); oval(24, 24, 13.6, 13.6, "#ffd23f"); oval(19, 18, 5, 3, "#ffe98a");
+      p(18, 22, 2, 4, INK); p(28, 22, 2, 4, INK); p(18, 22, 1, 1, "#fff"); p(28, 22, 1, 1, "#fff"); p(22, 28, 5, 1, INK); p(21, 27, 1, 1, INK); p(27, 27, 1, 1, INK); p(14, 27, 3, 2, "#ff8cc6"); p(31, 27, 3, 2, "#ff8cc6");
+    });
+    g.imageSmoothingEnabled = false;
+    g.drawImage(sun, 264, 20);
   });
   const YARD = layer((g) => {
-    // Picket fence
-    g.fillStyle = "#fff8e4";
-    g.strokeStyle = "#a98fe6";
-    g.lineWidth = 1;
-    g.fillRect(0, 60, W, 4); g.fillRect(0, 72, W, 4);
-    for (let x = -4; x < W; x += 14) {
-      g.beginPath();
-      g.moveTo(x, 82); g.lineTo(x, 56); g.lineTo(x + 5, 50); g.lineTo(x + 10, 56); g.lineTo(x + 10, 82);
-      g.closePath(); g.fill(); g.stroke();
+    g.imageSmoothingEnabled = false;
+    const r = (x, y, w, h, color) => { g.fillStyle = color; g.fillRect(x, y, w, h); };
+    let seed = 11;
+    const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    // Far hills and fluffy trees
+    const hills = pix(W, 40, ({ oval }) => {
+      [[20, 34, 60, 20], [130, 36, 80, 18], [250, 34, 70, 20], [330, 36, 50, 18]].forEach(([x, y, a, b]) => oval(x, y, a, b, "#b9dfae"));
+      [[8, 24, 14, 12], [40, 27, 13, 10], [96, 28, 14, 10], [206, 27, 14, 11], [236, 29, 12, 9], [312, 26, 14, 11]].forEach(([x, y, a, b]) => { oval(x, y, a, b, "#7fc08a"); oval(x - 3, y - 3, a * 0.6, b * 0.6, "#9ad49a"); });
+    });
+    g.drawImage(hills, 0, 36);
+    // Picket fence, a pastel for every board
+    const PAINT = ["#fff8e4", "#ffd6ec", "#fff8e4", "#e2d6ff", "#fff8e4", "#d6f0ff"];
+    r(0, 60, W, 4, "#f2e6d0"); r(0, 64, W, 1, "#c9b8a8"); r(0, 74, W, 4, "#f2e6d0"); r(0, 78, W, 1, "#c9b8a8");
+    for (let x = -4, i = 0; x < W; x += 14, i++) {
+      const c = PAINT[i % 6];
+      r(x, 55, 11, 30, c); r(x + 1, 53, 9, 2, c); r(x + 2, 51, 7, 2, c); r(x + 4, 49, 3, 2, c);
+      r(x, 55, 2, 30, "rgba(255,255,255,.7)"); r(x + 9, 54, 2, 31, "rgba(125,90,212,.2)"); r(x + 5, 62, 1, 1, "#a98fe6"); r(x + 5, 76, 1, 1, "#a98fe6");
     }
-
-    // Lawn with little tufts
-    g.fillStyle = "#8fd16a";
-    g.fillRect(0, 80, W, H - 80);
-    g.fillStyle = "#6cb84a";
-    for (let i = 0; i < 70; i++) {
-      const x = (i * 97) % W, y = 84 + ((i * 53) % (H - 86));
-      g.fillRect(x, y, 1, 3); g.fillRect(x + 2, y - 1, 1, 4); g.fillRect(x + 4, y + 1, 1, 2);
-    }
+    // Sunflowers and a little YvyGrounds birdhouse behind the beds
+    g.drawImage(IMG.sunflower, 4, 46); g.drawImage(IMG.sunflower, 294, 50); g.drawImage(IMG.sunflower, 22, 54);
+    r(147, 56, 3, 28, "#a8714a"); r(139, 42, 19, 16, "#ff8cc6"); r(139, 42, 3, 16, "#ffb3d8"); g.fillStyle = "#7d5ad4"; g.beginPath(); g.moveTo(134, 43); g.lineTo(148.5, 32); g.lineTo(163, 43); g.fill(); r(146, 46, 5, 6, INK); r(147, 45, 3, 8, INK); r(147, 55, 3, 1, "#ffd23f");
+    // Lawn, with mowed stripes, tufts and clover
+    r(0, 83, W, H - 83, "#8fd16a"); r(0, 83, W, 2, "#6cb84a");
+    for (let y = 85; y < H; y += 24) r(0, y, W, 12, "#97d873");
+    for (let i = 0; i < 150; i++) { const x = Math.floor(rnd() * W), y = 86 + Math.floor(rnd() * (H - 90)); r(x, y, 1, 3, "#6cb84a"); r(x + 2, y - 1, 1, 4, "#6cb84a"); r(x + 4, y + 1, 1, 2, "#b4e890"); }
+    [[8, 130, "#ff8cc6"], [10, 176, "#ffd23f"], [6, 222, "#ffffff"], [311, 128, "#ffd23f"], [308, 178, "#ffffff"], [312, 224, "#ff8cc6"], [70, 134, "#ffffff"], [230, 182, "#ff8cc6"], [120, 230, "#ffd23f"]].forEach(([x, y, c]) => { r(x - 2, y, 5, 1, c); r(x, y - 2, 1, 5, c); r(x - 1, y - 1, 3, 3, c); r(x, y, 1, 1, "#ff8a1e"); r(x, y + 3, 1, 3, "#4fa64a"); });
+    // Shadows under the beds
+    ROWS.forEach((y) => r(16, y + 11, W - 30, 4, "rgba(43, 26, 82, .2)"));
+  });
+  // The beds: soil and holes behind the critters, boards and plants in front
+  const BED_BACK = pix(W, 14, ({ r, oval }) => {
+    r(18, 0, W - 36, 10, "#8f5f38"); r(18, 0, W - 36, 1, "#c98f5e"); r(21, 2, W - 42, 8, "#5f4030");
+    for (let i = 0; i < 90; i++) r(22 + ((i * 53) % (W - 46)), 2 + ((i * 7) % 6), 2, 1, i % 2 ? "#75523e" : "#4f3426");
+    COLS.forEach((x) => { oval(x, 7.5, 24, 6, "#7a5640"); oval(x, 7.5, 22, 5, "#2e1c14"); oval(x, 6.5, 18, 2.6, "#1f120c"); });
+  });
+  const BED_FRONT = pix(W, 14, ({ r, oval }) => {
+    COLS.forEach((x) => { for (let i = -22; i <= 22; i += 4) oval(x + i, 1.5, 3, 1.6, i % 8 ? "#75523e" : "#8a6448"); });
+    r(18, 1, W - 36, 11, "#b57f4e"); r(18, 1, W - 36, 2, "#d9a670"); r(18, 11, W - 36, 1, "#7d5230"); r(18, 6, W - 36, 1, "#9a6a3e");
+    for (let x = 26; x < W - 26; x += 22) { r(x, 4, 11, 1, "#a37040"); r(x + 9, 9, 9, 1, "#a37040"); }
+    [18, 108, 206, W - 22].forEach((x) => { r(x, 0, 4, 13, "#8f5f38"); r(x, 0, 1, 13, "#c98f5e"); r(x + 1, 3, 1, 1, "#e6d6c0"); r(x + 1, 9, 1, 1, "#e6d6c0"); });
   });
 
   function drawBackground(now) {
     ctx.drawImage(SKY, 0, 0, W, H);
-    // Drifting pixel clouds
-    const drift = reduceMotion ? 0 : (now / 120) % (W + 60);
-    [[30, 30], [170, 26], [250, 58]].forEach(([cx, cy], i) => {
-      const x = ((cx + drift * (0.6 + i * 0.2)) % (W + 60)) - 40;
-      ctx.fillStyle = "#ffffff";
-      ctx.fillRect(x, cy, 30, 6); ctx.fillRect(x + 6, cy - 4, 14, 4); ctx.fillRect(x + 4, cy + 6, 22, 2);
+    // Drifting clouds
+    const drift = reduceMotion ? 0 : now / 120;
+    [[30, 30], [170, 26], [250, 44]].forEach(([cx, cy], i) => {
+      const x = ((cx + drift * (0.6 + i * 0.2)) % (W + 60)) - 56;
+      sprite(IMG.cloud, x, cy - 8, 1);
     });
-
     ctx.drawImage(YARD, 0, 0, W, H);
   }
-
-  function drawBedBack(y) {
-    ctx.fillStyle = "#7a4526";
-    ctx.fillRect(18, y - 5, W - 36, 6);
-    COLS.forEach((x) => {
-      ctx.fillStyle = "#3a2416";
-      ctx.beginPath(); ctx.ellipse(x, y, 21, 5, 0, 0, Math.PI * 2); ctx.fill();
-    });
-  }
-
+  function drawBedBack(y) { sprite(BED_BACK, 0, y - 7, 1); }
   function drawBedFront(y) {
-    ctx.fillStyle = "#a5643a";
-    ctx.fillRect(18, y, W - 36, 11);
-    ctx.fillStyle = "#c8834f";
-    ctx.fillRect(18, y, W - 36, 2);
-    ctx.fillStyle = "#8a5230";
-    for (let x = 26; x < W - 26; x += 11) ctx.fillRect(x, y + 5 + (x % 3), 2, 1);
-    sprite(IMG.plant, 104, y - 22, 2);
-    sprite(IMG.plant, 200, y - 22, 2);
+    sprite(BED_FRONT, 0, y, 1);
+    sprite(IMG.plant, 97, y - 38, 1);
+    sprite(IMG.plant, 193, y - 38, 1);
   }
-
-  function drawSplatDecal(x, y, r) {
-    ctx.fillStyle = "#e8352e";
-    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
-    ctx.fillRect(x - r - 2, y - 1, 4, 3);
-    ctx.fillRect(x + r - 1, y - 3, 4, 3);
-    ctx.fillRect(x - 2, y + r - 1, 3, 5);
-    ctx.fillRect(x + 4, y + r - 2, 2, 4);
-    ctx.fillStyle = "#ffd23f";
-    ctx.fillRect(x - 3, y - 2, 1, 2); ctx.fillRect(x + 2, y + 1, 1, 2); ctx.fillRect(x, y - 4, 1, 2);
-  }
+  const drawSplatDecal = (x, y, small) => sprite(IMG.splat[small ? 1 : 0], x - 15, y - 14, 1);
 
   function drawCritter(hole, now, tags) {
     const c = hole.critter;
     if (!c || c.h <= 0) return;
-    const img = IMG[KINDS[c.kind].img];
-    const scale = 3;
-    const w = img.width * scale, h = img.height * scale;
+    if (c.state === "hit") c.wasHit = true;
+    const img = IMG[KINDS[c.kind].img][c.wasHit ? 1 : 0];
+    const w = img.width, h = img.height;
     const bob = c.state === "up" && !reduceMotion ? Math.round(Math.sin((c.t + hole.x) / 110)) : 0;
+    const shake = c.state === "hit" && c.t < 200 && !reduceMotion ? Math.round(Math.sin(c.t / 18) * 2) : 0;
     const top = hole.y - h * c.h + 3 + bob;
-    const left = hole.x - w / 2;
+    const left = hole.x - w / 2 + shake;
     ctx.save();
     ctx.beginPath();
-    ctx.rect(hole.x - 32, hole.y - 64, 64, 65);
+    ctx.rect(hole.x - 32, hole.y - 64, 64, 66);
     ctx.clip();
-    sprite(img, left, top, scale);
-    if (c.kind === "golden" && c.state !== "hit") {
+    sprite(img, left, top, 1);
+    if (c.kind === "golden" && !c.wasHit) {
       const spin = reduceMotion ? 0 : now / 250;
       ctx.fillStyle = "#fff6c2";
       for (let i = 0; i < 4; i++) {
         const a = spin + (i * Math.PI) / 2;
-        const sx = hole.x + Math.cos(a) * 19, sy = top + 12 + Math.sin(a) * 14;
+        const sx = Math.round(hole.x + Math.cos(a) * 22), sy = Math.round(top + 25 + Math.sin(a) * 18);
         ctx.fillRect(sx - 1, sy - 3, 2, 6); ctx.fillRect(sx - 3, sy - 1, 6, 2);
       }
     }
-    if (c.state === "hit" || (c.state === "fall" && c.wasHit)) {
-      c.wasHit = true;
-      drawSplatDecal(hole.x, top + 14, 8);
-    }
+    if (c.wasHit) drawSplatDecal(hole.x - 1, top + (c.kind === "golden" ? 13 : 0), false);
     ctx.restore();
     const name = KINDS[c.kind].chicken;
-    if (name && c.h > 0.6) tags.push({ name, x: hole.x, y: top - 6 });
+    if (name && c.h > 0.6) tags.push({ name, x: hole.x, y: top - 4 });
   }
 
   function drawHud() {
@@ -627,8 +651,8 @@
       [IMG.riot, "CHICKENS", "-20!", "#e8352e"],
     ];
     rows.forEach(([img, label, pts, color], i) => {
-      const y = 73 + i * 24;
-      sprite(img, 58 - img.width, y, 2);
+      const y = 72 + i * 24;
+      sprite(img[0], 34, y - 1, 0.55);
       text(label, 74, y + 12, { size: 7, align: "left", color: "#2b1a52", outline: false });
       text(pts, 262, y + 12, { size: 7, align: "right", color, outline: false });
     });
@@ -671,7 +695,7 @@
     });
     stains.forEach((s) => {
       ctx.globalAlpha = 1 - s.t / 900;
-      drawSplatDecal(s.x, s.y, 4);
+      drawSplatDecal(s.x, s.y, true);
       ctx.globalAlpha = 1;
     });
     tags.forEach((t) => text(t.name, t.x, t.y, { size: 6, color: "#fff8e4" }));
@@ -680,7 +704,7 @@
       const p = s.t / s.dur;
       const x = lerp(s.x0, s.x1, p);
       const y = lerp(s.y0, s.y1, p) - Math.sin(Math.PI * p) * 10;
-      const sc = p < 0.5 ? 3 : 2;
+      const sc = p < 0.5 ? 1.5 : 1;
       sprite(IMG.tomato, x - (IMG.tomato.width * sc) / 2, y - (IMG.tomato.height * sc) / 2, sc);
     });
     bits.forEach((b) => {

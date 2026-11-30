@@ -59,248 +59,398 @@
     document.fonts.load('40px "Chewy"');
   }
 
-  /* ---------- Pixel sprites (letter grids, like js/pixels.js) ---------- */
-  const ART = {
-    // Pets stand up like little boxers: a front-facing head (same as Bowl Brawl) on a body.
-    // Peaches: fox-faced Pomeranian, mid "hehe"
-    peaches: {
-      colors: { O: "#eeaa55", C: "#fbe3b8", D: "#b8682a", K: "#2b1a52", W: "#ffffff", P: "#ff6fa8" },
-      grid: [
-        ".DD........DD.",
-        ".DOD......DOD.",
-        ".DOOD....DOOD.",
-        ".OOOOOOOOOOOO.",
-        "OOOOOOOOOOOOOO",
-        "OOKWOOOOOOKWOO",
-        "OOKKOOOOOOKKOO",
-        "OCCOOCCCCOOCCO",
-        "CCCCCCKKCCCCCC",
-        ".CCCCCPPCCCCC.",
-        "CCCCCCCCCCCCCC",
-        "OCCCCCCCCCCCCO",
-        ".OCCCOOOOCCCO.",
-        "..CC......CC..",
-      ],
-    },
-    peachesBody: {
-      colors: { O: "#eeaa55", C: "#fbe3b8", D: "#b8682a" },
-      grid: [
-        "...OOOOOO...",
-        "..OOCCCCOO..",
-        ".OOCCCCCCOO.",
-        ".OOCCCCCCOO.",
-        ".OOCCCCCCOO.",
-        "..OOCCCCOO..",
-        "...OOOOOO...",
-        "...OO..OO...",
-        "...DO..OD...",
-        "...CC..CC...",
-      ],
-    },
-    // Lychee: gray tabby with his orange collar charm. Very dignified.
-    lychee: {
-      colors: { G: "#7d7a82", S: "#4a4650", L: "#c4bfc7", E: "#c9d86a", K: "#2b1a52", N: "#e58a9a", O: "#ff8a1e" },
-      grid: [
-        ".S..........S.",
-        ".GS........SG.",
-        ".GGS......SGG.",
-        ".GGGSGSSGSGGG.",
-        "GGGGGSGGSGGGGG",
-        "GGEKGGGGGGEKGG",
-        "SGEEGGGGGGEESS",
-        "GGGGGLLLLGGGGG",
-        "SGGGLLNNLLGGGS",
-        ".GGGLLLLLLGGG.",
-        "..GGGOOOOGGG..",
-        ".SGGGGOGGGGGS.",
-        ".GGSGGGGGGSGG.",
-        "..LL......LL..",
-      ],
-    },
-    lycheeBody: {
-      colors: { G: "#7d7a82", S: "#4a4650", L: "#c4bfc7" },
-      grid: [
-        "....GGGG....",
-        "...GSLLSG...",
-        "..GGLLLLGG..",
-        "..SGLLLLGS..",
-        "..GGLLLLGG..",
-        "..SGLLLLGS..",
-        "...GGGGGG...",
-        "...GG..GG...",
-        "...SG..GS...",
-        "...LL..LL...",
-      ],
-    },
-    // Bojjii (German Shepherd x Aussie, we think). The big guy: golden-ginger and fluffy, dark ear tips
-    // and muzzle, a cream-white chest and a brown tail.
-    bojjii: {
-      colors: { T: "#d9934a", D: "#5a3a26", L: "#f6e6cc", K: "#120e18", W: "#ffffff", N: "#2b1a1a", P: "#ff6fa8" },
-      grid: [
-        ".D........D.",
-        ".DD......DD.",
-        ".DTD....DTD.",
-        ".TTTTTTTTTT.",
-        "TTDTTTTTTDTT",
-        "TKWTTTTTTKWT",
-        "LTTTTDDTTTTL",
-        ".LTTDNNDTTL.",
-        ".LLTDDDDTLL.",
-        "..LLLPPLLL..",
-      ],
-    },
-    bojjiiBody: {
-      colors: { T: "#d9934a", S: "#b8763a", L: "#f6e6cc" },
-      grid: [
-        "...TTTTTTTT...",
-        "..TTLLLLLLTT..",
-        ".STLLLLLLLLTS.",
-        ".STLLLLLLLLTS.",
-        ".STTLLLLLLTTS.",
-        ".STTTLLLLTTTS.",
-        "..TTTTTTTTTT..",
-        "...TTTTTTTT...",
-        "...TTT..TTT...",
-        "...TTT..TTT...",
-        "...TTT..TTT...",
-        "...LLL..LLL...",
-      ],
-    },
-    // Penny: black and tan like Bojjii, with big ears, a white chest, her pink collar and red heart tag.
-    penny: {
-      colors: { B: "#2b2433", T: "#d8b088", L: "#f0dcc0", K: "#120e18", W: "#ffffff", P: "#ff8cc6", R: "#e8352e" },
-      grid: [
-        "BB..........BB",
-        "BLB........BLB",
-        "BLLB......BLLB",
-        ".BLLBBBBBBLLB.",
-        "..BBBBBBBBBB..",
-        ".BBTBBBBBBTBB.",
-        ".BKWBBBBBBKWB.",
-        ".TKKTBBBBTKKT.",
-        ".TTTTBBBBTTTT.",
-        "..TTTTBBTTTT..",
-        "..TTTTKKTTTT..",
-        "...TTTTTTTT...",
-        "...PPPPPPPP...",
-        "......RR......",
-      ],
-    },
-    pennyBody: {
-      colors: { B: "#2b2433", T: "#d8b088", W: "#ffffff", L: "#f0dcc0" },
-      grid: [
-        "...BBBBBB...",
-        "..BBWWWWBB..",
-        ".BBWWWWWWBB.",
-        ".BBWWWWWWBB.",
-        ".BBTWWWWTBB.",
-        "..BBTWWTBB..",
-        "...BBBBBB...",
-        "...TT..TT...",
-        "...TT..TT...",
-        "...LL..LL...",
-      ],
-    },
-    // Chickens stand side-on (facing right) and fight with their beaks and feet.
-    // Riot: Buff Laced Polish, a giant pom-pom that covers her eyes
-    riotSide: {
-      colors: { C: "#f7e2c2", B: "#f2d3a8", L: "#c99a62", Y: "#ffb62e", R: "#ff4d6d" },
-      grid: [
-        "..........CCCC..",
-        ".........CCCCCC.",
-        "LL......CCCCCCCC",
-        "BLB.....CCCCCCCC",
-        "BBLB....CCCCCCC.",
-        ".BBLB...BCCCCCYY",
-        ".BBBBBBBBBBBBBY.",
-        "..BLBLBLBBBBBR..",
-        "..BBLBLBLBBBBR..",
-        "..BLBLBLBLBBB...",
-        "...BBLBLBLBB....",
-        "....BBBBBBB.....",
-      ],
-    },
-    // Beyonce: Golden Laced Polish, dark-laced gold, and you can see her glare
-    beyonceSide: {
-      colors: { G: "#e8a33a", D: "#6b3e12", K: "#2b1a52", Y: "#ffb62e", R: "#ff4d6d" },
-      grid: [
-        "..........DGDG..",
-        ".........GDGDGD.",
-        "DD......DGDGDGDG",
-        "GDG.....GDGDGDGD",
-        "GGDG....DGDGKKG.",
-        ".GGDG...GGGGGGYY",
-        ".GGGGGGGGGGGGGY.",
-        "..GDGDGDGGGGGR..",
-        "..GGDGDGDGGGGR..",
-        "..GDGDGDGDGGG...",
-        "...GGDGDGDGG....",
-        "....GGGGGGG.....",
-      ],
-    },
-    // Snow: Silkie, one big white puff with turquoise ears and a little gray beak
-    snowSide: {
-      colors: { W: "#ffffff", F: "#e2dbef", K: "#2b1a52", T: "#37c6e6", Y: "#9a94a8" },
-      grid: [
-        ".........WWWW...",
-        "........WWWWWW..",
-        "WW.....WWWWWWWW.",
-        "WWW....WWWWWKWW.",
-        "WWWW...WWWWTWWYY",
-        ".WWWW..WWWWWWWY.",
-        ".WWWWWWWWWWWWW..",
-        "WWFWWFWWFWWWWW..",
-        ".WWWWWWWWWWWWW..",
-        "..WFWWFWWFWWW...",
-        "...WWWWWWWWW....",
-        "....WWWWWWW.....",
-      ],
-    },
+  /* ---------- Pixel painter: crisp little sprites built from pixel ovals and lines ---------- */
+  function pix(w, h, paint) {
+    const c = document.createElement("canvas");
+    c.width = w;
+    c.height = h;
+    const g = c.getContext("2d");
+    const r = (x, y, rw, rh, color) => { g.fillStyle = color; g.fillRect(x, y, rw, rh); };
+    const oval = (cx, cy, rx, ry, color) => {
+      g.fillStyle = color;
+      for (let y = Math.floor(cy - ry); y <= cy + ry; y++) for (let x = Math.floor(cx - rx); x <= cx + rx; x++) {
+        const dx = (x + 0.5 - cx) / rx, dy = (y + 0.5 - cy) / ry;
+        if (dx * dx + dy * dy <= 1) g.fillRect(x, y, 1, 1);
+      }
+    };
+    const line = (x0, y0, x1, y1, size, color) => {
+      const n = Math.max(1, Math.ceil(Math.hypot(x1 - x0, y1 - y0)));
+      g.fillStyle = color;
+      for (let i = 0; i <= n; i++) g.fillRect(Math.round(x0 + ((x1 - x0) * i) / n - size / 2), Math.round(y0 + ((y1 - y0) * i) / n - size / 2), size, size);
+    };
+    const tri = (pts, color) => {
+      const [[ax, ay], [bx, by], [cx, cy]] = pts;
+      const side = (px, py, qx, qy, x, y) => (x - qx) * (py - qy) - (px - qx) * (y - qy);
+      g.fillStyle = color;
+      for (let y = Math.floor(Math.min(ay, by, cy)); y <= Math.max(ay, by, cy); y++) for (let x = Math.floor(Math.min(ax, bx, cx)); x <= Math.max(ax, bx, cx); x++) {
+        const s1 = side(ax, ay, bx, by, x + 0.5, y + 0.5), s2 = side(bx, by, cx, cy, x + 0.5, y + 0.5), s3 = side(cx, cy, ax, ay, x + 0.5, y + 0.5);
+        if ((s1 >= 0 && s2 >= 0 && s3 >= 0) || (s1 <= 0 && s2 <= 0 && s3 <= 0)) g.fillRect(x, y, 1, 1);
+      }
+    };
+    paint({ g, r, oval, line, tri });
+    return c;
+  }
+  // A tapered, round-ended limb drawn row by row, so it's crisp at any angle
+  function limbOn(g, x0, y0, r0, x1, y1, r1, color) {
+    const top = Math.floor(Math.min(y0 - r0, y1 - r1)), bottom = Math.ceil(Math.max(y0 + r0, y1 + r1));
+    const left = Math.floor(Math.min(x0 - r0, x1 - r1)), right = Math.ceil(Math.max(x0 + r0, x1 + r1));
+    const dx = x1 - x0, dy = y1 - y0, len = dx * dx + dy * dy || 1;
+    g.fillStyle = color;
+    for (let y = top; y <= bottom; y++) {
+      let a = null, b = 0;
+      for (let x = left; x <= right; x++) {
+        const px = x + 0.5 - x0, py = y + 0.5 - y0;
+        const t = Math.min(1, Math.max(0, (px * dx + py * dy) / len));
+        const ex = px - dx * t, ey = py - dy * t, r = r0 + (r1 - r0) * t;
+        if (ex * ex + ey * ey <= r * r) { if (a === null) a = x; b = x; }
+      }
+      if (a !== null) g.fillRect(a, y, b - a + 1, 1);
+    }
+  }
+  const INK = "#2b1a52";
+  const puff = (g, x, y, r, color) => limbOn(g, x, y, r, x, y, r, color);   // a crisp round dot
+  // A white copy of a sprite, for the flash when a hit lands
+  function whiteCopy(img) {
+    return pix(img.width, img.height, ({ g }) => { g.drawImage(img, 0, 0); g.globalCompositeOperation = "source-in"; g.fillStyle = "#ffffff"; g.fillRect(0, 0, img.width, img.height); });
+  }
 
-    // The Critter of the Month Crown: the prize everyone is fighting over
-    crown: {
-      colors: { K: "#2b1a52", Y: "#ffd23f", D: "#e0a800", R: "#ff4d6d", B: "#7cc6ff" },
-      grid: [
-        ".K...K...K.",
-        "KYK.KYK.KYK",
-        "KYYKYYYKYYK",
-        "KYYYYYYYYYK",
-        "KYRYYBYYRYK",
-        "KYYYYYYYYYK",
-        "KDDDDDDDDDK",
-        "KKKKKKKKKKK",
-      ],
-    },
+  /* ---------- The fighters ---------- */
+  // Pets stand up like little boxers: a front-facing head on a body. Each head is painted in every
+  // mood, looking left and right. A sheet remembers where the old letter-grid box sits inside the
+  // painting (bx, by, bw, bh), so ears and fluff can stick out without changing anyone's size.
+  const SHEET = {};
+  // w, h: the size the game thinks this sprite is (in chunky grid pixels)
+  function sheet(name, w, h, box, frames) {
+    SHEET[name] = Object.assign({ w, h, frames, flash: {} }, box);
+    Object.keys(frames).forEach((k) => { SHEET[name].flash[k] = whiteCopy(Array.isArray(frames[k]) ? frames[k][0] : frames[k]); });
+  }
+  const MOODS = ["calm", "glare", "hurt", "happy", "ko"];
+  // One eye, 5 wide. style: "button" (all dark, only the shine moves), "round" (white with a pupil), or a color (cat eyes)
+  function eye(r, x, y, look, mood, style, dark, lid) {
+    if (mood === "hurt") { const L = look ? 0 : 1; for (let i = 0; i < 3; i++) { r(L ? x + 3 - i * 2 + 1 : x + i * 2 - 1, y + 1 + i, 2, 1, dark); r(L ? x + 3 - i * 2 + 1 : x + i * 2 - 1, y + 5 - i, 2, 1, dark); } return; }
+    if (mood === "ko") { for (let i = 0; i < 5; i++) { r(x + i, y + i + 1, 1, 1, dark); r(x + 4 - i, y + i + 1, 1, 1, dark); } return; }
+    if (mood === "happy") { r(x, y + 4, 1, 2, dark); r(x + 1, y + 3, 1, 1, dark); r(x + 2, y + 2, 2, 1, dark); r(x + 4, y + 3, 1, 1, dark); r(x + 5, y + 4, 1, 2, dark); return; }
+    if (style === "button") { r(x, y + 1, 5, 5, dark); r(x + 1, y, 3, 7, dark); r(x + (look > 0 ? 3 : 0), y + 1, 2, 2, "#ffffff"); r(x + (look > 0 ? 1 : 3), y + 5, 1, 1, "#8a5a48"); }
+    else {
+      const white = style === "round" ? "#ffffff" : style;
+      r(x, y + 1, 5, 5, white); r(x + 1, y, 3, 7, white);
+      const px = look > 0 ? x + 2 : x; r(px, y + 1, 3, 5, dark); r(look > 0 ? px : px + 1, y, 2, 7, dark); r(px + 1, y + 1, 1, 2, "#ffffff");
+    }
+    if (mood === "glare") { r(x - 1, y - 1, 7, 4, lid); r(x - 1, y + 3, 7, 1, dark); }
+  }
+  // Both eyes: "hurt" squeezes them shut toward the nose, like > <
+  function eyes(r, xl, xr, y, look, mood, style, dark, lid) {
+    if (mood === "hurt") { eye(r, xl, y, 1, mood, style, dark, lid); eye(r, xr, y, 0, mood, style, dark, lid); }
+    else { eye(r, xl, y, look, mood, style, dark, lid); eye(r, xr, y, look, mood, style, dark, lid); }
+  }
+  function heads(name, w, h, box, cw, ch, paint) {
+    const frames = {};
+    MOODS.forEach((m) => { frames[m] = [-1, 1].map((look) => pix(cw, ch, (p) => paint(p, m, look))); });
+    sheet(name, w, h, box, frames);
+  }
 
-    // Tiny side-view critters for the crowd (the same sprites as the trading cards; they face left)
-    miniRiot: {
-      colors: { C: "#f7e2c2", B: "#f2d3a8", L: "#c99a62", Y: "#ffb62e" },
-      grid: ["..CCCC......", ".CCCCCC.....", "CCCCCCCC....", ".CCCCCC.....", "YYBBBB......", ".BBBBBB..BB.", "..BLBLBBBBB.", "..BBLBLBLBB.", "..BLBLBLBB..", "...BBBBBB...", ".....Y.Y....", "....YY.YY..."],
-    },
-    miniBeyonce: {
-      colors: { G: "#e8a33a", D: "#6b3e12", K: "#2b1a52", Y: "#ffb62e" },
-      grid: ["..DGDG......", ".GDGDGD.....", "DGDGDGDG....", ".GDGDGD.....", "YYGKGG......", ".GGGGGG..DD.", "..GDGDGGGDD.", "..GGDGDGDGG.", "..GDGDGDGG..", "...GGGGGG...", ".....Y.Y....", "....YY.YY..."],
-    },
-    miniSnow: {
-      colors: { W: "#ffffff", F: "#e2dbef", K: "#2b1a52", T: "#37c6e6", Y: "#9a94a8", S: "#8a84a3" },
-      grid: ["..WWWW......", ".WWWWWW.....", "WWWWWWWW....", ".WWKWWWW....", "YYWWTWWW....", ".WWWWWWW.WW.", "WWWWWWWWWWWW", "WWFWWFWWWFWW", ".WWWWWWWWWW.", "..WWWWWWWW..", "...SSS.SSS..", "...S.....S.."],
-    },
-    miniPeaches: {
-      colors: { O: "#f5a04a", L: "#ffd6a0", K: "#2b1a52" },
-      grid: ["............", "..O.O.......", "..OOOO......", ".OKOOOO...O.", "KOLLOOOO.OO.", ".LLOOOOOOOO.", "..OOOOOOOOO.", "..OOOOOOOOO.", "..LOOOOOOOO.", "..OOOOOOOO..", "..OO....OO..", "..OO....OO.."],
-    },
-    miniBojjii: {
-      colors: { T: "#d9934a", B: "#8a5230", L: "#f6e6cc", K: "#2b1a52" },
-      grid: ["..B.B.......", "..BTT.......", ".TKTT.......", "BTTTT.......", ".LTTTBBBBB.T", "..TTBBBBBBTT", "..TTTBBBBTT.", "..TTTTTTTT..", "..LT....TL..", "..T.....T...", "..T.....T...", ".TT....TT..."],
-    },
-    miniLychee: {
-      colors: { G: "#9a8a78", D: "#5a4a3e", L: "#d8ccb8", K: "#2b1a52", P: "#ff8cc6" },
-      grid: ["............", "............", "..G.G.......", "..GGG......G", ".GKGG......G", "PGLGG......G", ".LLGG.....G.", "..GGDGDGDGG.", "..GGGDGDGGG.", "..GDGGGGDGG.", "..GG....GG..", "..GG....GG.."],
-    },
-    miniPenny: {
-      colors: { B: "#2b2433", T: "#d8b088", W: "#ffffff", P: "#ff6fa8" },
-      grid: ["............", "............", "..B..B......", "..BTTB......", ".BWBB.......", "TTTBB....B..", "PTTBBBBBBBB.", "..WWBBBBBBB.", "..WWBBBBBB..", "..TT....TT..", "..TT....TT..", "..TT....TT.."],
-    },
+  // Peaches: a fox-faced apricot Pomeranian, mid "hehe"
+  heads("peaches", 14, 14, { bx: 8, by: 9, bw: 28, bh: 28 }, 44, 42, ({ r, oval, line, tri }, m, look) => {
+    const O = "#f2a95e", L = "#ffd9a8", D = "#d8873c", C = "#fff0dc", K2 = "#2b1418";
+    // Fluffy ruff
+    [[8, 27, 6], [36, 27, 6], [11, 33, 6], [33, 33, 6], [17, 36, 5.6], [27, 36, 5.6], [22, 36, 5], [8, 21, 5], [36, 21, 5]].forEach(([x, y, n]) => oval(x, y, n, n, L));
+    [[7, 28], [37, 28], [12, 35], [32, 35], [18, 38], [26, 38]].forEach(([x, y]) => r(x, y, 2, 1, "#eebb80"));
+    // Ears
+    tri([[9, 20], [8, 3], [20, 12]], O); tri([[35, 20], [36, 3], [24, 12]], O); tri([[11, 16], [10, 7], [17, 12]], "#ffb0a0"); tri([[33, 16], [34, 7], [27, 12]], "#ffb0a0"); r(8, 2, 2, 4, D); r(34, 2, 2, 4, D);
+    // Head, pale cheeks and brows
+    oval(22, 22, 14, 12, O); oval(22, 14, 8, 3, "#f8bb78"); tri([[19, 11], [25, 11], [22, 20]], "#f8bb78");
+    oval(13, 27, 6, 6, L); oval(31, 27, 6, 6, L); oval(22, 29, 8, 6.4, C); oval(15, 17, 2.4, 1.6, L); oval(29, 17, 2.4, 1.6, L);
+    eyes(r, 12, 27, 19, look, m, "button", K2, O);
+    r(10, 26, 4, 2, "#ff9a8a"); r(30, 26, 4, 2, "#ff9a8a");
+    oval(22, 25.5, 2.8, 2, "#1d1418"); r(21, 24, 2, 1, "#6a5a66");
+    if (m === "hurt" || m === "ko") { oval(22, 31, 3, 2.4, "#7a2238"); r(21, 32, 3, 1, "#ff8aa4"); }
+    else if (m === "glare") { r(18, 30, 8, 1, K2); r(19, 31, 1, 2, "#fff"); r(24, 31, 1, 2, "#fff"); }
+    else { r(17, 29, 1, 1, K2); r(26, 29, 1, 1, K2); r(18, 30, 8, 4, "#5a1a2a"); r(19, 34, 6, 1, "#5a1a2a"); r(19, 32, 6, 3, "#ff8aa4"); r(20, 35, 4, 1, "#ff8aa4"); r(22, 32, 1, 3, "#e0607e"); r(18, 30, 1, 1, "#fff"); r(25, 30, 1, 1, "#fff"); }
+  });
+  // Lychee: gray tabby with his orange collar charm. Very dignified.
+  heads("lychee", 14, 14, { bx: 8, by: 9, bw: 28, bh: 28 }, 44, 40, ({ r, oval, line, tri }, m, look) => {
+    const G = "#8a8078", S = "#4c4540", L = "#cfc5b9", G2 = "#9c9289", K2 = "#1d1a22";
+    tri([[8, 22], [7, 2], [20, 12]], G); tri([[36, 22], [37, 2], [24, 12]], G); tri([[10, 17], [9, 7], [17, 12]], "#e8a9a4"); tri([[34, 17], [35, 7], [27, 12]], "#e8a9a4"); r(7, 1, 2, 4, S); r(35, 1, 2, 4, S);
+    oval(22, 24, 15, 12.6, G); oval(22, 15, 9, 3, G2);
+    // Tabby "M", cheek stripes
+    [[17, 12, 2, 6], [21, 11, 3, 8], [26, 12, 2, 6]].forEach(([x, y, w2, h2]) => r(x, y, w2, h2, S)); r(15, 14, 2, 3, S); r(28, 14, 2, 3, S);
+    [[8, 24], [9, 28], [8, 32]].forEach(([x, y], i) => { r(x, y, 5 - i, 2, S); r(44 - x - 5 + i, y, 5 - i, 2, S); });
+    oval(22, 30, 8, 5.4, L); oval(22, 26, 3, 4, G2);
+    eyes(r, 12, 27, 20, look, m, "#b9cf6a", K2, G);
+    if (m === "calm") { r(11, 20, 7, 1, S); r(26, 20, 7, 1, S); }   // permanently unimpressed
+    tri([[19, 26], [25, 26], [22, 29]], "#e58a9a"); r(20, 26, 2, 1, "#f5b6c0");
+    if (m === "hurt" || m === "ko") oval(22, 32, 2.6, 2.4, "#7a2238");
+    else { r(22, 29, 1, 2, S); line(22, 31, 18, 32, 1, S); line(22, 31, 26, 32, 1, S); }
+    [[3, 28, 12, 29], [3, 33, 12, 31], [41, 28, 32, 29], [41, 33, 32, 31]].forEach(([a, b, c, d]) => line(a, b, c, d, 1, "#f4eee6"));
+    r(14, 36, 16, 2, "#ff8a1e"); r(14, 36, 16, 1, "#ffb066"); oval(22, 38, 2.4, 2, "#ffd23f");
+  });
+  // Bojjii: golden-ginger and fluffy, dark ear tips and muzzle, cream-white chest
+  heads("bojjii", 12, 10, { bx: 8, by: 12, bw: 36, bh: 30 }, 52, 46, ({ r, oval, line, tri }, m, look) => {
+    const F = "#d9934a", D = "#b8763a", L = "#ecb873", K2 = "#5a3a26", C = "#f6e6cc", N = "#1d1418";
+    tri([[10, 24], [6, 1], [23, 14]], K2); tri([[42, 24], [46, 1], [29, 14]], K2); tri([[12, 23], [10, 10], [21, 15]], F); tri([[40, 23], [42, 10], [31, 15]], F); tri([[13, 20], [11, 10], [18, 15]], "#f0b088"); tri([[39, 20], [41, 10], [34, 15]], "#f0b088");
+    // Fluffy cheeks
+    [[10, 29, 6], [42, 29, 6], [13, 35, 5.4], [39, 35, 5.4]].forEach(([x, y, n]) => oval(x, y, n, n, L)); [[8, 31], [42, 31], [12, 38], [38, 38]].forEach(([x, y]) => r(x, y, 2, 1, D));
+    oval(26, 26, 17, 13.4, F); oval(26, 17, 10, 3.4, L); r(25, 14, 3, 6, D); oval(17, 21, 2.6, 1.6, "#f2cf9a"); oval(35, 21, 2.6, 1.6, "#f2cf9a");
+    oval(26, 36, 9, 5, C);
+    oval(26, 31, 9, 6.6, "#7a5038"); oval(26, 28, 5.4, 4.6, "#69432f");
+    eyes(r, 14, 32, 22, look, m, "round", "#3a2016", F);
+    if (m === "calm") { r(14, 21, 5, 1, K2); r(33, 21, 5, 1, K2); }
+    oval(26, 28, 4, 2.8, N); r(24, 26, 3, 1, "#6a5a66");
+    if (m === "hurt" || m === "ko") { oval(26, 35, 4, 2.6, "#7a2238"); r(24, 36, 4, 1, "#ff8aa4"); }
+    else if (m === "glare") { r(22, 34, 8, 1, N); r(21, 33, 1, 1, N); r(30, 33, 1, 1, N); }
+    else { r(26, 31, 1, 2, N); r(20, 32, 1, 1, N); r(21, 33, 5, 1, N); r(27, 33, 5, 1, N); r(32, 32, 1, 1, N); r(23, 34, 7, 5, "#ff8aa4"); r(24, 39, 5, 2, "#ff8aa4"); r(26, 34, 1, 5, "#e0607e"); }
+  });
+  // Penny: black and tan, with big ears, a white chest, her pink collar and heart tag
+  heads("penny", 14, 14, { bx: 8, by: 11, bw: 28, bh: 28 }, 44, 44, ({ r, oval, line, tri }, m, look) => {
+    const B = "#2f2838", H = "#4a4158", T = "#d8b088", L = "#f0dcc0", K2 = "#120e18";
+    tri([[10, 24], [2, 1], [20, 14]], T); tri([[34, 24], [42, 1], [24, 14]], T); tri([[11, 22], [5, 6], [17, 15]], "#e8a9a4"); tri([[33, 22], [39, 6], [27, 15]], "#e8a9a4"); line(3, 2, 10, 22, 2, B); line(40, 2, 33, 22, 2, B);
+    oval(22, 24, 13.6, 12, B); oval(22, 15, 7, 3, H); r(16, 15, 4, 1, H);
+    // Tan brows, cheeks and muzzle with a pale stripe
+    oval(15, 19, 3.4, 2.4, T); oval(29, 19, 3.4, 2.4, T);
+    oval(13, 29, 6, 5, T); oval(31, 29, 6, 5, T); oval(22, 30, 8.4, 6.4, L); oval(22, 25, 3.2, 5, T);
+    eyes(r, 12, 27, 20, look, m, "button", m === "calm" || m === "glare" ? K2 : "#f0dcc0", B);
+    if (m === "calm" || m === "glare") { r(11, 20, 1, 5, L); r(32, 20, 1, 5, L); }
+    oval(22, 28, 3.2, 2.2, K2); r(20, 27, 2, 1, "#6a5a66");
+    if (m === "hurt" || m === "ko") { oval(22, 33, 2.8, 2.2, "#7a2238"); }
+    else if (m === "happy") { r(17, 31, 1, 1, K2); r(18, 32, 8, 1, K2); r(26, 31, 1, 1, K2); r(20, 33, 4, 3, "#ff8aa4"); }
+    else { r(22, 30, 1, 2, K2); r(18, 32, 4, 1, K2); r(23, 32, 4, 1, K2); }
+    r(12, 37, 20, 3, "#ff8cc6"); r(12, 37, 20, 1, "#ffc2df");
+    [[20, 40], [23, 40]].forEach(([x, y]) => r(x, y, 2, 2, "#e8352e")); r(20, 41, 5, 2, "#e8352e"); r(21, 43, 3, 1, "#e8352e");
+  });
+
+  // Standing bodies (24x20 boxes; Bojjii's is 28x24)
+  const body = (name, w, h, cw, ch, paint) => sheet(name + "Body", w, h, { bx: 5, by: 3, bw: w * 2, bh: h * 2 }, { calm: pix(cw, ch, paint) });
+  body("peaches", 12, 10, 34, 24, ({ r, oval, line, tri }) => {
+    const O = "#f2a95e", L = "#ffd9a8", D = "#d8873c", C = "#fff0dc";
+    oval(17, 10, 11, 9, O); oval(8, 11, 3, 6, D); oval(17, 9, 7.6, 8, C); [[13, 8], [19, 6], [16, 12], [21, 11]].forEach(([x, y]) => r(x, y, 2, 1, L));
+    oval(17, 5, 2.6, 2.4, "#ff9ebb"); r(16, 4, 1, 1, "#fff");
+  });
+  body("lychee", 12, 10, 34, 24, ({ r, oval }) => {
+    const G = "#8a8078", S = "#4c4540", L = "#cfc5b9";
+    oval(17, 10, 10, 9, G); oval(17, 11, 5.6, 7.4, L); [[8, 6], [7, 10], [8, 14]].forEach(([x, y]) => { r(x, y, 4, 2, S); r(34 - x - 4, y, 4, 2, S); });
+   
+  });
+  body("bojjii", 14, 12, 38, 28, ({ r, oval, line }) => {
+    const F = "#d9934a", D = "#b8763a", L = "#ecb873", C = "#f6e6cc";
+    oval(19, 13, 13, 10.4, F); oval(8, 12, 3, 7, D); oval(30, 12, 3, 7, D); oval(19, 9, 9, 9, C); [[14, 8], [20, 6], [17, 12], [23, 11], [19, 15]].forEach(([x, y]) => r(x, y, 2, 1, "#dcc6a2"));
+   
+  });
+  body("penny", 12, 10, 34, 24, ({ r, oval }) => {
+    const B = "#2f2838", H = "#4a4158", T = "#d8b088", W2 = "#fff8ee";
+    oval(17, 10, 10, 9, B); oval(9, 10, 2, 5, H); oval(17, 9, 5.6, 8, W2); oval(17, 15, 4, 3, T);
+   
+  });
+
+  // Chickens stand side-on (facing right) and fight with their beaks and feet
+  const WINGS = ["rest", "up", "out"];
+  function bird(name, c) {
+    const frames = {};
+    ["calm", "hurt"].forEach((m) => WINGS.forEach((w) => {
+      frames[m + w] = pix(72, 64, ({ r, oval, line, tri }) => {
+        // Tail
+        [[18, 32, 8, 22], [17, 34, 4, 28], [17, 37, 4, 34], [19, 30, 13, 18]].forEach(([a, b, x, y], i) => line(a, b, x, y, 5, i % 2 ? c.mid : c.dark));
+        [[10, 24], [6, 29], [5, 35], [14, 20]].forEach(([x, y]) => oval(x, y, 3, 3, c.dark));
+        // Body
+        oval(29, 41, 18, 12, c.mid); oval(30, 40, 17, 11.4, c.base); oval(40, 42, 9, 9.4, c.light);
+        [[22, 47], [28, 50], [34, 50], [40, 49], [45, 45], [42, 41], [36, 45], [46, 40], [30, 46]].forEach(([x, y]) => { r(x - 2, y, 2, 1, c.lace); r(x - 1, y + 1, 3, 1, c.lace); r(x + 1, y, 2, 1, c.lace); });
+        // Neck, head
+        line(43, 38, 50, 28, 11, c.light); oval(51, 27, 8, 7.4, c.light); [[44, 34], [48, 36], [45, 39]].forEach(([x, y]) => { r(x, y, 2, 1, c.lace); r(x + 1, y + 1, 2, 1, c.lace); });
+        // Beak, wattles
+        oval(55, 35, 2.4, 3.6, "#e0263e"); oval(57, 34, 2, 3, "#ff4f5e");
+        tri([[56, 24], [56, 31], [66, 29]], "#e0902a"); tri([[56, 24], [56, 28], [65, 28]], "#ffc247"); r(58, 26, 1, 1, "#fff0b8");
+        if (m === "hurt") { tri([[56, 30], [56, 34], [63, 35]], "#d9801a"); r(57, 30, 5, 1, "#7a2238"); }
+        // The hairdo
+        [[42, 16, 7], [58, 15, 6.4], [46, 9, 7], [54, 8, 7], [50, 6, 6.4], [41, 22, 4.6]].forEach(([x, y, n]) => oval(x, y, n, n, c.pomD));
+        oval(50, 15, 11, 9.4, c.pom); [[43, 15, 5.6], [57, 14, 5.4], [46, 9, 5.8], [54, 8, 5.8], [50, 7, 5.4], [46, 20, 4.4], [53, 20, 4.4]].forEach(([x, y, n]) => oval(x, y, n, n, c.pom));
+        [[42, 10], [47, 5], [53, 4], [57, 10], [41, 16], [46, 14], [52, 11], [56, 17], [49, 18], [44, 20]].forEach(([x, y]) => { r(x, y, 3, 1, c.pomL); r(x + 1, y + 1, 1, 1, c.pomL); });
+        if (c.eye) {
+          r(52, 24, 5, 4, "#fff6dc"); r(53, 24, 3, 4, "#1d1018"); r(54, 24, 1, 1, "#fff"); r(50, 23, 8, 1, "#1d1018");
+          if (m === "hurt") { r(50, 22, 8, 7, c.light); for (let i = 0; i < 5; i++) { r(51 + i, 23 + i, 1, 1, "#1d1018"); r(55 - i, 23 + i, 1, 1, "#1d1018"); } }
+          else { r(50, 22, 3, 1, "#1d1018"); r(56, 24, 2, 1, "#1d1018"); }
+        } else if (m === "hurt") { oval(54, 24, 3.4, 3.4, "#fff6dc"); r(53, 23, 2, 2, "#1d1018"); }    // ...so THAT'S where Riot's eyes are
+        // Wing
+        if (w === "up") { tri([[20, 40], [38, 40], [22, 10]], c.dark); tri([[22, 40], [36, 40], [24, 15]], c.mid); tri([[25, 40], [34, 40], [26, 22]], c.base); line(24, 34, 23, 18, 1, c.lace); line(28, 36, 25, 22, 1, c.lace); }
+        else if (w === "out") { tri([[26, 34], [28, 46], [60, 40]], c.dark); tri([[27, 35], [29, 45], [57, 40]], c.mid); oval(32, 40, 7, 5, c.base); line(34, 38, 54, 39, 1, c.lace); line(34, 42, 52, 41, 1, c.lace); }
+        else { oval(28, 39, 11, 7.6, c.dark); oval(29, 38, 10.4, 7, c.mid); oval(30, 37, 8, 5, c.base); [[22, 37], [26, 40], [31, 41], [27, 35], [33, 37]].forEach(([x, y]) => { r(x, y, 3, 1, c.lace); r(x + 1, y + 1, 3, 1, c.lace); }); }
+      });
+    }));
+    sheet(name, 16, 12, { bx: 12, by: 16, bw: 48, bh: 36 }, frames);
+  }
+  // Riot: Buff Laced Polish, a giant pom-pom that covers her eyes
+  bird("riotSide", { base: "#f2dcb8", light: "#f9ead0", mid: "#e2c596", dark: "#c99a62", lace: "#cda16a", pom: "#fbeed6", pomD: "#e2c596", pomL: "#e8cfa4" });
+  // Beyonce: Golden Laced Polish, dark-laced gold, and you can see her glare
+  bird("beyonceSide", { base: "#c98a3e", light: "#e0a552", mid: "#a8662a", dark: "#40281c", lace: "#40281c", pom: "#40281c", pomD: "#26150f", pomL: "#c9862e", eye: true });
+  // Snow: Silkie, one big white puff with turquoise ears and a little gray beak
+  (() => {
+    const frames = {}, W2 = "#ffffff", F = "#ece6f7", S = "#d3c9e6";
+    ["calm", "hurt"].forEach((m) => WINGS.forEach((w) => {
+      frames[m + w] = pix(72, 64, ({ r, oval, line, tri }) => {
+        [[12, 32, 8], [8, 38, 7], [16, 26, 7], [14, 40, 8]].forEach(([x, y, n]) => oval(x, y, n, n, S)); [[12, 31, 7], [8, 37, 6], [16, 26, 6]].forEach(([x, y, n]) => oval(x, y, n, n, F)); [[12, 30, 5], [16, 25, 4.4], [8, 36, 4]].forEach(([x, y, n]) => oval(x, y, n, n, W2));
+        oval(31, 41, 19, 13, S); oval(31, 40, 18.4, 12, F); oval(33, 38, 16, 10, W2);
+        [[18, 46, 5], [26, 50, 5], [35, 50, 5], [44, 47, 5]].forEach(([x, y, n]) => { oval(x, y, n, n, S); oval(x, y - 1, n - 0.6, n - 0.8, W2); });
+        [[22, 42], [30, 46], [38, 44], [45, 40], [27, 36], [36, 34]].forEach(([x, y]) => { line(x, y, x - 1, y + 3, 1, S); line(x + 3, y, x + 2, y + 2, 1, S); });
+        line(44, 38, 50, 26, 12, W2); oval(47, 36, 8, 7, W2); oval(43, 36, 2, 5, F);
+        // Puffy topknot
+        [[44, 14, 6.4], [56, 13, 6], [50, 9, 7.4], [47, 6, 4.4], [54, 6, 4.4]].forEach(([x, y, n]) => oval(x, y, n, n, S)); [[44, 14, 5.6], [56, 13, 5.2], [50, 10, 6.8], [47, 6, 3.6], [54, 6, 3.6]].forEach(([x, y, n]) => oval(x, y, n, n, W2));
+        oval(51, 23, 9.6, 9, W2); [[42, 20], [45, 12], [52, 6], [49, 15], [56, 16]].forEach(([x, y]) => line(x, y, x + 1, y - 3, 1, S));
+        oval(47.5, 26, 2.6, 3, "#37c6e6"); r(46, 25, 2, 1, "#bff2ff");
+        if (m === "hurt") { for (let i = 0; i < 4; i++) { r(52 + i, 20 + i, 1, 1, INK); r(55 - i, 20 + i, 1, 1, INK); } } else { r(52, 20, 4, 5, INK); r(53, 19, 2, 7, INK); r(54, 20, 1, 2, "#fff"); }
+        r(54, 26, 3, 2, "#ffb3cf");
+        tri([[58, 21], [58, 28], [66, 26]], "#7f7a92"); tri([[58, 21], [58, 25], [65, 25]], "#a8a2ba"); if (m === "hurt") { tri([[58, 27], [58, 31], [63, 31]], "#6c667e"); }
+        oval(54, 30, 3, 2.4, "#8f6f9a");
+        if (w === "up") { [[26, 30, 8], [24, 22, 7], [22, 15, 5]].forEach(([x, y, n]) => oval(x, y, n, n, S)); [[26, 30, 7], [24, 22, 6], [22, 15, 4]].forEach(([x, y, n]) => oval(x, y, n, n, W2)); }
+        else if (w === "out") { [[34, 40, 8], [44, 40, 7], [53, 39, 5.4]].forEach(([x, y, n]) => oval(x, y, n, n, S)); [[34, 39, 7], [44, 39, 6], [53, 38, 4.4]].forEach(([x, y, n]) => oval(x, y, n, n, W2)); }
+        else { oval(28, 40, 10, 7, S); oval(29, 38.6, 10, 6.6, W2); [[22, 42], [27, 44], [32, 44]].forEach(([x, y]) => line(x, y, x - 1, y + 2, 1, S)); }
+      });
+    }));
+    sheet("snowSide", 16, 12, { bx: 12, by: 16, bw: 48, bh: 36 }, frames);
+  })();
+
+  // The whole crew from the side, for the crowd and the stories
+  function hen(c, o) {
+    return pix(36, 36, ({ r, oval, line, tri }) => {
+      // Facing left. Tail, body, wing
+      [[27, 14, 30, 7], [28, 15, 33, 10], [28, 17, 34, 14]].forEach(([a, b, x, y]) => line(a, b, x, y, 3, c.dark));
+      line(27, 15, 31, 9, 2, c.mid);
+      const legY = o.fly ? 29 : 28;
+      [[16], [21]].forEach(([x]) => { line(x, legY, o.fly ? x + 3 : x, o.fly ? 32 : 33, 2, "#f0a63a"); if (!o.fly) { r(x - 3, 33, 5, 1, "#f0a63a"); } });
+      oval(19, 21, 11, 8.5, c.base);
+      oval(14, 23, 6.5, 6.5, c.light);
+      // Laced feathers
+      [[12, 22], [16, 25], [20, 27], [13, 27], [24, 25], [17, 21]].forEach(([x, y]) => { r(x, y, 2, 1, c.lace); r(x + 2, y - 1, 1, 1, c.lace); });
+      if (o.fly) { tri([[16, 21], [29, 21], [24, o.up ? 4 : 33]], c.mid); tri([[18, 21], [26, 21], [23, o.up ? 9 : 29]], c.light); }
+      else { oval(22, 20, 6.5, 5, c.mid); [[18, 20], [21, 22], [24, 20], [21, 18]].forEach(([x, y]) => r(x, y, 2, 1, c.lace)); }
+      // Neck, head, big fancy hairdo
+      line(13, 19, 10, 13, 6, c.light);
+      oval(9.5, 12, 4.6, 4.4, c.light);
+      tri([[6, 12], [1, 14], [6, 15]], "#ffb62e");
+      r(6, 16, 2, 3, "#e8423f");
+      oval(11, 7.5, 7.2, 6, c.pom);
+      [[5, 8], [7, 3], [12, 2], [16, 5], [17, 9], [6, 11]].forEach(([x, y]) => oval(x, y, 2.2, 2.2, c.pom));
+      [[7, 5], [11, 4], [14, 7], [9, 8], [12, 9]].forEach(([x, y]) => r(x, y, 2, 1, c.pomL));
+      if (c.eye) {
+        r(7, 11, 3, 3, "#fff6dc"); r(7, 12, 2, 2, "#1d1018"); r(6, 10, 4, 1, c.dark);   // the Signature Glare
+        if (o.wow) { r(6, 10, 4, 4, "#fff6dc"); r(7, 11, 2, 2, "#1d1018"); }
+      } else if (o.wow) { r(7, 12, 3, 3, "#fff6dc"); r(7, 13, 2, 2, "#1d1018"); }        // ...so THAT'S where Riot's eyes are
+    });
+  }
+  const RIOT = { base: "#f2dcb8", light: "#f9ead0", mid: "#e6c99c", dark: "#c99a62", lace: "#cda16a", pom: "#fbeed6", pomL: "#e8c998" };
+  const BEYONCE = { base: "#7a4a1c", light: "#b97a2a", mid: "#8c5520", dark: "#33201a", lace: "#33201a", pom: "#33201a", pomL: "#c9862e", eye: true };
+  const HEN = {};
+  [["riot", RIOT], ["beyonce", BEYONCE]].forEach(([n, c]) => {
+    HEN[n] = { sit: hen(c, {}), wow: hen(c, { wow: true }), up: hen(c, { fly: true, up: true }), down: hen(c, { fly: true }) };
+  });
+  const PEA = [0, 1].map((step) => pix(36, 34, ({ r, oval, line, tri }) => {
+    const O = "#f2a95e", L = "#ffd9a8", D = "#d8873c", C = "#fff0dc";
+    oval(8, 14, 6, 6.5, L); oval(7, 12, 4, 4, C); oval(10, 18, 4, 4, O);
+    const l = step ? [[9, -3], [15, 3], [20, -3], [25, 3]] : [[11, 2], [14, -2], [21, 2], [24, -2]];
+    l.forEach(([x, d], i) => { line(x, 26, x + d, 31, 3, i % 2 ? D : O); r(x + d - 1, 31, 4, 2, C); });
+    oval(16, 22, 10.5, 7, O); oval(14, 18, 7, 2, L); oval(22, 23, 5.5, 6.5, C);
+    [[8, 25], [13, 27], [18, 27]].forEach(([x, y]) => r(x, y, 2, 2, D));
+    tri([[17, 10], [17, 2], [23, 7]], O); tri([[25, 7], [31, 2], [31, 10]], O);
+    r(18, 5, 1, 3, "#ffb0a0"); r(29, 5, 1, 3, "#ffb0a0");
+    oval(24, 13, 9, 8, O); oval(17, 16, 3, 4, L); oval(31, 16, 3, 4, L); oval(24, 17, 5, 4, C); oval(24, 8, 5, 2, L);
+    [[19], [26]].forEach(([x]) => { r(x, 11, 3, 4, "#2b1418"); r(x + 1, 11, 1, 1, "#fff"); r(x + 2, 13, 1, 1, "#8a5a48"); });
+    r(17, 15, 2, 1, "#ff9a8a"); r(29, 15, 2, 1, "#ff9a8a"); r(23, 15, 3, 2, "#1d1418");
+    r(22, 18, 5, 3, "#3a1a22"); r(23, 19, 3, 2, "#ff8aa4");
+    tri([[24, 5], [18, 2], [19, 8]], "#7cc6ff"); tri([[24, 5], [30, 2], [29, 8]], "#7cc6ff"); r(23, 4, 3, 3, "#ffd23f");
+  }));
+  const BOJ = [0, 1, 2].map((n) => pix(50, 48, ({ r, oval, line, tri }) => {
+    const F = "#d9934a", D = "#b8763a", L = "#ecb873", K2 = "#5a3a26", C = "#f6e6cc";
+    const wag = n === 1 ? -3 : 0;
+    [[8, 30, 3.6], [5, 26 + wag / 2, 4], [4, 22 + wag, 3.6], [6, 18 + wag, 2.4]].forEach(([x, y, s], i) => oval(x, y, s, s, i < 3 ? "#9a6234" : "#c98a52"));
+    const legs = n === 1 ? [[14, 18, 1], [26, 22, 1], [11, 6, 0], [30, 35, 0]] : [[15, 15, 1], [26, 26, 1], [11, 11, 0], [30, 30, 0]];
+    legs.forEach(([a, b, far]) => { line(a, 36, b, 44, 4, far ? D : F); r(b - 2, 44, 5, 3, far ? "#e2cda8" : C); });
+    oval(20, 31, 13, 7.5, F); oval(17, 27, 8, 2, L); oval(20, 36, 9, 2.5, D); oval(31, 32, 5.5, 7, C);
+    r(29, 34, 1, 3, "#dcc6a2"); r(33, 33, 1, 3, "#dcc6a2");
+    tri([[21, 17], [18, 2], [31, 10]], K2); tri([[22, 18], [21, 9], [31, 12]], F);
+    tri([[45, 17], [48, 2], [35, 10]], K2); tri([[44, 18], [45, 9], [35, 12]], F);
+    oval(22.5, 21, 3.4, 5, L); oval(43.5, 21, 3.4, 5, L);
+    oval(33, 17.5, 11.5, 9.4, F); oval(33, 11.5, 7, 2.6, L); r(32, 9, 2, 4, D);
+    r(25, 28, 16, 2, "#2c2430"); r(32, 30, 3, 3, "#ffd23f");
+    oval(34, 22, 7, 5, "#7a5038"); oval(34, 20, 4.6, 3.4, "#69432f");
+    if (n === 2) [[26], [38]].forEach(([x]) => { r(x, 16, 1, 1, INK); r(x + 1, 15, 2, 1, INK); r(x + 3, 16, 1, 1, INK); });
+    else [[26], [38]].forEach(([x]) => { r(x, 14, 4, 4, "#3a2016"); r(x, 14, 4, 1, "#1d1018"); r(x + 2, 14, 1, 2, "#ffffff"); r(x + 1, 17, 2, 1, "#7a4a2a"); });
+    r(27, 11, 2, 1, K2); r(39, 11, 2, 1, K2);
+    oval(34, 19, 3.2, 2.2, "#1d1418"); r(32, 18, 2, 1, "#6a5a66");
+    r(30, 25, 1, 1, "#2b1418"); r(31, 26, 3, 1, "#2b1418"); r(35, 26, 3, 1, "#2b1418"); r(38, 25, 1, 1, "#2b1418");
+    if (n === 2) { r(37, 24, 8, 3, "#ff8aa4"); r(43, 23, 3, 3, "#ff8aa4"); r(38, 25, 6, 1, "#e0607e"); }
+    else { r(32, 27, 4, 3, "#ff8aa4"); r(34, 27, 1, 2, "#e0607e"); }
+  }));
+  const LYC = [0, 1, 2].map((n) => pix(44, 40, ({ r, oval, line, tri }) => {
+    const G = "#8a8078", S = "#4c4540", L = "#c9beb2", E = "#b9cf6a";
+    // Tail straight up, like a flag
+    const t = n === 1 ? 2 : 0;
+    line(8, 26, 6 + t, 6, 5, G); oval(6 + t, 5, 3, 3, G);
+    [10, 15, 20].forEach((y) => r(4 + Math.round(t * (26 - y) / 20), y, 6, 2, S));
+    oval(6 + t, 4, 2.4, 2, S);
+    const legs = n === 1 ? [[12, 15], [16, 12], [25, 28], [29, 25]] : [[12, 12], [16, 16], [25, 25], [29, 29]];
+    legs.forEach(([a, b], i) => { line(a, 29, b, 36, 3, i % 2 ? G : "#776e66"); r(b - 2, 36, 4, 2, L); r(b - 1, 33, 3, 1, S); });
+    oval(19, 26, 12, 6.5, G); oval(19, 30, 9, 2.4, L);
+    [[12, 21], [17, 20], [22, 20]].forEach(([x, y]) => line(x, y, x - 1, y + 6, 2, S));
+    // Head, ears, stripes
+    tri([[24, 12], [23, 2], [30, 8]], G); tri([[34, 8], [41, 2], [40, 12]], G);
+    tri([[25, 10], [25, 5], [28, 8]], "#e8a9a4"); tri([[36, 8], [39, 5], [39, 10]], "#e8a9a4");
+    oval(32, 16, 9.6, 8.4, G);
+    r(28, 8, 1, 4, S); r(31, 8, 2, 5, S); r(35, 8, 1, 4, S);
+    r(23, 16, 3, 1, S); r(23, 19, 3, 1, S); r(39, 16, 3, 1, S); r(39, 19, 3, 1, S);
+    oval(32, 20, 5, 3.4, L);
+    if (n === 2) [[26], [35]].forEach(([x]) => { r(x, 16, 1, 1, INK); r(x + 1, 17, 2, 1, INK); r(x + 3, 16, 1, 1, INK); });
+    else [[26], [35]].forEach(([x]) => { r(x, 14, 4, 4, E); r(x, 13, 4, 1, S); r(x + 1, 14, 2, 4, "#1d1a22"); r(x + 1, 14, 1, 1, "#ffffff"); });
+    r(31, 18, 3, 2, "#e58a9a"); r(30, 21, 2, 1, S); r(33, 21, 2, 1, S);
+    r(27, 24, 10, 2, "#ff8a1e"); r(31, 26, 2, 2, "#ffd23f");
+    line(38, 20, 43, 19, 1, "#f4eee6"); line(38, 21, 43, 23, 1, "#f4eee6");
+  }));
+  const MINI = {
+    peaches: { img: PEA[0], right: true }, bojjii: { img: BOJ[0], right: true }, lychee: { img: LYC[0], right: true },
+    riot: { img: HEN.riot.sit }, beyonce: { img: HEN.beyonce.sit },
+    penny: { right: true, img: pix(38, 36, ({ r, oval, line, tri }) => {
+      const B = "#2f2838", H = "#4a4158", T = "#d8b088", L = "#f0dcc0", W2 = "#fff8ee";
+      line(8, 22, 4, 17, 3, B); line(4, 17, 6, 14, 2, B); r(6, 13, 2, 2, B);
+      [[11, 11], [15, 15], [23, 23], [26, 26]].forEach(([a, b], i) => { line(a, 27, b, 33, 3, i % 2 ? T : B); r(b - 2, 33, 4, 2, L); });
+      oval(17, 24, 10.5, 6, B); oval(15, 20, 6, 1.6, H); oval(24, 26, 4, 5, W2);
+      tri([[18, 13], [14, 1], [24, 9]], T); tri([[28, 9], [37, 1], [34, 13]], T); tri([[19, 12], [17, 4], [23, 9]], "#e8a9a4"); tri([[29, 9], [35, 4], [33, 12]], "#e8a9a4");
+      oval(26, 15, 8.6, 7.6, B); oval(22, 12, 2, 1.4, T); oval(30, 12, 2, 1.4, T); oval(27, 19, 5.6, 4, L); oval(21, 18, 2.6, 2.6, T); oval(32, 18, 2.4, 2.6, T);
+      [[20], [29]].forEach(([x]) => { r(x, 13, 3, 4, "#120e18"); r(x + 1, 13, 1, 1, "#fff"); }); oval(27, 17.5, 2, 1.4, "#120e18"); r(25, 20, 4, 1, "#120e18"); r(27, 19, 1, 1, "#120e18");
+      r(20, 23, 12, 2, "#ff8cc6"); r(25, 25, 3, 2, "#e8352e");
+    }) },
+    snow: { img: pix(36, 36, ({ r, oval, line, tri }) => {
+      const W2 = "#ffffff", F = "#ece6f7", S = "#d3c9e6";
+      [[28, 18, 6], [31, 22, 5], [26, 14, 5]].forEach(([x, y, n]) => { oval(x, y, n, n, S); oval(x, y - 1, n - 1, n - 1, F); });
+      [[15], [21]].forEach(([x]) => { oval(x, 32, 3.4, 2.4, "#b7b1c9"); r(x - 3, 33, 6, 2, "#8a84a3"); });
+      oval(19, 23, 11.6, 9, S); oval(19, 22, 11, 8.4, W2); [[13, 28, 4], [19, 30, 4], [25, 28, 4]].forEach(([x, y, n]) => { oval(x, y, n, n, S); oval(x, y - 1, n - 0.5, n - 0.5, W2); });
+      line(13, 20, 11, 13, 8, W2); oval(10, 13, 6, 6, W2); [[8, 7, 4], [13, 7, 4.4], [10, 5, 4.4]].forEach(([x, y, n]) => { oval(x, y, n, n, S); oval(x, y + 0.4, n - 0.6, n - 0.6, W2); }); oval(10.5, 9, 5, 4, W2);
+      tri([[5, 12], [0, 15], [5, 16]], "#9a94a8"); r(7, 11, 2, 3, INK); r(7, 11, 1, 1, "#fff"); oval(12, 15, 1.6, 2, "#37c6e6"); r(6, 15, 2, 1, "#ffb3cf"); oval(21, 22, 6, 4, F); line(17, 24, 16, 26, 1, S); line(23, 24, 22, 26, 1, S);
+    }) },
+  };
+
+  // The Critter of the Month Crown: the prize everyone is fighting over
+  const CROWN = pix(33, 24, ({ r, oval, tri }) => {
+    const Y = "#ffd23f", D = "#e0a012", L = "#fff0a8";
+    tri([[2, 22], [1, 6], [11, 18]], D); tri([[31, 22], [32, 6], [22, 18]], D); tri([[8, 20], [16, 2], [25, 20]], Y); tri([[3, 21], [3, 9], [11, 19]], Y); tri([[30, 21], [30, 9], [22, 19]], Y);
+    r(2, 15, 29, 8, Y); r(2, 15, 29, 1, L); r(2, 20, 29, 3, D); r(2, 23, 29, 1, "#b87a0a"); tri([[14, 14], [16, 6], [18, 14]], L);
+    oval(2.5, 5, 2.4, 2.4, "#ff8cc6"); oval(30.5, 5, 2.4, 2.4, "#7cc6ff"); oval(16.5, 2.5, 2.6, 2.6, "#ff4d6d"); r(16, 1, 1, 1, "#fff");
+    oval(9, 18, 2, 2, "#7cc6ff"); oval(16.5, 18, 2.8, 2.4, "#ff4d6d"); oval(24, 18, 2, 2, "#7de08a"); r(8, 17, 1, 1, "#fff"); r(15, 17, 1, 1, "#fff"); r(23, 17, 1, 1, "#fff");
+  });
+  // Boxing gloves (one set per color), outfits and things that fly
+  const GLOVES = {};
+  function glove(color) {
+    if (!GLOVES[color]) GLOVES[color] = pix(13, 12, ({ r, oval }) => {
+      r(0, 3, 4, 7, "#fff8e4"); r(0, 3, 4, 1, "#ffffff"); r(0, 9, 4, 1, "#d9c9b0");
+      oval(7.5, 6, 5.2, 5.2, color); oval(8, 7.6, 4.6, 3.4, "rgba(43, 26, 82, .22)"); oval(7.5, 5.4, 4.6, 4, color); oval(6.4, 2.8, 2.8, 2, color); r(7, 3, 3, 1, "rgba(255, 255, 255, .75)"); r(9, 4, 1, 1, "rgba(255, 255, 255, .75)"); r(4, 7, 4, 1, "rgba(43, 26, 82, .3)");
+    });
+    return GLOVES[color];
+  }
+  const OUTFIT = {
+    bunny: pix(32, 24, ({ oval, r }) => { [[8], [24]].forEach(([x]) => { oval(x, 11, 5, 11, "#e6def0"); oval(x, 11, 4.4, 10.4, "#ffffff"); oval(x, 12, 2.2, 7.4, "#ffb3cf"); }); r(6, 20, 20, 3, "#ff8cc6"); r(6, 20, 20, 1, "#ffc2df"); }),
+    bee: pix(32, 24, ({ oval, r, line, tri }) => { line(10, 16, 6, 5, 1, INK); line(22, 16, 26, 5, 1, INK); oval(6, 4, 3, 3, "#ffc62e"); oval(26, 4, 3, 3, "#ffc62e"); r(5, 3, 1, 1, "#fff6c2"); r(25, 3, 1, 1, "#fff6c2"); tri([[9, 20], [9, 12], [14, 19]], "#ffd23f"); tri([[23, 20], [23, 12], [18, 19]], "#ffd23f"); tri([[11, 20], [16, 10], [21, 20]], "#ffd23f"); r(9, 18, 15, 4, "#ffd23f"); r(9, 21, 15, 1, "#e0a012"); r(15, 18, 2, 2, "#ff4d6d"); }),
+    bow: pix(28, 18, ({ oval, r, tri }) => { tri([[14, 9], [0, 0], [2, 17]], "#ff5aa8"); tri([[14, 9], [27, 0], [25, 17]], "#ff5aa8"); tri([[13, 9], [3, 3], [4, 14]], "#ff9ccc"); tri([[15, 9], [24, 3], [23, 14]], "#ff9ccc"); oval(14, 9, 4, 4, "#ff2f8e"); oval(14, 8, 3, 2.6, "#ff7ab8"); r(5, 4, 1, 1, "#fff"); r(22, 4, 1, 1, "#fff"); }),
+  };
+  const SHOT = {
+    pancake: pix(30, 22, ({ oval, r }) => { oval(15, 15, 14, 6, "#a0643a"); oval(15, 13, 14, 6, "#e0b066"); oval(15, 11, 13.4, 5.4, "#c9863e"); oval(15, 10, 11, 4, "#d99a50"); oval(15, 9, 8, 3, "#a85a1e"); r(8, 11, 2, 6, "#a85a1e"); r(19, 11, 3, 7, "#a85a1e"); r(11, 5, 8, 5, "#ffe27a"); r(11, 5, 8, 2, "#fff6c2"); r(11, 9, 8, 1, "#e0b83a"); r(10, 9, 2, 1, "#d9863e"); }),
+    cucumber: pix(32, 16, ({ oval, r }) => { oval(16, 8, 15, 7, "#1f4a24"); oval(16, 7.4, 14.4, 6.2, "#2f6b34"); oval(16, 6, 12, 3.6, "#4a9450"); [[6, 5], [12, 3], [18, 4], [24, 5], [9, 9], [20, 9], [26, 8]].forEach(([x, y]) => r(x, y, 3, 1, "#8cc880")); r(30, 7, 2, 2, "#c9b06a"); }),
+    bolt: pix(26, 22, ({ r, tri }) => { tri([[14, 0], [4, 12], [13, 12]], "#e0a012"); tri([[10, 22], [20, 8], [11, 9]], "#e0a012"); tri([[25, 4], [14, 8], [18, 14]], "#e0a012"); tri([[15, 2], [7, 11], [14, 11]], "#ffd23f"); tri([[12, 19], [18, 9], [11, 10]], "#ffd23f"); tri([[23, 6], [14, 9], [17, 12]], "#ffd23f"); r(12, 7, 2, 4, "#fff6c2"); r(14, 11, 2, 3, "#fff6c2"); }),
+    zzz: pix(26, 24, ({ r, line }) => { const z = (x, y, n, c, t) => { r(x, y, n, t, c); line(x + n - 1, y + t, x + 1, y + n - t, t, c); r(x, y + n - t, n, t, c); }; z(1, 10, 13, "#7d5ad4", 3); z(1, 9, 12, "#c9b8f2", 3); z(15, 4, 8, "#4a9cf0", 2); z(15, 3, 7, "#9fd4ff", 2); z(22, 0, 4, "#d6f0ff", 1); }),
   };
 
   // The move effects are the same pixel emoji the trading cards use (js/emoji-sprites.js)
@@ -365,30 +515,6 @@
     }));
     return c;
   }
-  function bake(name, allWhite) {
-    const art = ART[name];
-    const colors = Object.assign({}, art.colors);
-    if (allWhite) Object.keys(colors).forEach((k) => { colors[k] = "#ffffff"; });
-    return bakeGrid(art.grid, colors);
-  }
-  const IMG = {};
-  Object.keys(ART).forEach((name) => { IMG[name] = bake(name); IMG[name + "Flash"] = bake(name, true); });
-  // Pets' pupils glance toward their opponent. The eye stays put (white, or green for
-  // Lychee) and only the pupil slides from side to side inside it. Peaches keeps her
-  // black button eyes, and just the little white shine moves (shineOnly).
-  //   rows/letters: the eye pixels in the head art, and what fills the gap they leave
-  //   sockets: top-left of each 2-pixel-wide eye, h: how tall the eyes are
-  const EYES = {
-    peaches: { rows: { 5: "O", 6: "O" }, letters: "KW", sockets: [[2, 5], [10, 5]], h: 2, white: "#ffffff", pupil: "#2b1a52", shineOnly: true },
-    lychee: { rows: { 5: "G", 6: "G" }, letters: "EK", sockets: [[2, 5], [10, 5]], h: 2, white: "#c9d86a", pupil: "#2b1a52" },
-    bojjii: { rows: { 5: "T" }, letters: "KW", sockets: [[1, 5], [9, 5]], h: 1, white: "#ffffff", pupil: "#120e18" },
-    penny: { rows: { 6: "B", 7: "T" }, letters: "KW", sockets: [[2, 6], [10, 6]], h: 2, white: "#ffffff", pupil: "#120e18" },
-  };
-  Object.keys(EYES).forEach((id) => {
-    const art = ART[id], e = EYES[id];
-    const isEye = (ch, y) => e.rows[y] && e.letters.includes(ch);
-    IMG[id + "NoEyes"] = bakeGrid(art.grid.map((row, y) => [...row].map((ch) => (isEye(ch, y) ? e.rows[y] : ch)).join("")), art.colors);
-  });
   const FX = {};
   Object.keys(FX_ART).forEach((k) => { FX[k] = bakeGrid(FX_ART[k].g, FX_ART[k].c); });
 
@@ -403,7 +529,7 @@
     peaches: {
       name: "Peaches", kind: "pet", type: "Fashion", headScale: 2, headDrop: 4,
       quote: "Fashion first. Fighting second.",
-      main: "#eeaa55", light: "#fbe3b8", dark: "#b8682a", glove: "#ff6fa8", mini: "miniPeaches",
+      main: "#f2a95e", light: "#fff0dc", dark: "#d8873c", glove: "#ff6fa8",
       specials: [
         { name: "Outfit Change", fx: "🎀", kind: "spin", dmg: 10, range: 36, move: 40, startup: 120, dur: 650, cool: 2600, outfit: true,
           blurb: "Spins into a brand new outfit" },
@@ -418,7 +544,7 @@
     bojjii: {
       name: "Bojjii", kind: "pet", type: "Gentle Giant", headScale: 3, headDrop: 6,
       quote: "Fight now, pancakes later!",
-      main: "#d9934a", light: "#f6e6cc", dark: "#5a3a26", glove: "#e8352e", mini: "miniBojjii",
+      main: "#d9934a", light: "#f6e6cc", dark: "#b8763a", glove: "#e8352e",
       specials: [
         { name: "Ball Frenzy", fx: "🎾", kind: "spin", dmg: 10, range: 36, move: 0, startup: 120, dur: 700, cool: 2600, balls: true,
           blurb: "Spins and sprays tennis balls" },
@@ -433,7 +559,7 @@
     lychee: {
       name: "Lychee", kind: "pet", type: "Loaf", headScale: 2, headDrop: 4,
       quote: "Wake me when it's over.",
-      main: "#7d7a82", light: "#c4bfc7", dark: "#4a4650", glove: "#ff8a1e", mini: "miniLychee",
+      main: "#8a8078", light: "#cfc5b9", dark: "#4c4540", glove: "#ff8a1e",
       specials: [
         { name: "Veggie Lounge", fx: "🥒", kind: "roll", dmg: 10, speed: 165, startup: 260, dur: 750, cool: 2600,
           blurb: "Loafs low and rolls a cucumber" },
@@ -448,7 +574,7 @@
     penny: {
       name: "Penny", kind: "pet", type: "Sweetheart", headScale: 2, headDrop: 4,
       quote: "Spin first, snuggle after!",
-      main: "#2b2433", light: "#d8b088", dark: "#120e18", glove: "#ff6fa8", mini: "miniPenny",
+      main: "#2f2838", light: "#f0dcc0", dark: "#1d1826", glove: "#ff6fa8",
       specials: [
         { name: "Happy Circles", fx: "💖", kind: "spin", dmg: 0, range: 36, move: 0, startup: 100, dur: 800, cool: 3000, heal: 6,
           stun: 900, status: "SMILING!", statusFx: "💕", unblockable: true,
@@ -462,7 +588,7 @@
       sayLose: ["That's okay! I still love you.", "Time for blankets and snuggles."],
     },
     riot: {
-      name: "Riot", kind: "bird", type: "Pom-Pom", side: "riotSide", legs: "#ffb62e", mini: "miniRiot",
+      name: "Riot", kind: "bird", type: "Pom-Pom", side: "riotSide", legs: "#ffb62e",
       quote: "Where's my opponent? Over there?",
       specials: [
         { name: "Blind Charge", fx: "💨", kind: "dash", dmg: 10, speed: 260, dist: 150, startup: 200, cool: 2600, blind: true,
@@ -476,7 +602,7 @@
       sayLose: ["Who turned off the lights?", "Ow. That fence came out of nowhere."],
     },
     beyonce: {
-      name: "Beyonce", kind: "bird", type: "Diva", side: "beyonceSide", legs: "#ffb62e", mini: "miniBeyonce",
+      name: "Beyonce", kind: "bird", type: "Diva", side: "beyonceSide", legs: "#ffb62e",
       quote: "My coop. My rules. My crown.",
       specials: [
         { name: "Coop Rules", fx: "💥", kind: "stomp", dmg: 10, range: 100, speed: 230, startup: 120, cool: 2600,
@@ -490,7 +616,7 @@
       sayLose: ["I demand a recount.", "This never happened. Got it?"],
     },
     snow: {
-      name: "Snow", kind: "bird", type: "Cloud", side: "snowSide", legs: "#8a84a3", fluffyFeet: true, mini: "miniSnow",
+      name: "Snow", kind: "bird", type: "Cloud", side: "snowSide", legs: "#8a84a3", fluffyFeet: true,
       quote: "Everyone gets a hug. Even you.",
       specials: [
         { name: "Marshmallow Hug", fx: "💕", kind: "hug", heal: 8, range: 36, stun: 900, status: "HUGGED!", statusFx: "💕", startup: 300, cool: 3000,
@@ -584,231 +710,231 @@
     c.height = H * K;
     const g = c.getContext("2d");
     g.setTransform(K, 0, 0, K, 0, 0);
+    g.imageSmoothingEnabled = false;
     paint(g);
     return c;
   }
-  function gradient(g, y0, y1, stops) {
-    const gr = g.createLinearGradient(0, y0, 0, y1);
-    stops.forEach((s, i) => gr.addColorStop(i / (stops.length - 1), s));
-    g.fillStyle = gr;
-    g.fillRect(0, 0, W, H);
-  }
-  function fence(g, top) {
-    g.fillStyle = "#fff8e4";
-    g.strokeStyle = "#a98fe6";
-    g.lineWidth = 1;
-    g.fillRect(0, top + 10, W, 4); g.fillRect(0, top + 22, W, 4);
-    for (let x = -4; x < W; x += 14) {
-      g.beginPath();
-      g.moveTo(x, top + 34); g.lineTo(x, top + 6); g.lineTo(x + 5, top); g.lineTo(x + 10, top + 6); g.lineTo(x + 10, top + 34);
-      g.closePath(); g.fill(); g.stroke();
-    }
-  }
-  function tufts(g, color, y0, y1, n) {
+  // Stage painter's tools: everything lands on whole pixels
+  const R = (g, x, y, w, h, color) => { g.fillStyle = color; g.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); };
+  function O(g, cx, cy, rx, ry, color) {
     g.fillStyle = color;
-    for (let i = 0; i < n; i++) {
-      const x = (i * 97) % W, y = y0 + ((i * 53) % (y1 - y0));
-      if (Math.abs(y - FLOOR_Y) < 12 && x > 20 && x < 300) continue;
-      g.fillRect(x, y, 1, 3); g.fillRect(x + 2, y - 1, 1, 4); g.fillRect(x + 4, y + 1, 1, 2);
+    for (let y = Math.floor(cy - ry); y <= cy + ry; y++) {
+      const dy = (y + 0.5 - cy) / ry;
+      if (dy * dy > 1) continue;
+      const half = Math.sqrt(1 - dy * dy) * rx, a = Math.round(cx - half), b = Math.round(cx + half);
+      g.fillRect(a, y, b - a, 1);
     }
   }
-  function patch(g, a, b) {
-    g.fillStyle = a;
-    g.beginPath(); g.ellipse(160, FLOOR_Y + 2, 150, 14, 0, 0, Math.PI * 2); g.fill();
-    g.fillStyle = b;
-    g.beginPath(); g.ellipse(160, FLOOR_Y + 3, 130, 9, 0, 0, Math.PI * 2); g.fill();
+  function bands(g, y0, y1, colors) {
+    const h = (y1 - y0) / colors.length;
+    R(g, 0, 0, W, y0 + 1, colors[0]);
+    colors.forEach((c, i) => {
+      R(g, 0, y0 + i * h, W, h + 1, c);
+      if (i) for (let x = (i % 2) * 2; x < W; x += 4) R(g, x, y0 + i * h - 1, 2, 1, c);    // a dithered edge
+    });
+  }
+  function dice(seed) { return () => ((seed = (seed * 16807) % 2147483647) / 2147483647); }
+  function star(g, x, y, c) { R(g, x, y - 1, 1, 3, c || "#fff6c2"); R(g, x - 1, y, 3, 1, c || "#fff6c2"); }
+  function flower(g, x, y, c, stem) { if (stem) R(g, x, y + 2, 1, stem, "#4fa64a"); R(g, x - 2, y, 5, 1, c); R(g, x, y - 2, 1, 5, c); R(g, x - 1, y - 1, 3, 3, c); R(g, x, y, 1, 1, "#ffb62e"); }
+  function tree(g, x, y, s, a, b, c) { R(g, x - 2, y, 4, 16, "#8a5a38"); R(g, x - 2, y, 1, 16, "#a8714a"); O(g, x, y - s * 0.5, s, s * 0.8, a); O(g, x - s * 0.5, y - s * 0.2, s * 0.6, s * 0.5, a); O(g, x + s * 0.5, y - s * 0.2, s * 0.6, s * 0.5, a); O(g, x - s * 0.2, y - s * 0.7, s * 0.65, s * 0.45, b); O(g, x - s * 0.35, y - s * 0.85, s * 0.3, s * 0.2, c); }
+  function fence(g, top, light, mid, dark) {
+    R(g, 0, top + 10, W, 4, mid); R(g, 0, top + 13, W, 1, dark); R(g, 0, top + 23, W, 4, mid); R(g, 0, top + 26, W, 1, dark);
+    for (let x = -4; x < W; x += 14) {
+      R(g, x, top + 6, 11, 29, light); R(g, x + 1, top + 4, 9, 2, light); R(g, x + 2, top + 2, 7, 2, light); R(g, x + 4, top, 3, 2, light);
+      R(g, x + 9, top + 5, 2, 30, mid); R(g, x + 10, top + 6, 1, 29, dark); R(g, x + 5, top + 12, 1, 1, dark); R(g, x + 5, top + 25, 1, 1, dark);
+    }
+  }
+  function tufts(g, colors, y0, y1, n) {
+    const rnd = dice(n * 31 + 7);
+    for (let i = 0; i < n; i++) {
+      const x = Math.floor(rnd() * W), y = Math.floor(y0 + rnd() * (y1 - y0));
+      if (Math.abs(y - FLOOR_Y) < 12 && x > 20 && x < 300) continue;
+      const c = colors[i % colors.length];
+      R(g, x, y, 1, 3, c); R(g, x + 2, y - 1, 1, 4, c); R(g, x + 4, y + 1, 1, 2, c);
+    }
+  }
+  function patch(g, rim, mid, light) {
+    O(g, 160, FLOOR_Y + 4, 152, 15, rim); O(g, 160, FLOOR_Y + 2, 150, 14, mid); O(g, 160, FLOOR_Y + 2, 128, 9, light);
+    const rnd = dice(91);
+    for (let i = 0; i < 70; i++) { const a = rnd() * Math.PI * 2, k = Math.sqrt(rnd()); R(g, 160 + Math.cos(a) * k * 140, FLOOR_Y + 2 + Math.sin(a) * k * 11, 3, 1, i % 2 ? rim : mid); }
   }
   function cloud(g, x, y, s) {
-    g.fillRect(x, y, 30 * s, 6 * s); g.fillRect(x + 6 * s, y - 4 * s, 14 * s, 4 * s); g.fillRect(x + 4 * s, y + 6 * s, 22 * s, 2 * s);
+    const w = 15 * s;
+    O(g, x + w, y + 5 * s, 17 * s, 5 * s, "#dfe6f6"); O(g, x + w * 0.6, y + 2 * s, 8 * s, 6 * s, "#f4f7ff"); O(g, x + w * 1.2, y, 10 * s, 7 * s, "#ffffff"); O(g, x + w * 1.8, y + 3 * s, 6 * s, 5 * s, "#f4f7ff"); O(g, x + w, y + 4 * s, 15 * s, 4 * s, "#ffffff");
   }
-  function stamp(g, emoji, x, y, s) { g.imageSmoothingEnabled = false; g.drawImage(FX[emoji], x, y, 12 * s, 12 * s); }
+  function moon(g, x, y, sky) { O(g, x, y, 9, 9, "#fff6c2"); O(g, x - 2, y - 2, 5, 5, "#fffbe0"); O(g, x + 4, y - 3, 8, 8, sky); }
 
   const STAGES = {
     peaches: {
       name: "Sunset Backyard", dust: ["#c8a070", "#e6cfa6"], crowd: [[30, 92], [276, 92], [206, 96]],
       paint(g) {
-        gradient(g, 30, 130, ["#7d5ad4", "#ff8cc6", "#ffd08a"]);
-        g.fillStyle = "#ffd23f";
-        g.beginPath(); g.arc(160, 122, 44, Math.PI, Math.PI * 2); g.fill();
-        g.fillStyle = "#ff8a5c";
-        [96, 104, 111, 117].forEach((y, i) => g.fillRect(110, y, 100, 2 + i));
-        g.fillStyle = "#fff6c2";
-        [[24, 40], [60, 54], [252, 44], [292, 60], [210, 36], [120, 46]].forEach(([x, y]) => { g.fillRect(x, y, 1, 3); g.fillRect(x - 1, y + 1, 3, 1); });
-        fence(g, 112);
-        g.fillStyle = "#8fd16a";
-        g.fillRect(0, 144, W, H - 144);
-        patch(g, "#d9b98a", "#c8a070");
-        tufts(g, "#6cb84a", 150, H - 4, 46);
-        g.fillStyle = "#5aa83c";
-        g.fillRect(0, H - 6, W, 6);
+        bands(g, 0, 132, ["#6a4cc0", "#7d5ad4", "#a06ad6", "#c97ad2", "#f088c4", "#ff9cb0", "#ffb296", "#ffcf8a"]);
+        // A big striped sun going down behind the hills
+        O(g, 160, 118, 46, 46, "#ffb347"); O(g, 160, 118, 43, 43, "#ffd23f"); O(g, 148, 100, 14, 9, "#ffe98a");
+        [[92, 2], [99, 3], [107, 4], [115, 5]].forEach(([y, h]) => R(g, 112, y, 96, h, "#ff9a6b"));
+        [[24, 40], [60, 54], [252, 44], [292, 60], [210, 36], [120, 46], [96, 26], [14, 70]].forEach(([x, y]) => star(g, x, y));
+        O(g, 40, 136, 90, 34, "#7a4aa0"); O(g, 280, 136, 100, 38, "#7a4aa0"); O(g, 160, 144, 120, 28, "#8e58b0");
+        tree(g, 22, 112, 22, "#5a3a86", "#7048a0", "#8e5cbc"); tree(g, 300, 110, 24, "#5a3a86", "#7048a0", "#8e5cbc"); tree(g, 64, 118, 14, "#644092", "#7a50a8", "#9464c4");
+        // Party lights
+        for (let x = 0; x < W; x += 4) R(g, x, 64 + Math.round(Math.sin((x / W) * Math.PI * 3) ** 2 * 10), 4, 1, "#4a2f7a");
+        for (let i = 0; i < 14; i++) { const x = 10 + i * 23, y = 66 + Math.round(Math.sin((x / W) * Math.PI * 3) ** 2 * 10), c = ["#ffd23f", "#ff8cc6", "#7cc6ff", "#a8e384"][i % 4]; R(g, x - 1, y, 3, 4, c); R(g, x - 1, y, 1, 1, "#fff"); }
+        fence(g, 110, "#ffe9d6", "#e8b8a8", "#b07a9a");
+        R(g, 0, 144, W, H - 144, "#7fb85c"); R(g, 0, 144, W, 2, "#5f9a4a"); for (let y = 146; y < H; y += 20) R(g, 0, y, W, 10, "#88c264");
+        // Picnic bits by the fence
+        [[14, 150, "#ff8cc6"], [26, 154, "#ffd23f"], [40, 150, "#fff8e4"], [282, 152, "#ffd23f"], [296, 150, "#ff8cc6"], [308, 155, "#fff8e4"], [120, 149, "#ff8cc6"], [214, 150, "#c9b8f2"]].forEach(([x, y, c]) => flower(g, x, y, c, 4));
+        patch(g, "#a8805a", "#c8a070", "#d9b98a");
+        tufts(g, ["#5f9a4a", "#9ad474"], 150, H - 4, 70);
+        R(g, 0, H - 6, W, 6, "#5a9a44"); for (let x = 0; x < W; x += 4) R(g, x, H - 8 + (x % 3), 2, 4, "#6cae52");
       },
     },
     bojjii: {
       name: "Pancake Kitchen", dust: ["#ffffff", "#ffd6ec"], crowd: [[176, 106], [212, 106]],
       paint(g) {
-        g.fillStyle = "#ffe9a8";
-        g.fillRect(0, 0, W, 150);
-        // Window with the moon out
-        g.fillStyle = "#2b1a52"; g.fillRect(26, 28, 84, 64);
-        g.fillStyle = "#3d2f7a"; g.fillRect(30, 32, 76, 56);
-        g.fillStyle = "#fff6c2"; g.beginPath(); g.arc(88, 48, 9, 0, Math.PI * 2); g.fill();
-        g.fillStyle = "#3d2f7a"; g.beginPath(); g.arc(92, 45, 8, 0, Math.PI * 2); g.fill();
-        g.fillStyle = "#fff8e4"; g.fillRect(66, 32, 3, 56); g.fillRect(30, 58, 76, 3);
-        g.fillStyle = "#ff8cc6"; g.fillRect(20, 24, 96, 6); // curtain rod ruffle
-        for (let x = 20; x < 116; x += 8) { g.beginPath(); g.arc(x + 4, 30, 4, 0, Math.PI); g.fill(); }
-        // Cabinets
-        g.fillStyle = "#9fd8f2"; g.fillRect(140, 14, 180, 40);
-        g.fillStyle = "#7cc6ff"; for (let x = 146; x < 320; x += 44) g.fillRect(x, 20, 38, 28);
-        g.fillStyle = "#2b1a52"; for (let x = 146; x < 320; x += 44) g.fillRect(x + 30, 32, 3, 6);
+        R(g, 0, 0, W, 150, "#ffe9a8"); for (let y = 8; y < 100; y += 16) for (let x = 6 + ((y / 8) % 2) * 8; x < W; x += 16) { R(g, x, y, 2, 2, "#ffdc86"); R(g, x - 1, y + 1, 4, 1, "#ffdc86"); }
+        // Window with the moon out, and ruffly curtains
+        R(g, 24, 26, 88, 68, "#c98f5e"); R(g, 24, 26, 88, 2, "#e6b684"); R(g, 30, 32, 76, 56, "#3d2f7a"); R(g, 30, 32, 76, 18, "#322567"); R(g, 30, 74, 76, 14, "#4d3d92");
+        [[40, 42], [56, 54], [74, 40], [48, 70], [98, 66]].forEach(([x, y]) => star(g, x, y)); moon(g, 88, 48, "#322567"); O(g, 46, 88, 18, 8, "#2a4a5e"); O(g, 92, 89, 18, 7, "#2a4a5e"); R(g, 24, 88, 88, 8, "#c98f5e"); R(g, 20, 92, 96, 4, "#e6b684");
+        R(g, 66, 32, 4, 56, "#fff8e4"); R(g, 30, 58, 76, 3, "#fff8e4");
+        R(g, 16, 22, 104, 4, "#a8714a"); [[18, 20], [98, 20]].forEach(([x, w]) => { for (let i = 0; i < w; i += 4) { R(g, x + i, 26, 4, 50 - Math.abs(i - 8), i % 8 ? "#ff8cc6" : "#ffa8d4"); } }); for (let x = 16; x < 120; x += 8) { O(g, x + 4, 29, 4, 5, "#ff6fae"); O(g, x + 3, 28, 2, 3, "#ff9ccc"); }
+        // Cabinets with little knobs
+        R(g, 138, 10, 182, 46, "#8cc6e6"); R(g, 138, 10, 182, 3, "#c9ecf7"); R(g, 138, 54, 182, 3, "#5a9cc4");
+        for (let x = 144; x < 320; x += 44) { R(g, x, 17, 38, 33, "#a8dcf5"); R(g, x, 17, 38, 2, "#d6f0ff"); R(g, x + 3, 21, 32, 25, "#9ad2ee"); R(g, x + 3, 21, 32, 1, "#7cb8dc"); R(g, x + 3, 21, 1, 25, "#7cb8dc"); O(g, x + 31, 35, 2, 2, "#ffd23f"); }
+        // Shelf of mugs
+        R(g, 138, 78, 96, 4, "#c98f5e"); R(g, 138, 82, 96, 1, "#a06c3e"); [["#ff8cc6", 148], ["#7de0c8", 166], ["#ffd23f", 184], ["#c9b8f2", 202]].forEach(([c, x]) => { R(g, x, 69, 11, 9, c); R(g, x, 69, 2, 9, "rgba(255,255,255,.5)"); R(g, x + 11, 71, 3, 1, c); R(g, x + 13, 71, 1, 4, c); R(g, x + 11, 75, 3, 1, c); });
         // Tiled backsplash
-        g.fillStyle = "#fff8e4"; g.fillRect(0, 100, W, 30);
-        g.fillStyle = "#ffc2df";
-        for (let x = 0; x < W; x += 10) g.fillRect(x, 100, 1, 30);
-        for (let y = 100; y < 130; y += 10) g.fillRect(0, y, W, 1);
-        // Counter with a giant stack of pancakes
-        g.fillStyle = "#c98a4a"; g.fillRect(140, 128, 180, 6);
-        g.fillStyle = "#fff8e4"; g.fillRect(140, 134, 180, 16);
-        g.fillStyle = "#e6cfa6"; for (let x = 150; x < 320; x += 40) g.fillRect(x, 138, 30, 8);
-        g.fillStyle = "#fff8e4"; g.fillRect(254, 124, 40, 4);
-        for (let i = 0; i < 5; i++) { g.fillStyle = i % 2 ? "#e0a800" : "#e0c98e"; g.fillRect(258, 104 + i * 4, 32, 4); }
-        g.fillStyle = "#a0643a"; g.fillRect(258, 102, 32, 3); g.fillRect(262, 105, 3, 8); g.fillRect(282, 105, 3, 12);
-        g.fillStyle = "#ffd23f"; g.fillRect(270, 98, 8, 4);
+        R(g, 0, 100, W, 30, "#fff8e4"); for (let y = 100; y < 130; y += 10) for (let x = 0; x < W; x += 10) { if ((x / 10 + y / 10) % 3 === 0) R(g, x, y, 10, 10, "#ffe0ee"); R(g, x, y, 10, 1, "#f2c9dc"); R(g, x, y, 1, 10, "#f2c9dc"); R(g, x + 2, y + 2, 2, 1, "#fff"); }
+        // Counter, stove, and a giant stack of pancakes
+        R(g, 140, 126, 180, 4, "#e6b684"); R(g, 140, 130, 180, 4, "#c98a4a"); R(g, 140, 134, 180, 16, "#fff8e4"); R(g, 140, 134, 180, 2, "#d9c9b0"); for (let x = 148; x < 320; x += 42) { R(g, x, 138, 34, 10, "#f0e2c6"); R(g, x, 138, 34, 1, "#fff"); R(g, x + 14, 140, 6, 2, "#c98a4a"); }
+        O(g, 276, 125, 24, 4, "#d9d2e6"); O(g, 276, 124, 22, 3, "#ffffff");
+        for (let i = 0; i < 6; i++) { const y = 121 - i * 5; O(g, 276 + (i % 2), y, 17, 4, "#a0643a"); O(g, 276 + (i % 2), y - 1, 17, 3.4, i % 2 ? "#e0b066" : "#eec284"); }
+        O(g, 276, 94, 16, 3.6, "#a85a1e"); R(g, 262, 95, 3, 12, "#a85a1e"); R(g, 286, 95, 4, 17, "#a85a1e"); R(g, 274, 96, 3, 8, "#a85a1e"); R(g, 271, 88, 10, 6, "#ffe27a"); R(g, 271, 88, 10, 2, "#fff6c2");
+        R(g, 10, 112, 30, 18, "#6c647e"); R(g, 10, 112, 30, 2, "#9a94a8"); O(g, 25, 111, 14, 2, "#4a4358"); R(g, 40, 110, 14, 2, "#4a4358"); O(g, 25, 110, 11, 2, "#eec284");
         // Checkered floor
-        for (let y = 150; y < H; y += 12) for (let x = 0; x < W; x += 12) {
-          g.fillStyle = ((x + y) / 12) % 2 ? "#ffc2df" : "#fff8e4";
-          g.fillRect(x, y, 12, 12);
-        }
-        g.fillStyle = "rgba(43, 26, 82, .12)"; g.fillRect(0, 150, W, 3);
+        for (let y = 150; y < H; y += 12) for (let x = 0; x < W; x += 12) { const a = (x / 12 + (y - 150) / 12) % 2; R(g, x, y, 12, 12, a ? "#ffb8da" : "#fff8e4"); R(g, x, y, 12, 1, a ? "#ffd0e8" : "#ffffff"); R(g, x + 11, y, 1, 12, a ? "#eea0c6" : "#f0e2d0"); }
+        R(g, 0, 150, W, 4, "rgba(43, 26, 82, .16)");
+        O(g, 160, FLOOR_Y + 3, 140, 11, "rgba(43, 26, 82, .07)");
       },
     },
     lychee: {
       name: "Veggie Patch", dust: ["#a0643a", "#c8834f"], crowd: [[36, 98], [262, 98]],
       paint(g) {
-        gradient(g, 0, 140, ["#9fd8f2", "#e6dcff"]);
-        g.fillStyle = "#ffffff"; cloud(g, 40, 30, 1); cloud(g, 200, 44, 1.2);
-        g.fillStyle = "#7cc85a";
-        [[30, 112, 40], [100, 116, 34], [220, 110, 44], [290, 118, 36]].forEach(([x, y, r]) => { g.beginPath(); g.arc(x, y, r, Math.PI, Math.PI * 2); g.fill(); });
+        bands(g, 0, 130, ["#8cd0f0", "#9fd8f2", "#b8def6", "#cfe0fa", "#e6dcff"]);
+        cloud(g, 40, 30, 1); cloud(g, 200, 44, 1.2); cloud(g, 120, 20, 0.7);
+        [[30, 116, 46, 26], [100, 120, 40, 22], [220, 114, 50, 28], [290, 122, 42, 24]].forEach(([x, y, a, b], i) => { O(g, x, y, a, b, i % 2 ? "#8acb84" : "#9ad68e"); O(g, x - 8, y - 8, a * 0.6, b * 0.5, i % 2 ? "#9ad68e" : "#b0e2a2"); });
+        // A scarecrow in a sun hat
+        R(g, 163, 66, 4, 80, "#a8714a"); R(g, 144, 88, 42, 3, "#a8714a"); R(g, 152, 86, 26, 24, "#7cc6ff"); R(g, 152, 86, 4, 24, "#a8dcf5"); R(g, 144, 86, 8, 8, "#7cc6ff"); R(g, 178, 86, 8, 8, "#7cc6ff"); [[140, 88], [186, 88]].forEach(([x, y]) => { R(g, x, y, 5, 1, "#ffd23f"); R(g, x, y + 2, 5, 1, "#ffd23f"); }); R(g, 156, 94, 4, 4, "#ff8cc6"); R(g, 168, 101, 5, 4, "#ffd23f"); O(g, 165, 78, 9, 9, "#f2dcb8"); R(g, 161, 76, 2, 2, INK); R(g, 168, 76, 2, 2, INK); R(g, 162, 81, 7, 1, INK); R(g, 163, 79, 4, 2, "#ff8a1e"); O(g, 165, 71, 15, 3, "#e0b85a"); O(g, 165, 66, 8, 6, "#f2d489"); R(g, 157, 68, 16, 2, "#ff6fae");
         // Raised beds full of cucumbers and tomatoes
-        [[8, 150], [180, 132]].forEach(([x, w]) => {
-          g.fillStyle = "#3f8f2e";
-          for (let i = 0; i < w; i += 9) { g.beginPath(); g.arc(x + i + 4, 112 + (i % 3) * 2, 7, 0, Math.PI * 2); g.fill(); }
-          g.fillStyle = "#2a6a20";
-          for (let i = 4; i < w; i += 17) g.fillRect(x + i, 112, 3, 10);
-          g.fillStyle = "#e8352e";
-          for (let i = 10; i < w; i += 23) { g.beginPath(); g.arc(x + i, 108, 3, 0, Math.PI * 2); g.fill(); }
-          g.fillStyle = "#7cc85a";
-          for (let i = 16; i < w; i += 29) g.fillRect(x + i, 114, 3, 9);
-          g.fillStyle = "#a5643a"; g.fillRect(x, 120, w, 24);
-          g.fillStyle = "#c8834f"; g.fillRect(x, 120, w, 3);
-          g.fillStyle = "#7a4526"; for (let i = 0; i < w; i += 30) g.fillRect(x + i, 123, 2, 21);
+        [[8, 130], [186, 126]].forEach(([x, w], n) => {
+          R(g, x + 2, 144, w, 3, "rgba(43,26,82,.25)");
+          for (let i = 4; i < w; i += 18) { R(g, x + i, 86, 2, 36, "#c98f5e"); R(g, x + i, 86, 1, 36, "#e6b684"); } R(g, x + 4, 94, w - 8, 1, "#c98f5e"); R(g, x + 4, 104, w - 8, 1, "#c98f5e");
+          const rnd = dice(17 + n);
+          for (let i = 2; i < w - 2; i += 5) { const y = 96 + rnd() * 20; O(g, x + i, y, 6, 4.4, "#2f7a38"); O(g, x + i - 1, y - 1, 4.4, 3, "#4fa64a"); R(g, x + i - 2, y - 2, 3, 1, "#8ad46a"); }
+          for (let i = 8; i < w - 4; i += 21) { O(g, x + i, 106 + (i % 3) * 3, 4, 4, "#b0211a"); O(g, x + i - 0.5, 105.5 + (i % 3) * 3, 3, 3, "#ff4a36"); R(g, x + i - 2, 104 + (i % 3) * 3, 1, 1, "#ffd0c4"); }
+          for (let i = 18; i < w - 4; i += 26) { O(g, x + i, 110, 2.6, 8, "#1f5a2a"); O(g, x + i - 0.6, 109, 1.6, 6.4, "#4a9450"); R(g, x + i - 1, 105, 1, 2, "#a8dca0"); }
+          for (let i = 14; i < w; i += 33) flower(g, x + i, 95, "#ffd23f");
+          R(g, x, 120, w, 25, "#b57f4e"); R(g, x, 120, w, 2, "#d9a670"); R(g, x, 132, w, 1, "#8f5f38"); R(g, x, 144, w, 1, "#7d5230"); for (let i = 10; i < w; i += 26) { R(g, x + i, 126, 12, 1, "#a06c3e"); R(g, x + i + 8, 138, 10, 1, "#a06c3e"); } [0, w - 4].forEach((i) => { R(g, x + i, 119, 4, 26, "#8f5f38"); R(g, x + i, 119, 1, 26, "#c98f5e"); });
         });
-        g.fillStyle = "#8a5230"; g.fillRect(0, 144, W, H - 144);
-        g.fillStyle = "#a0643a";
-        for (let i = 0; i < 60; i++) g.fillRect((i * 83) % W, 148 + ((i * 41) % 88), 4, 2);
-        patch(g, "#b07040", "#9a5b33");
-        g.fillStyle = "#6cb84a"; g.fillRect(0, H - 6, W, 6);
-        for (let x = 0; x < W; x += 5) g.fillRect(x, H - 9 + (x % 3), 2, 4);
+        // Garden sign for the resident loaf
+        R(g, 144, 128, 3, 18, "#8f5f38"); R(g, 176, 128, 3, 18, "#8f5f38"); R(g, 140, 114, 44, 16, "#e8c9a0"); R(g, 140, 114, 44, 1, "#fff0d6"); R(g, 140, 129, 44, 1, "#a06c3e"); O(g, 162, 122, 11, 5, "#2f6b34"); O(g, 162, 121, 9, 3, "#4a9450");
+        R(g, 0, 145, W, H - 145, "#8a5a3a"); R(g, 0, 145, W, 2, "#6f452a");
+        const rnd = dice(5); for (let i = 0; i < 260; i++) { const x = rnd() * W, y = 148 + rnd() * 88; R(g, x, y, 4, 1, i % 3 ? "#9a6844" : "#774a2e"); }
+        for (let y = 156; y < H; y += 22) R(g, 0, y, W, 1, "#774a2e");
+        patch(g, "#7a4a2c", "#a8703f", "#b98250");
+        R(g, 0, H - 6, W, 6, "#6cb84a"); for (let x = 0; x < W; x += 4) R(g, x, H - 9 + (x % 3), 2, 5, x % 8 ? "#6cb84a" : "#8cd46a");
       },
     },
     riot: {
       name: "Windy Field", dust: ["#e6cf8a", "#c8a070"], crowd: [[242, 110], [274, 110]], wind: true,
       paint(g) {
-        gradient(g, 0, 150, ["#a9e4ff", "#e9f8ff"]);
-        g.fillStyle = "#ffffff"; cloud(g, 20, 24, 1.2); cloud(g, 150, 40, 1); cloud(g, 250, 20, 1.3);
-        g.fillStyle = "#9fdc7c"; g.beginPath(); g.ellipse(80, 150, 140, 40, 0, Math.PI, Math.PI * 2); g.fill();
-        g.fillStyle = "#8fd16a"; g.beginPath(); g.ellipse(260, 152, 130, 34, 0, Math.PI, Math.PI * 2); g.fill();
+        bands(g, 0, 140, ["#8ed6fa", "#a0defc", "#b4e6fd", "#cdeefe", "#e9f8ff"]);
+        cloud(g, 20, 24, 1.2); cloud(g, 150, 40, 1); cloud(g, 250, 20, 1.3); cloud(g, 206, 70, 0.6);
+        O(g, 150, 152, 120, 46, "#b9e6a8"); O(g, 80, 152, 140, 42, "#a4dc88"); O(g, 60, 140, 80, 20, "#b4e69a"); O(g, 260, 154, 130, 38, "#92d272"); O(g, 280, 138, 70, 14, "#a4dc88");
+        // Far farmhouse and rows of sunflowers
+        R(g, 148, 106, 26, 18, "#e8604f"); R(g, 148, 106, 26, 2, "#ff8a78"); for (let i = 0; i < 8; i++) R(g, 146 + i * 2, 105 - i, 30 - i * 4, 1, "#7d4a3a"); R(g, 157, 114, 8, 10, "#fff8e4"); R(g, 158, 115, 6, 9, "#a8414a");
+        for (let i = 0; i < 12; i++) { const x = 100 + i * 12, y = 134 + (i % 2) * 4; R(g, x, y, 1, 14, "#4fa64a"); O(g, x, y - 1, 4, 4, "#ffc62e"); O(g, x, y - 1, 2, 2, "#6b3d1e"); }
         // Windmill tower (the blades spin, drawn each frame)
-        g.fillStyle = "#fff8e4"; g.beginPath(); g.moveTo(52, 140); g.lineTo(60, 62); g.lineTo(68, 62); g.lineTo(76, 140); g.fill();
-        g.fillStyle = "#ff8cc6"; g.fillRect(56, 56, 16, 8);
-        g.fillStyle = "#a98fe6"; for (let y = 76; y < 140; y += 12) g.fillRect(58 - (y - 76) / 12, y, 12 + (y - 76) / 6, 2);
+        for (let y = 62; y < 148; y++) { const half = 4 + (y - 62) * 0.1; R(g, 64 - half, y, half * 2, 1, "#fff8e4"); R(g, 64 - half, y, 2, 1, "#ffffff"); R(g, 64 + half - 3, y, 3, 1, "#e0d2c0"); if ((y - 70) % 12 === 0) R(g, 64 - half, y, half * 2, 2, "#c9b8f2"); }
+        R(g, 55, 55, 18, 9, "#ff8cc6"); R(g, 55, 55, 18, 2, "#ffc2df"); R(g, 58, 51, 12, 4, "#ff8cc6"); R(g, 60, 92, 8, 9, "#7cc6ff"); R(g, 60, 92, 8, 1, "#fff"); R(g, 63, 92, 1, 9, "#fff"); R(g, 58, 130, 12, 18, "#a8714a"); R(g, 58, 130, 12, 2, "#c98f5e"); R(g, 67, 139, 1, 2, "#ffd23f");
         // Hay bales
-        [[236, 132], [268, 132]].forEach(([x, y]) => {
-          g.fillStyle = "#e6c35c"; g.fillRect(x, y, 30, 18);
-          g.fillStyle = "#c9a23c"; g.fillRect(x, y + 5, 30, 2); g.fillRect(x, y + 12, 30, 2);
-          g.fillStyle = "#f2d98a"; g.fillRect(x, y, 30, 2);
-        });
-        g.fillStyle = "#b9e29a"; g.fillRect(0, 150, W, H - 150);
-        patch(g, "#e6cf8a", "#d9b870");
-        tufts(g, "#7cc85a", 154, H - 2, 60);
+        [[236, 132], [268, 132]].forEach(([x, y]) => { R(g, x, y + 18, 32, 2, "rgba(43,26,82,.2)"); R(g, x, y, 30, 18, "#e6c35c"); R(g, x, y, 30, 2, "#f8e4a0"); R(g, x, y + 15, 30, 3, "#c9a23c"); R(g, x + 7, y, 2, 18, "#c96a5a"); R(g, x + 21, y, 2, 18, "#c96a5a"); for (let i = 0; i < 14; i++) R(g, x + ((i * 7) % 27), y + 3 + ((i * 5) % 12), 4, 1, i % 2 ? "#c9a23c" : "#f2d98a"); [[-1, 4], [30, 9], [-1, 13]].forEach(([a, b]) => R(g, x + a, y + b, 2, 1, "#e6c35c")); });
+        R(g, 0, 150, W, H - 150, "#a8dc86"); for (let y = 152; y < H; y += 18) R(g, 0, y, W, 9, "#b4e494");
+        patch(g, "#c9a85c", "#d9bc74", "#e6cf8a");
+        tufts(g, ["#7cc85a", "#c9f0aa", "#8ed46c"], 154, H - 2, 110);
+        [[16, 162, "#ff8cc6"], [34, 218, "#ffffff"], [290, 164, "#ffd23f"], [304, 220, "#ff8cc6"], [100, 226, "#c9b8f2"], [226, 228, "#ffffff"]].forEach(([x, y, c]) => flower(g, x, y, c, 3));
       },
     },
     beyonce: {
       name: "The Coop", dust: ["#e6cf8a", "#f2e2b0"], crowd: [[22, 86], [276, 86]],
       paint(g) {
-        gradient(g, 0, 150, ["#bfe6ff", "#fff0f6"]);
-        g.fillStyle = "#ffffff"; cloud(g, 230, 22, 1);
+        bands(g, 0, 130, ["#a8dcfa", "#b8e2fc", "#cbeafc", "#e0f0fa", "#f6f0f6"]);
+        cloud(g, 244, 22, 1); cloud(g, 24, 34, 0.9);
+        tree(g, 40, 92, 22, "#6cb86a", "#86cc80", "#a4dc9a"); tree(g, 284, 94, 20, "#6cb86a", "#86cc80", "#a4dc9a");
         // Wire fence on the sides
-        g.strokeStyle = "rgba(122, 106, 150, .6)"; g.lineWidth = 1;
-        for (let x = 0; x < W; x += 8) { g.beginPath(); g.moveTo(x, 106); g.lineTo(x + 8, 150); g.moveTo(x + 8, 106); g.lineTo(x, 150); g.stroke(); }
-        g.fillStyle = "#a0643a"; [0, 70, 250, 314].forEach((x) => g.fillRect(x, 100, 6, 50)); g.fillRect(0, 104, W, 3);
-        // The coop: pink roof, planks, nest box windows with eggs, door and ramp
-        g.fillStyle = "#e8b88a"; g.fillRect(96, 56, 128, 94);
-        g.fillStyle = "#d39a6a"; for (let y = 62; y < 150; y += 8) g.fillRect(96, y, 128, 1);
-        g.fillStyle = "#e85d75"; g.beginPath(); g.moveTo(86, 60); g.lineTo(160, 16); g.lineTo(234, 60); g.fill();
-        g.fillStyle = "#a8324d"; for (let i = 0; i < 4; i++) { g.fillRect(96 + i * 10, 52 - i * 6, 128 - i * 20, 2); }
-        g.fillStyle = "#fff8e4"; g.fillRect(86, 58, 148, 4);
-        g.fillStyle = "#2b1a52"; g.fillRect(108, 72, 30, 22); g.fillRect(182, 72, 30, 22);
-        g.fillStyle = "#e6cf8a"; g.fillRect(110, 84, 26, 8); g.fillRect(184, 84, 26, 8);
-        g.fillStyle = "#fff8e4"; g.fillRect(116, 80, 6, 7); g.fillRect(126, 81, 6, 6); g.fillRect(192, 80, 6, 7);
-        g.fillStyle = "#ffd23f"; g.fillRect(200, 81, 6, 6);
-        g.fillStyle = "#7a4526"; g.fillRect(148, 106, 24, 44);
-        g.fillStyle = "#ff8cc6"; g.fillRect(156, 116, 8, 7);
-        g.fillStyle = "#c98a4a"; g.beginPath(); g.moveTo(148, 150); g.lineTo(172, 150); g.lineTo(186, 162); g.lineTo(134, 162); g.fill();
+        for (let x = 0; x < W; x += 8) for (let i = 0; i < 44; i++) { if (x + (i % 8) > 92 && x + (i % 8) < 228) continue; R(g, x + (i % 8), 106 + i, 1, 1, "#a9a0bc"); R(g, x + 7 - (i % 8), 106 + i, 1, 1, "#a9a0bc"); }
+        [0, 70, 246, 314].forEach((x) => { R(g, x, 98, 6, 52, "#a8714a"); R(g, x, 98, 2, 52, "#c98f5e"); R(g, x - 1, 96, 8, 3, "#8a5a38"); }); R(g, 0, 103, 94, 3, "#b57f4e"); R(g, 228, 103, 94, 3, "#b57f4e");
+        // The coop: shingled pink roof, planks, nest boxes with eggs, a door, a ramp and a crown over the door
+        R(g, 96, 56, 128, 94, "#f2c9a0"); for (let y = 60; y < 150; y += 8) { R(g, 96, y, 128, 1, "#d9a878"); R(g, 96, y + 1, 128, 1, "#fadcba"); for (let x = 100 + ((y / 4) % 3) * 14; x < 222; x += 42) R(g, x, y, 1, 8, "#d9a878"); }
+        R(g, 96, 56, 4, 94, "#fff8e4"); R(g, 220, 56, 4, 94, "#e8d6c0");
+        for (let i = 0; i < 44; i++) R(g, 86 + i * 1.68, 60 - i, 148 - i * 3.36, 1, i % 8 < 1 ? "#a8324d" : i % 8 < 2 ? "#ff8c9e" : "#e85d75"); for (let row = 0; row < 5; row++) for (let x = 100 + row * 13 + (row % 2) * 6; x < 220 - row * 13; x += 12) R(g, x, 53 - row * 8, 1, 6, "#b83e58");
+        R(g, 84, 58, 152, 4, "#fff8e4"); R(g, 84, 62, 152, 1, "#d9b8a0"); O(g, 160, 40, 9, 9, "#fff8e4"); O(g, 160, 40, 7, 7, "#7cc6ff"); R(g, 159, 32, 2, 16, "#fff8e4"); R(g, 152, 39, 16, 2, "#fff8e4");
+        [[106, 70], [180, 70]].forEach(([x, y]) => { R(g, x, y, 34, 26, "#fff8e4"); R(g, x + 2, y + 2, 30, 22, "#4a2f3a"); R(g, x + 2, y + 14, 30, 10, "#e6cf8a"); for (let i = 0; i < 9; i++) R(g, x + 3 + i * 3, y + 13 + (i % 3), 3, 1, i % 2 ? "#f8e8b4" : "#c9a23c"); });
+        [[114, 83, "#fff8e4"], [124, 84, "#f2c9a0"], [190, 83, "#fff8e4"], [200, 84, "#ffd23f"]].forEach(([x, y, c]) => { O(g, x, y, 3.6, 4.6, c); R(g, x - 2, y - 2, 1, 2, "#fff"); });
+        [[106, 97], [180, 97]].forEach(([x, y]) => { R(g, x, y, 34, 6, "#7d5ad4"); [4, 12, 20, 28].forEach((i, n) => { R(g, x + i, y - 1, 1, 3, "#4fa64a"); flower(g, x + i, y - 3, n % 2 ? "#ff8cc6" : "#ffd23f"); }); });
+        R(g, 146, 102, 28, 48, "#fff8e4"); R(g, 148, 104, 24, 46, "#7a4526"); R(g, 150, 106, 20, 44, "#5a3018"); R(g, 152, 110, 16, 1, "#8a5a38"); R(g, 152, 128, 16, 1, "#8a5a38");
+        g.drawImage(CROWN, 144, 80);
+        for (let i = 0; i < 14; i++) { R(g, 147 - i, 150 + i, 26 + i * 2, 1, i % 4 === 0 ? "#8f5f38" : "#c98a4a"); }
         // Straw
-        g.fillStyle = "#e6cf8a"; g.fillRect(0, 150, W, H - 150);
-        g.fillStyle = "#c9a23c";
-        for (let i = 0; i < 90; i++) { const x = (i * 67) % W, y = 154 + ((i * 29) % 84); g.fillRect(x, y, 5, 1); g.fillRect(x + 2, y + 1, 4, 1); }
-        g.fillStyle = "#f2e2b0"; g.beginPath(); g.ellipse(160, FLOOR_Y + 3, 136, 9, 0, 0, Math.PI * 2); g.fill();
+        R(g, 0, 150, W, H - 150, "#e6cf8a"); for (let i = 0; i < 14; i++) { R(g, 147 - i, 150 + i, 26 + i * 2, 1, i % 4 === 0 ? "#8f5f38" : "#d9a25c"); }
+        const rnd = dice(23); for (let i = 0; i < 420; i++) { const x = rnd() * W, y = 152 + rnd() * 86; if (y < 164 && x > 130 && x < 190) continue; const c = ["#c9a23c", "#f8e8b4", "#d9b860"][i % 3]; R(g, x, y, 5, 1, c); R(g, x + 2, y + 1, 4, 1, c); }
+        O(g, 160, FLOOR_Y + 4, 138, 10, "#d9bc74"); O(g, 160, FLOOR_Y + 3, 136, 9, "#f2e2b0");
+        for (let i = 0; i < 40; i++) R(g, 40 + rnd() * 240, FLOOR_Y - 3 + rnd() * 11, 4, 1, "#e0c88a");
+        // Water and feed
+        R(g, 12, 138, 16, 14, "#e8604f"); R(g, 14, 126, 12, 12, "#d6f0ff"); R(g, 14, 126, 3, 12, "#fff"); R(g, 13, 124, 14, 3, "#e8604f"); O(g, 20, 152, 12, 3, "#c9483a"); O(g, 20, 151, 10, 2, "#7cc6ff");
       },
     },
     snow: {
       name: "Cloud Kingdom", dust: ["#ffffff", "#e2dbef"], crowd: [[30, 100], [270, 94]],
       paint(g) {
-        gradient(g, 0, 200, ["#c9b8f2", "#ffd6ec", "#c9f0ff"]);
-        // Rainbow
-        ["#ff8cc6", "#ffb27c", "#ffe27c", "#a8e384", "#9fd8f2", "#c9b8f2"].forEach((c, i) => {
-          g.strokeStyle = c; g.lineWidth = 6;
-          g.beginPath(); g.arc(160, 178, 130 - i * 6, Math.PI, Math.PI * 2); g.stroke();
-        });
-        g.fillStyle = "#ffffff";
-        [[20, 120], [262, 114], [120, 40], [220, 54]].forEach(([x, y], i) => cloud(g, x, y, i < 2 ? 1.4 : 0.9));
-        g.fillStyle = "#fff6c2";
-        [[40, 30], [96, 70], [180, 24], [280, 40], [250, 90], [60, 90]].forEach(([x, y]) => { g.fillRect(x, y, 1, 3); g.fillRect(x - 1, y + 1, 3, 1); });
+        bands(g, 0, 190, ["#b8a6ee", "#c9b8f2", "#dcc4f4", "#f0cdf0", "#ffd6ec", "#f0dcf4", "#dceafa", "#c9f0ff"]);
+        ["#ff8cc6", "#ffb27c", "#ffe27c", "#a8e384", "#9fd8f2", "#c9b8f2"].forEach((c, i) => { for (let a = 0; a <= 360; a++) { const t = (a / 360) * Math.PI, rr = 130 - i * 6; R(g, 160 - Math.cos(t) * rr - 3, 178 - Math.sin(t) * rr - 3, 6, 6, c); } });
+        // A soft little castle in the clouds
+        R(g, 136, 92, 48, 50, "#fbf4ff"); R(g, 136, 92, 5, 50, "#ffffff"); R(g, 178, 92, 6, 50, "#e2d6f2"); [[126, 80], [180, 80]].forEach(([x, y]) => { R(g, x, y, 14, 62, "#f4eafc"); R(g, x, y, 3, 62, "#ffffff"); R(g, x + 11, y, 3, 62, "#dccdf0"); for (let i = 0; i < 20; i++) R(g, x + 6.5 - i * 0.5, y - 20 + i, 1 + i, 1, i % 5 ? "#ff8cc6" : "#ffb3d9"); R(g, x + 5, y + 14, 4, 7, "#a98fe6"); R(g, x + 7, y - 26, 1, 7, "#a98fe6"); R(g, x + 8, y - 26, 6, 3, "#ffd23f"); });
+        for (let x = 138; x < 182; x += 8) R(g, x, 88, 5, 5, "#fbf4ff"); for (let i = 0; i < 26; i++) R(g, 160 - i * 0.5, 62 + i, 1 + i, 1, i % 6 ? "#c9a8f2" : "#e0ccfa"); O(g, 160, 108, 6, 6, "#a98fe6"); O(g, 160, 108, 4, 4, "#ffe98a"); R(g, 151, 122, 18, 20, "#a98fe6"); O(g, 160, 122, 9, 7, "#a98fe6"); O(g, 160, 124, 7, 5, "#8a6cd0"); R(g, 153, 124, 14, 18, "#8a6cd0"); R(g, 163, 132, 2, 2, "#ffd23f");
+        [[20, 120, 1.4], [262, 114, 1.4], [104, 34, 0.9], [226, 50, 0.9], [60, 70, 0.7], [128, 138, 1.2], [160, 140, 1.4]].forEach(([x, y, s]) => cloud(g, x, y, s));
+        [[40, 30], [96, 70], [180, 24], [280, 40], [250, 90], [60, 90], [20, 60], [304, 74]].forEach(([x, y]) => star(g, x, y));
         // A fluffy cloud to stand on
-        g.fillStyle = "#e2dbef";
-        for (let x = -10; x < W + 20; x += 26) { g.beginPath(); g.arc(x, 184, 18, 0, Math.PI * 2); g.fill(); }
-        g.fillRect(0, 184, W, H - 184);
-        g.fillStyle = "#ffffff";
-        for (let x = 4; x < W + 20; x += 26) { g.beginPath(); g.arc(x, 180, 16, 0, Math.PI * 2); g.fill(); }
-        g.fillRect(0, 182, W, 40);
-        g.fillStyle = "#f0ebfa"; g.fillRect(0, 222, W, H - 222);
+        for (let x = -10; x < W + 20; x += 22) O(g, x, 184, 18, 18, "#d3c9e6"); R(g, 0, 184, W, H - 184, "#d3c9e6");
+        for (let x = 2; x < W + 20; x += 22) O(g, x, 181, 17, 16, "#ece6f7"); R(g, 0, 184, W, 30, "#ece6f7");
+        for (let x = -4; x < W + 20; x += 26) { O(g, x, 180, 16, 14, "#f4eefc"); O(g, x - 4, 174, 8, 6, "#ffffff"); } R(g, 0, 182, W, 30, "#e6dbf6"); O(g, 160, FLOOR_Y + 4, 150, 13, "#d9cbf0"); O(g, 160, FLOOR_Y + 3, 146, 11, "#e0d4f4");
+        for (let x = 8; x < W + 20; x += 30) O(g, x, 214, 18, 8, "#f6f2ff"); R(g, 0, 218, W, H - 218, "#e6def6"); for (let x = -8; x < W + 20; x += 24) O(g, x, 236, 16, 12, "#f0ebfa");
+        const rnd = dice(77); for (let i = 0; i < 60; i++) { const x = rnd() * W, y = 180 + rnd() * 40; R(g, x, y, 5, 1, "#d3c6ec"); R(g, x + 2, y + 1, 5, 1, "#f4eefc"); }
       },
     },
     penny: {
       name: "Blanket Fort", dust: ["#ffc2df", "#ffffff"], crowd: [[22, 124], [278, 124]], lights: true,
       paint(g) {
-        g.fillStyle = "#5a3f8f"; g.fillRect(0, 0, W, 150);
-        g.fillStyle = "#6b4fa3"; for (let x = 0; x < W; x += 24) g.fillRect(x, 0, 12, 150);
+        R(g, 0, 0, W, 150, "#5a3f8f"); for (let x = 0; x < W; x += 24) { R(g, x, 0, 12, 150, "#654a9c"); for (let y = 8 + ((x / 24) % 2) * 14; y < 140; y += 28) { R(g, x + 4, y, 2, 2, "#8468bc"); R(g, x + 7, y, 2, 2, "#8468bc"); R(g, x + 4, y + 2, 5, 1, "#8468bc"); R(g, x + 5, y + 3, 3, 1, "#8468bc"); } }
+        R(g, 0, 140, W, 10, "#fff0f6"); R(g, 0, 140, W, 1, "#ffffff"); R(g, 0, 148, W, 2, "#c9a8c4");
         // Window with the moon and stars
-        g.fillStyle = "#fff8e4"; g.fillRect(212, 28, 84, 66);
-        g.fillStyle = "#1e1640"; g.fillRect(216, 32, 76, 58);
-        g.fillStyle = "#fff6c2"; g.beginPath(); g.arc(270, 50, 9, 0, Math.PI * 2); g.fill();
-        [[228, 42], [246, 70], [282, 78], [236, 82]].forEach(([x, y]) => { g.fillRect(x, y, 1, 3); g.fillRect(x - 1, y + 1, 3, 1); });
-        g.fillStyle = "#fff8e4"; g.fillRect(252, 32, 3, 58); g.fillRect(216, 60, 76, 3);
-        // The blanket fort
-        g.fillStyle = "#ff8cc6"; g.beginPath(); g.moveTo(40, 150); g.lineTo(110, 66); g.lineTo(180, 150); g.fill();
-        g.fillStyle = "#ffb3d9"; g.beginPath(); g.moveTo(84, 150); g.lineTo(110, 100); g.lineTo(136, 150); g.fill();
-        g.fillStyle = "#2b1a52"; g.beginPath(); g.moveTo(96, 150); g.lineTo(110, 118); g.lineTo(124, 150); g.fill();
-        g.fillStyle = "#ff4d8d";
-        [[66, 128], [90, 96], [140, 120], [152, 136]].forEach(([x, y]) => { g.fillRect(x, y, 2, 2); g.fillRect(x + 3, y, 2, 2); g.fillRect(x, y + 2, 5, 2); g.fillRect(x + 1, y + 4, 3, 1); });
-        // Wood floor and a heart rug
-        g.fillStyle = "#b9875a"; g.fillRect(0, 150, W, H - 150);
-        g.fillStyle = "#a07048"; for (let y = 156; y < H; y += 10) g.fillRect(0, y, W, 1);
-        g.fillStyle = "#ffc2df"; g.beginPath(); g.ellipse(160, FLOOR_Y + 3, 140, 13, 0, 0, Math.PI * 2); g.fill();
-        g.fillStyle = "#ff8cc6"; g.beginPath(); g.ellipse(160, FLOOR_Y + 3, 120, 8, 0, 0, Math.PI * 2); g.fill();
+        R(g, 208, 24, 92, 74, "#c9a8e0"); R(g, 210, 26, 88, 70, "#fff8e4"); R(g, 216, 32, 76, 58, "#1e1640"); R(g, 216, 62, 76, 28, "#2a2058"); [[228, 42], [246, 70], [282, 78], [236, 82], [224, 60], [262, 84]].forEach(([x, y]) => star(g, x, y)); moon(g, 270, 48, "#1e1640"); R(g, 252, 32, 3, 58, "#fff8e4"); R(g, 216, 60, 76, 3, "#fff8e4"); R(g, 204, 96, 100, 5, "#fff8e4"); R(g, 204, 100, 100, 1, "#c9a8e0");
+        // Framed heart picture
+        R(g, 14, 62, 34, 30, "#c98f5e"); R(g, 16, 64, 30, 26, "#ffe6f2"); [[24, 72], [32, 72]].forEach(([x, y]) => O(g, x, y, 4.6, 4.6, "#ff4d8d")); for (let i = 0; i < 9; i++) R(g, 20 + i, 75 + i, 17 - i * 2, 1, "#ff4d8d"); R(g, 22, 70, 2, 2, "#ffb3d9");
+        // The blanket fort: patchwork, with a glow inside
+        for (let i = 0; i < 88; i++) { const half = i * 0.82; R(g, 110 - half, 62 + i, half * 2, 1, "#e0609c"); }
+        for (let i = 0; i < 84; i++) { const half = i * 0.82; for (let x = -half; x < half; x += 1) { const c = (Math.floor((x + 400) / 16) + Math.floor(i / 16)) % 4; R(g, 110 + x, 66 + i, 1, 1, ["#ff8cc6", "#ffb3d9", "#c9b8f2", "#ffd6ec"][c]); } }
+        for (let i = 0; i < 84; i += 16) R(g, 110 - i * 0.82, 66 + i, i * 1.64, 1, "#fff0f6");
+        for (let i = 0; i < 52; i++) { const half = i * 0.56; R(g, 110 - half, 98 + i, half * 2, 1, "#ffd98a"); } for (let i = 0; i < 44; i++) { const half = i * 0.5; R(g, 110 - half, 106 + i, half * 2, 1, "#7a3f6a"); } for (let i = 0; i < 26; i++) { const half = i * 0.5; R(g, 110 - half, 124 + i, half * 2, 1, "#4a2a5a"); }
+        R(g, 104, 138, 12, 10, "#ffd23f"); R(g, 106, 136, 8, 2, "#fff6c2"); O(g, 110, 142, 14, 8, "rgba(255, 226, 122, .35)");
+        [[66, 130], [88, 98], [140, 118], [154, 136], [128, 90]].forEach(([x, y]) => { R(g, x, y, 2, 2, "#ff4d8d"); R(g, x + 3, y, 2, 2, "#ff4d8d"); R(g, x, y + 2, 5, 1, "#ff4d8d"); R(g, x + 1, y + 3, 3, 1, "#ff4d8d"); R(g, x + 2, y + 4, 1, 1, "#ff4d8d"); });
+        // Bookshelf
+        R(g, 190, 106, 64, 44, "#a8714a"); R(g, 192, 108, 60, 18, "#6f452a"); R(g, 192, 130, 60, 18, "#6f452a"); R(g, 190, 106, 64, 2, "#c98f5e"); for (let s = 0; s < 2; s++) for (let i = 0; i < 13; i++) { const h = 10 + ((i * 7 + s * 3) % 6); R(g, 194 + i * 4, 126 + s * 22 - h, 3, h, ["#ff8cc6", "#ffd23f", "#7cc6ff", "#a8e384", "#c9b8f2", "#ff8a5c"][(i + s) % 6]); }
+        // Wood floor and a fluffy heart rug
+        R(g, 0, 150, W, H - 150, "#b9875a"); for (let y = 150, n = 0; y < H; y += 10, n++) { R(g, 0, y, W, 1, "#946640"); R(g, 0, y + 1, W, 1, "#cc9a6c"); for (let x = (n * 47) % 70; x < W; x += 70) R(g, x, y, 1, 10, "#946640"); for (let x = (n * 31) % 40; x < W; x += 52) R(g, x, y + 5, 14, 1, "#ad7c50"); }
+        R(g, 0, 150, W, 3, "rgba(43,26,82,.25)");
+        O(g, 160, FLOOR_Y + 5, 144, 14, "rgba(43,26,82,.2)"); O(g, 160, FLOOR_Y + 3, 142, 13, "#ffc2df"); O(g, 160, FLOOR_Y + 2, 138, 11, "#ffe0ee"); O(g, 160, FLOOR_Y + 3, 120, 8, "#ff9ccc"); O(g, 160, FLOOR_Y + 3, 114, 7, "#ff8cc6"); for (let i = 0; i < 60; i++) { const a = (i / 60) * Math.PI * 2; R(g, 160 + Math.cos(a) * 142, FLOOR_Y + 3 + Math.sin(a) * 13, 2, 2, "#fff0f6"); }
+        [60, 110, 160, 210, 260].forEach((x) => { R(g, x - 3, FLOOR_Y, 2, 2, "#ffd6ec"); R(g, x, FLOOR_Y, 2, 2, "#ffd6ec"); R(g, x - 3, FLOOR_Y + 2, 5, 1, "#ffd6ec"); R(g, x - 2, FLOOR_Y + 3, 3, 1, "#ffd6ec"); });
         // Floor cushions for the crowd
-        g.fillStyle = "#9fd8f2"; g.fillRect(14, 144, 40, 12);
-        g.fillStyle = "#ffd23f"; g.fillRect(270, 144, 40, 12);
+        [[34, "#9fd8f2", "#c9ecf7", "#6cb0d4"], [290, "#ffd23f", "#ffe98a", "#e0a012"]].forEach(([x, c, l, d]) => { O(g, x, 152, 24, 7, d); O(g, x, 150, 23, 6, c); O(g, x - 4, 148, 12, 3, l); R(g, x, 149, 2, 2, d); });
       },
     },
   };
@@ -1111,9 +1237,9 @@
       sp: null, holdBack: false, hideT: 0, hideHeal: 0, status: null, loaf: false,
     };
     if (C.kind === "pet") {
-      const head = IMG[id], body = IMG[id + "Body"];
-      f.bw = body.width * 2; f.bh = body.height * 2;
-      f.hw = head.width * C.headScale; f.hh = head.height * C.headScale;
+      const head = SHEET[id], body = SHEET[id + "Body"];
+      f.bw = body.w * 2; f.bh = body.h * 2;
+      f.hw = head.w * C.headScale; f.hh = head.h * C.headScale;
       f.height = f.bh + f.hh - C.headDrop;
     } else {
       f.bw = 28; f.height = 43; f.bh = 36;
@@ -1348,6 +1474,7 @@
     f.t = 0;
     f.didHit = false;
     f.hideT = 0;
+    if (name === "bap") f.jab = !f.jab;   // one-two: the hands take turns
     if (grounded(f)) f.vx = 0;
     SFX.swish();
   }
@@ -1934,16 +2061,26 @@
     ctx.stroke();
   }
 
+  // Draw a sheet so its old letter-grid box lands on x, y, w (wide); fluff and ears stick out around it
+  function put(name, frame, x, y, w, o) {
+    o = o || {};
+    const sh = SHEET[name], set = o.flash ? sh.flash : sh.frames;
+    let img = set[frame] || set.calm;
+    if (Array.isArray(img)) img = img[o.look < 0 ? 0 : 1];
+    const k = w / sh.bw;
+    ctx.drawImage(img, x - sh.bx * k, y - sh.by * k, img.width * k, img.height * k);
+  }
+
   // Portrait used on the menus: pets show their face, chickens their whole side
   function portrait(id, cx, bottom, scale, hat) {
-    const C = CHARS[id];
-    const img = C.kind === "pet" ? IMG[id] : IMG[C.side];
-    const s = C.kind === "pet" && C.headScale === 3 ? scale * 1.5 : scale;
-    const w = img.width * s, h = img.height * s;
-    ctx.drawImage(img, Math.round(cx - w / 2), Math.round(bottom - h), w, h);
+    const C = CHARS[id], pet = C.kind === "pet", sh = SHEET[pet ? id : C.side];
+    const s = pet && C.headScale === 3 ? scale * 1.5 : scale;
+    const w = sh.w * s, h = sh.h * s;
+    if (!pet) cx -= w * 0.15;                          // the beak sticks out a ways
+    put(pet ? id : C.side, pet ? (hat ? "happy" : "calm") : "calmrest", Math.round(cx - w / 2), Math.round(bottom - h), w);
     if (hat) {
-      const hx = C.kind === "pet" ? cx : cx + w * 0.22;
-      partyHat(Math.round(hx), Math.round(bottom - h + s * 1.5), Math.round(5 * s), Math.round(7 * s));
+      const hx = pet ? cx : cx + w * 0.29;
+      partyHat(Math.round(hx), Math.round(bottom - h + s * (pet ? 1.5 : -3.6)), Math.round(5 * s), Math.round(7 * s));
     }
   }
 
@@ -1983,88 +2120,41 @@
     st.crowd.forEach(([x, y], i) => {
       const id = crowd[i];
       if (!id) return;
-      const img = IMG[CHARS[id].mini];
       const hop = cheerT > 0 && !reduceMotion ? Math.abs(Math.round(Math.sin(now / 90 + i) * 3)) : 0;
-      ctx.save();
-      ctx.translate(Math.round(x) + (x < 160 ? 24 : 0), Math.round(y) - hop);
-      if (x < 160) ctx.scale(-1, 1);
-      ctx.drawImage(img, 0, 0, 24, 24);
-      ctx.restore();
+      mini(id, x, y, 2, x < 160, hop);
     });
   }
 
-  function paw(x, y, C) {
-    ctx.fillStyle = "#2b1a52";
-    ctx.fillRect(x - 1, y, 8, 5);
-    ctx.fillRect(x, y - 1, 6, 7);
-    ctx.fillStyle = C.glove;
-    ctx.fillRect(x, y, 6, 5);
-    ctx.fillStyle = "rgba(255, 255, 255, .7)";
-    ctx.fillRect(x + 1, y + 1, 2, 1);
-    ctx.fillStyle = "#fff8e4";
-    ctx.fillRect(x, y + 4, 6, 1);
-  }
-
-  function arm(x0, x1, y, C) {
-    if (x1 <= x0) return;
-    ctx.fillStyle = "#2b1a52";
-    ctx.fillRect(x0, y, x1 - x0, 5);
-    ctx.fillStyle = C.main;
-    ctx.fillRect(x0, y + 1, x1 - x0, 3);
-  }
-
+  const paw = (x, y, C) => ctx.drawImage(glove(C.glove), Math.round(x - 4), Math.round(y - 4));
   function drawTail(f, now, bt) {
     const C = f.C, x = -f.bw / 2;
     const wag = reduceMotion ? 0 : Math.round(Math.sin(now / 150 + f.side) * 1.5);
+    const dot = (tx, ty, r, color) => puff(ctx, tx, ty, r, color);
     if (f.id === "peaches") {
-      ctx.fillStyle = C.main;
-      ctx.fillRect(x - 6, bt - 4 + wag, 10, 12);
-      ctx.fillRect(x - 9, bt + wag, 4, 8);
-      ctx.fillStyle = C.light;
-      ctx.fillRect(x - 4, bt - 4 + wag, 5, 3);
-      ctx.fillRect(x - 9, bt + 1 + wag, 2, 4);
+      // A big plume, curled over her back
+      [[x - 1, bt + 9, 5, C.dark], [x - 4, bt + 4 + wag, 6.4, C.main], [x - 7, bt - 1 + wag, 6, "#ffd9a8"], [x - 4, bt - 5 + wag, 5, "#ffd9a8"], [x - 5, bt - 1 + wag, 3.6, C.light], [x - 8, bt + 3 + wag, 2.6, C.light]].forEach((d) => dot(...d));
     } else if (f.id === "lychee") {
       // Fluffy striped tabby tail: starts tucked behind his hip and curls up
-      [[-8, -9], [-12, -10], [-15, -13], [-17, -17], [-17, -22], [-15, -26], [-12, -29]].forEach(([tx, ty], i) => {
-        const sz = i < 4 ? 8 : i < 6 ? 7 : 6, w = i > 2 ? wag : 0;
-        const px = tx + w - sz / 2, py = ty - sz / 2;
-        ctx.fillStyle = i % 2 || i === 6 ? C.dark : C.main;   // tabby stripes, dark tip
-        ctx.fillRect(px + 1, py, sz - 2, sz);
-        ctx.fillRect(px, py + 1, sz, sz - 2);
-      });
+      [[-8, -8], [-12, -9], [-15, -12], [-17, -16], [-18, -21], [-17, -26], [-14, -30]].forEach(([tx, ty], i) => dot(tx + (i > 2 ? wag : 0), ty, i < 4 ? 4.6 : i < 6 ? 4.2 : 3.6, i % 2 || i === 6 ? C.dark : C.main));
     } else if (f.id === "penny") {
-      // Curly pug tail
-      ctx.fillStyle = C.main;
-      ctx.fillRect(x - 5, bt + 2 + wag, 7, 3); ctx.fillRect(x - 6, bt - 2 + wag, 3, 5); ctx.fillRect(x - 4, bt - 3 + wag, 4, 2); ctx.fillRect(x - 1, bt - 2 + wag, 2, 3);
+      // Curly tail
+      limbOn(ctx, x + 2, bt + 8, 2.4, x - 4, bt + 3 + wag, 2, C.main);
+      limbOn(ctx, x - 4, bt + 3 + wag, 2, x - 3, bt - 3 + wag, 1.8, C.main);
+      limbOn(ctx, x - 3, bt - 3 + wag, 1.8, x + 1, bt - 2 + wag, 1.4, C.main);
     } else {
       // Bojjii: a big fluffy brown tail
-      [[-12, -12], [-16, -13], [-19, -15], [-21, -18]].forEach(([tx, ty], i) => {
-        const sz = i < 2 ? 9 : i < 3 ? 8 : 7, w = i > 0 ? wag : 0;
-        const px = tx + w - sz / 2, py = ty - sz / 2;
-        ctx.fillStyle = i === 3 ? "#c98a4a" : i % 2 ? "#8a5230" : "#a8642e";
-        ctx.fillRect(px + 1, py, sz - 2, sz);
-        ctx.fillRect(px, py + 1, sz, sz - 2);
-      });
+      [[-12, -11, 5, "#8a5230"], [-16, -13, 5.6, "#a8642e"], [-20, -16, 5.4, "#9a6234"], [-23, -20, 4.6, "#b8763a"], [-24, -24, 3.2, "#d9934a"]].forEach(([tx, ty, r, c], i) => dot(tx, ty + (i ? wag : 0), r, c));
+      dot(-18, -17 + wag, 2.4, "#c98a52");
     }
   }
 
   // Peaches' outfits, picked up from her Outfit Change spin
   function drawDress(f, ht) {
     const d = dress[f.side];
-    if (!d) return;
-    if (f.id === "peaches") {
-      if (d === 1) { // bunny ears
-        ctx.fillStyle = "#2b1a52"; ctx.fillRect(-9, ht - 13, 6, 14); ctx.fillRect(3, ht - 13, 6, 14);
-        ctx.fillStyle = "#ffffff"; ctx.fillRect(-8, ht - 12, 4, 12); ctx.fillRect(4, ht - 12, 4, 12);
-        ctx.fillStyle = "#ffc2df"; ctx.fillRect(-7, ht - 10, 2, 8); ctx.fillRect(5, ht - 10, 2, 8);
-      } else if (d === 2) { // queen bee antennae + crown
-        ctx.fillStyle = "#2b1a52"; ctx.fillRect(-6, ht - 10, 1, 8); ctx.fillRect(5, ht - 10, 1, 8);
-        ctx.fillStyle = "#ffd23f"; ctx.fillRect(-8, ht - 13, 4, 4); ctx.fillRect(4, ht - 13, 4, 4);
-        ctx.fillStyle = "#ffd23f"; ctx.fillRect(-4, ht - 3, 8, 3); ctx.fillRect(-4, ht - 6, 2, 3); ctx.fillRect(-1, ht - 7, 2, 4); ctx.fillRect(2, ht - 6, 2, 3);
-      } else { // big pink bow
-        ctx.drawImage(FX["🎀"], -8, ht - 8, 16, 16);
-      }
-    }
+    if (!d || f.id !== "peaches") return;
+    if (d === 1) ctx.drawImage(OUTFIT.bunny, -16, ht - 16);
+    else if (d === 2) ctx.drawImage(OUTFIT.bee, -16, ht - 14);
+    else ctx.drawImage(OUTFIT.bow, -14, ht - 9);
   }
 
   // Striped party hat with a pom-pom, centered on x with its brim at baseY
@@ -2113,7 +2203,7 @@
     if (f.state === "idle" && !reduceMotion) bob = Math.floor(now / 300 + f.side) % 2;
     if (f.state === "walk" && !reduceMotion) bob = Math.floor(now / 120) % 2;
     if (f.state === "win" && !reduceMotion) bob = Math.abs(Math.round(Math.sin(now / 140) * 4));
-    if (f.state === "attack" && C.kind === "pet") lean = 2;
+    if (f.state === "attack" && C.kind === "pet") lean = f.move === "kick" ? -1 : 2;
     if (f.state === "hit") { lean = -2; tilt = -0.12; }
     const pose = specialPose(f, now);
     const hidden = f.hideT > 0;
@@ -2172,80 +2262,82 @@
     }
   }
 
+  // Arms and legs: every pet has exactly two of each. Legs stand, step, tuck in the air or kick;
+  // arms guard, punch (one hand, then the other), block or go up in the air.
+  function reachArm(C, sx, sy, gx, gy, flash) {
+    limbOn(ctx, sx, sy + 1, 3.4, gx - 1, gy + 1, 2.9, flash ? "#ffffff" : C.dark);
+    limbOn(ctx, sx, sy, 3, gx - 1, gy, 2.6, flash ? "#ffffff" : C.main);
+    paw(gx - 3, gy - 2, C);
+  }
+  function foot(C, x, y, far, flash, big) {
+    const s = big ? 1.2 : 1;
+    limbOn(ctx, x, y - 6, 3.6 * s, x, y - 4 * s, 3.2 * s, flash ? "#ffffff" : far ? C.dark : C.main);
+    const px = Math.round(x - 3 * s), w = Math.round(7 * s), py = Math.round(y - 3);
+    ctx.fillStyle = flash ? "#ffffff" : C.light;
+    ctx.fillRect(px, py, w, 3); ctx.fillRect(px + 1, py - 1, w - 2, 1);
+    if (!flash) { ctx.fillStyle = C.dark; ctx.fillRect(px + 2, y - 2, 1, 2); ctx.fillRect(px + w - 3, y - 2, 1, 2); }
+  }
+  function drawLegs(f, now, kick, flash) {
+    const C = f.C, big = f.id === "bojjii", hip = big ? 6 : 5, air = f.y < FLOOR_Y - 2 && f.state !== "ko";
+    const step = f.state === "walk" && !reduceMotion ? Math.floor(now / 110) % 2 : -1;
+    const lift = (n) => (air ? 2 : step === n ? 2 : 0);
+    foot(C, -hip + (air ? 1 : 0), -lift(0), true, flash, big);
+    if (kick < 0) { foot(C, hip - (air ? 1 : 0), -lift(1), false, flash, big); return; }
+    // The front leg swings out for the kick
+    const r = big ? 4.4 : 3.8, tx = hip + 3 + kick * f.reachKick * 0.7 + (big ? 5 : 4), ty = -4 - kick * 8;
+    limbOn(ctx, hip, -5, r + 0.4, tx - 2, ty + 1, r - 0.2, flash ? "#ffffff" : C.dark);
+    limbOn(ctx, hip, -6, r, tx - 2, ty, r - 0.6, flash ? "#ffffff" : C.main);
+    limbOn(ctx, tx, ty - 2, r - 0.4, tx + 1, ty + 1, r - 0.2, flash ? "#ffffff" : C.light);
+    if (!flash) { ctx.fillStyle = C.dark; ctx.fillRect(Math.round(tx + 2), Math.round(ty - 3), 2, 1); ctx.fillRect(Math.round(tx + 2), Math.round(ty), 2, 1); }
+  }
+  function drawArms(f, now, bt, ht, front, out, flash) {
+    const C = f.C, sy = bt + 7, lead = front - 5, rear = -front + 5;
+    const L = (gx, gy) => reachArm(C, lead, sy, gx, gy, flash), B = (gx, gy) => reachArm(C, rear, sy, gx, gy, flash);
+    const bob = reduceMotion ? 0 : Math.round(Math.sin(now / 260 + f.side));
+    const st = f.state;
+    if (st === "attack" && f.move === "bap") {
+      const gx = front + 1 + Math.round(out * f.reachBap), gy = bt + 8;
+      if (f.jab) { B(rear + 8, bt + 11); L(gx, gy); }       // one...
+      else { B(gx, gy); L(front - 1, bt + 1); }             // ...two!
+    } else if (st === "attack") { B(rear + 4, bt + 11); L(front + 1, bt + 7); }
+    else if (st === "special") {
+      if (f.sp.kind === "hug" || f.sp.kind === "spin") { B(-front - 3, bt + 6); L(front + 3, bt + 6); }
+      else { B(front - 4, bt + 13); L(front + 2, bt + 6); }
+    } else if (st === "hit" || st === "ko") { B(-front - 2, bt - 1); L(front + 2, bt - 2); }
+    else if (st === "win") { B(-front - 2, bt - 3 + bob); L(front + 2, bt - 3 - bob); }
+    else if (f.holdBack || st === "blockstun") { L(front - 3, ht + f.hh / 2); B(front + 1, ht + f.hh / 2 + 11); }
+    else { B(rear + 8, bt + 11 - bob); L(front + 2, bt + 8 + bob); }   // guard up, boxer style
+  }
+
+  function moodOf(f) {
+    if (f.state === "ko") return "ko";
+    if (f.state === "hit") return "hurt";
+    if (f.state === "win" || f.hideT > 0) return "happy";
+    if (f.state === "attack") return "glare";
+    if (f.state === "special") return f.sp.kind === "hug" || (f.sp.kind === "spin" && !f.sp.dmg) ? "happy" : "glare";
+    return "calm";
+  }
+
   function drawPet(f, now, flash) {
     const C = f.C;
-    const head = IMG[f.id + (flash ? "Flash" : "")], body = IMG[f.id + "Body" + (flash ? "Flash" : "")];
     const bt = -f.bh;                                  // body top
     const ht = bt - f.hh + C.headDrop;                 // head top
     const front = f.bw / 2;
-    const shoulder = bt + 6;
     drawTail(f, now, bt);
-    if (f.state !== "ko") paw(front - 12, shoulder + 3, C);   // back paw (behind the body)
-    ctx.drawImage(body, -f.bw / 2, bt, f.bw, f.bh);
-    const eyes = EYES[f.id];
-    if (flash || !eyes) {
-      ctx.drawImage(head, -f.hw / 2, ht, f.hw, f.hh);
-    } else {
-      // Which side the pupils sit on: toward the opponent (in this mirrored space, +1 is the way they face)
-      let look;
-      if (f.lookX === undefined) look = reduceMotion ? 1 : Math.sin(now / 900 + f.x) > 0 ? 1 : -1;
-      else look = Math.sign((f.lookX - f.x) * f.face) || 1;
-      ctx.drawImage(IMG[f.id + "NoEyes"], -f.hw / 2, ht, f.hw, f.hh);
-      const s = C.headScale;
-      eyes.sockets.forEach(([col, row]) => {
-        const ex = -f.hw / 2 + col * s, ey = ht + row * s;
-        if (eyes.shineOnly) {
-          ctx.fillStyle = eyes.pupil;
-          ctx.fillRect(ex, ey, 2 * s, eyes.h * s);
-          ctx.fillStyle = eyes.white;
-          ctx.fillRect(ex + (look > 0 ? s : 0), ey, s, s);
-          return;
-        }
-        ctx.fillStyle = eyes.white;
-        ctx.fillRect(ex, ey, 2 * s, eyes.h * s);
-        const px = ex + (look > 0 ? s : 0);
-        ctx.fillStyle = eyes.pupil;
-        ctx.fillRect(px, ey, s, eyes.h * s);
-        ctx.fillStyle = "#ffffff";                       // a tiny shine
-        ctx.fillRect(px + s - Math.ceil(s / 2), ey, Math.ceil(s / 2), Math.ceil(s / 2));
-      });
-    }
+    const m = f.state === "attack" && MOVES[f.move], t = f.t;
+    const out = !m ? 0 : t < m.startup ? (t / m.startup) * 0.3 : t < m.startup + m.active ? 1 : Math.max(0, 1 - (t - m.startup - m.active) / m.recover);
+    drawLegs(f, now, m && f.move === "kick" ? out : -1, flash);
+    put(f.id + "Body", "calm", -f.bw / 2, bt, f.bw, { flash });
+    // Which way they look: toward the opponent (in this mirrored space, +1 is the way they face)
+    let look;
+    if (f.lookX === undefined) look = reduceMotion ? 1 : Math.sin(now / 900 + f.x) > 0 ? 1 : -1;
+    else look = Math.sign((f.lookX - f.x) * f.face) || 1;
+    put(f.id, moodOf(f), -f.hw / 2, ht, f.hw, { look, flash });
     if (f.state !== "win") drawDress(f, ht);
 
-    const m = f.move && MOVES[f.move];
-    if (f.state === "attack") {
-      const t = f.t;
-      const out = t < m.startup ? t / m.startup * 0.3 : t < m.startup + m.active ? 1 : Math.max(0, 1 - (t - m.startup - m.active) / m.recover);
-      if (f.move === "bap") {
-        const px = front - 4 + Math.round(out * f.reachBap);
-        arm(front - 6, px, shoulder + 1, C);
-        paw(px, shoulder, C);
-      } else {
-        const fx = front - 6 + Math.round(out * f.reachKick);
-        arm(front - 8, fx, -12, C);
-        ctx.fillStyle = "#2b1a52"; ctx.fillRect(fx - 1, -15, 10, 8);
-        ctx.fillStyle = C.light; ctx.fillRect(fx, -14, 8, 6);
-        paw(front - 4, shoulder, C);
-      }
-    } else if (f.state === "special") {
-      paw(front - 2, shoulder - 2, C);
-      paw(front - 2, shoulder + 6, C);
-      if (f.sp.chomp && f.t >= f.sp.startup) { // tiny teeth
-        ctx.fillStyle = "#ffffff"; ctx.fillRect(4, ht + f.hh - 9, 2, 3); ctx.fillRect(-6, ht + f.hh - 9, 2, 3);
-      }
-    } else if (f.state === "hit" || f.state === "ko") {
-      paw(front - 6, bt - 6, C);
-      paw(-front, bt - 4, C);
-    } else if (f.state === "win") {
-      paw(front - 4, shoulder - 1, C);
-      partyHat(0, ht + 3, f.id === "bojjii" ? 12 : 10, f.id === "bojjii" ? 16 : 14);
-    } else if (f.holdBack || f.state === "blockstun") {
-      paw(front - 6, ht + f.hh / 2 - 2, C);
-      paw(front - 4, ht + f.hh / 2 + 6, C);
-      if (f.state === "blockstun") blockShield(f, front);
-    } else {
-      paw(front - 4, shoulder - 1, C);     // guard up, boxer style
-    }
+    if (f.state === "win") partyHat(0, ht + 3, f.id === "bojjii" ? 12 : 10, f.id === "bojjii" ? 16 : 14);
+    drawArms(f, now, bt, ht, front, out, flash);
+    if (f.state === "blockstun") blockShield(f, front);
   }
 
   function blockShield(f, front) {
@@ -2256,7 +2348,6 @@
 
   function drawBird(f, now, flash) {
     const C = f.C;
-    const img = IMG[C.side + (flash ? "Flash" : "")];
     const legH = 9, top = -36 - legH;
     const step = (f.state === "walk" && !reduceMotion) ? Math.floor(now / 110) % 2 : 0;
     let kickOut = 0, peck = 0;
@@ -2269,8 +2360,14 @@
     const legW = C.fluffyFeet ? 4 : 3;
     ctx.fillStyle = C.legs;
     const leg = (x, lift) => {
+      if (C.fluffyFeet) { puff(ctx, x + 2, -6 - lift, 4.4, "#d3c9e6"); puff(ctx, x + 2, -7 - lift, 4, "#ffffff"); }
+      ctx.fillStyle = C.legs;
       ctx.fillRect(x, -legH - 1, legW, legH + 1 - lift);
-      ctx.fillRect(x - 2, -2 - lift, legW + 4, 2);
+      ctx.fillRect(x - 2, -2 - lift, legW + 5, 2);
+      ctx.fillStyle = "rgba(43, 26, 82, .25)";
+      ctx.fillRect(x, -legH - 1, 1, legH + 1 - lift); ctx.fillRect(x + legW, -1 - lift, 1, 1);
+      if (C.fluffyFeet) { puff(ctx, x + 2, -4 - lift, 3, "#ece6f7"); }
+      ctx.fillStyle = C.legs;
     };
     if (f.state !== "ko") {
       leg(-7, step ? 2 : 0);
@@ -2278,6 +2375,7 @@
         const fx = 2 + Math.round(kickOut * f.reachKick);
         ctx.fillRect(2, -legH - 1, legW, 4);
         ctx.fillRect(2, -legH + 1, fx, legW);
+        if (C.fluffyFeet) { puff(ctx, 4, -8, 4.4, "#d3c9e6"); puff(ctx, 4, -9, 4, "#ffffff"); puff(ctx, fx - 4, -7, 3.6, "#d3c9e6"); puff(ctx, fx - 4, -8, 3.2, "#ffffff"); ctx.fillStyle = C.legs; }
         ctx.fillRect(fx, -legH - 2, 2, 7); ctx.fillRect(fx + 2, -legH - 1, 3, 2); ctx.fillRect(fx + 2, -legH + 3, 3, 2);
       } else leg(2, step ? 0 : 2);
     }
@@ -2285,15 +2383,13 @@
     ctx.save();
     if (peck > 0) { ctx.translate(0, -legH); ctx.rotate(0.38 * peck); ctx.translate(4 * peck, legH); }
     if (f.state === "hit") { ctx.translate(0, -legH); ctx.rotate(-0.2); ctx.translate(0, legH); }
-    ctx.drawImage(img, -24, top, 48, 36);
-    if (peck > 0.9 && !flash) { ctx.fillStyle = "#ffd23f"; ctx.fillRect(24, top + 14, 4, 3); }
-    if (f.state === "win") partyHat(12, top + 3, 10, 14);
+    const flap = reduceMotion || Math.floor(now / 90) % 2;
+    const sp = f.state === "special" && f.sp.kind;
+    const wing = f.state === "win" || sp === "stomp" || sp === "burst" || f.state === "hit" || (f.y < FLOOR_Y - 2 && f.state === "jump") ? (flap ? "up" : "rest") : sp === "hug" || sp === "dash" || f.state === "blockstun" || (f.holdBack && free(f)) ? "out" : "rest";
+    put(C.side, (f.state === "hit" || f.state === "ko" ? "hurt" : "calm") + wing, -24, top, 48, { flash });
+    if (f.state === "win") partyHat(14, top - 10, 10, 14);
     ctx.restore();
     if (f.state === "blockstun") blockShield(f, f.bw / 2);
-    else if (f.holdBack && free(f)) { // wings up to block
-      ctx.fillStyle = "rgba(255, 255, 255, .55)";
-      ctx.fillRect(10, top + 18, 4, 14);
-    }
   }
 
   function sparkles(x, y, r, now, color) {
@@ -2321,21 +2417,21 @@
         ctx.fillStyle = `rgba(43, 26, 82, ${0.15 + s * 0.25})`;
         ctx.beginPath(); ctx.ellipse(x, FLOOR_Y + 1, 12 * s, 3, 0, 0, Math.PI * 2); ctx.fill();
       }
-      sprite(FX["🥞"], x - 12, y - 12, 2);
+      sprite(SHOT.pancake, x - 15, y - 12, 1);
       return;
     }
     if (sh.kind === "cucumber") {
       ctx.save(); ctx.translate(x, y); ctx.rotate(reduceMotion ? 0 : dir * sh.t / 90);
-      ctx.drawImage(FX["🥒"], -10, -10, 20, 20); ctx.restore();
+      ctx.drawImage(SHOT.cucumber, -16, -8); ctx.restore();
       return;
     }
     if (sh.kind === "bolt") {
       ctx.save(); ctx.translate(x, y); ctx.scale(dir, 1);
       ctx.fillStyle = "rgba(255, 210, 63, .5)"; ctx.fillRect(-22, -1, 14, 2); ctx.fillRect(-18, 3, 10, 1);
-      ctx.drawImage(FX["⚡"], -10, -10, 20, 20); ctx.restore();
+      ctx.drawImage(SHOT.bolt, -13, -11); ctx.restore();
       return;
     }
-    if (sh.kind === "zzz") sprite(FX["💤"], x - 10, y - 10, 2);
+    if (sh.kind === "zzz") sprite(SHOT.zzz, x - 13, y - 12, 1);
   }
 
   function drawHud(now) {
@@ -2356,11 +2452,9 @@
     bar(p1, 24, 110, false);
     bar(p2, W - 134, 110, true);
     const face = (f, x) => {
-      const C = f.C, img = C.kind === "pet" ? IMG[f.id] : IMG[C.mini];
-      ctx.save(); ctx.translate(x + (C.kind === "bird" && f === p1 ? 14 : 0), 6);
-      if (C.kind === "bird" && f === p1) ctx.scale(-1, 1);
-      ctx.drawImage(img, 0, 0);
-      ctx.restore();
+      const pet = f.C.kind === "pet";
+      if (pet) put(f.id, moodOf(f) === "ko" ? "ko" : f.hp <= 30 ? "hurt" : "calm", x, 7, SHEET[f.id].w, { look: f === p1 ? 1 : -1 });
+      else mini(f.id, x - 3, 3, 1.5, f === p1);
     };
     face(p1, 4);
     face(p2, W - 18);
@@ -2435,7 +2529,18 @@
     bg.addColorStop(0, "#c9b8f2"); bg.addColorStop(1, "#ffd6ec");
     ctx.fillStyle = bg; ctx.fillRect(29, 43, 72, 104);
     const bob = reduceMotion ? 0 : Math.round(Math.sin(now / 250) * 1.5);
-    portrait(preview, 65, 128 + bob, 4, false);
+    ctx.save();
+    ctx.beginPath(); ctx.rect(29, 43, 72, 104); ctx.clip();
+    ctx.fillStyle = "rgba(255, 255, 255, .5)";
+    for (let i = 0; i < 6; i++) ctx.fillRect(34 + ((i * 37) % 62), 48 + ((i * 23) % 50), 2, 2);
+    const pet = C.kind === "pet", z = pet ? 4 / 3 : 1.12;
+    ctx.translate(pet ? 65 : 62, 130);
+    ctx.scale(z, z);
+    ctx.translate(0, -FLOOR_Y);
+    const poser = makeFighter(preview, 0, 1, makeInput(), 5);
+    poser.y = FLOOR_Y + bob * 0.5;
+    drawFighter(poser, now);
+    ctx.restore();
     text(C.type.toUpperCase(), 65, 140, { size: 5, color: "#fff8e4" });
     // Name, type and the two card moves
     text(C.name, 116, 50, { font: "logo", size: 24, align: "left", color: "#ff5a3c", outline: "#2b1a52", ow: 4 });
@@ -2474,9 +2579,7 @@
     ladder.forEach((id, i) => {
       const x = x0 + i * 30, y = 142;
       ctx.globalAlpha = i < level ? 0.35 : 1;
-      ctx.save(); ctx.translate(x + 24, y); ctx.scale(-1, 1);
-      ctx.drawImage(IMG[CHARS[id].mini], 0, 0, 24, 24);
-      ctx.restore();
+      mini(id, x, y, 2, true);
       ctx.globalAlpha = 1;
       if (i < level) text("✓", x + 12, y + 12, { size: 10, color: "#3f8f2e" });
       if (i === level) {
@@ -2536,21 +2639,23 @@
     const px = right ? x + w - 60 : x + 8, py = y + 7, ps = 52;
     ctx.fillStyle = "#2b1a52"; ctx.fillRect(px - 2, py - 2, ps + 4, ps + 4);
     ctx.fillStyle = happy ? "#ffd6ec" : "#c9d6f2"; ctx.fillRect(px, py, ps, ps);
-    const img = C.kind === "pet" ? IMG[id] : IMG[C.side];
-    const sc = Math.floor(Math.min(42 / img.width, 38 / img.height) * 2) / 2;
-    const iw = img.width * sc, ih = img.height * sc;
+    const pet = C.kind === "pet", sh = SHEET[pet ? id : C.side];
+    const sc = Math.floor(Math.min(42 / sh.w, 38 / sh.h) * 2) / 2;
+    const iw = sh.w * sc, ih = sh.h * sc;
+    const put2 = () => put(pet ? id : C.side, pet ? (happy ? "happy" : "hurt") : (happy ? "calmup" : "hurtrest"), 0, 0, iw);
     const bob = reduceMotion ? 0 : happy ? Math.abs(Math.round(Math.sin(now / 150) * 2)) : 0;
     const ix = Math.round(px + ps / 2 - iw / 2), iy = Math.round(py + ps - ih - 3 - bob + (happy ? 0 : 2));
     const flip = C.kind === "bird" && right;   // chickens face into the box
     ctx.save();
     ctx.beginPath(); ctx.rect(px, py, ps, ps); ctx.clip();
-    if (flip) { ctx.save(); ctx.translate(ix + iw, iy); ctx.scale(-1, 1); ctx.drawImage(img, 0, 0, iw, ih); ctx.restore(); }
-    else ctx.drawImage(img, ix, iy, iw, ih);
-    const faceX = C.kind === "pet" ? px + ps / 2 : (flip ? ix + iw * 0.25 : ix + iw * 0.75);
+    ctx.save();
+    ctx.translate(flip ? ix + iw : ix, iy);
+    if (flip) ctx.scale(-1, 1);
+    put2();
+    ctx.restore();
+    const faceX = C.kind === "pet" ? px + ps / 2 : (flip ? ix + iw * 0.2 : ix + iw * 0.8);
     if (happy) {
-      ctx.fillStyle = "rgba(255, 111, 168, .55)";
-      if (C.kind === "pet") { ctx.fillRect(Math.round(px + ps / 2 - iw * 0.36), Math.round(iy + ih * 0.62), 5, 2); ctx.fillRect(Math.round(px + ps / 2 + iw * 0.36 - 5), Math.round(iy + ih * 0.62), 5, 2); }
-      partyHat(Math.round(faceX), iy + 5, 10, 12);
+      partyHat(Math.round(faceX), iy + (pet ? 4 : -6), 10, 12);
     } else {
       // Gloomy lines and tears
       ctx.fillStyle = "rgba(90, 110, 190, .35)"; ctx.fillRect(px, py, ps, 18);
@@ -2704,15 +2809,15 @@
     if (dim) { ctx.fillStyle = `rgba(43, 26, 82, ${dim})`; ctx.fillRect(0, 0, W, H + STORY_SHIFT); }
   }
   function mini(id, x, y, s, faceRight, hop) {
-    const img = IMG[CHARS[id].mini];
+    const m = MINI[id], k = s / 3, w = m.img.width * k, h = m.img.height * k;
     ctx.save();
-    ctx.translate(Math.round(x) + (faceRight ? 12 * s : 0), Math.round(y - (hop || 0)));
-    if (faceRight) ctx.scale(-1, 1);
-    ctx.drawImage(img, 0, 0, 12 * s, 12 * s);
+    ctx.translate(Math.round(x + 6 * s), Math.round(y + 12 * s - (hop || 0)));
+    if (Boolean(m.right) !== Boolean(faceRight)) ctx.scale(-1, 1);
+    ctx.drawImage(m.img, -Math.round(w / 2), -h, w, h);
     ctx.restore();
   }
   const cheer = (now, i) => (reduceMotion ? 0 : Math.abs(Math.round(Math.sin(now / 160 + i) * 4)));
-  function crown(cx, bottom, s) { sprite(IMG.crown, cx - (11 * s) / 2, bottom - 8 * s, s); }
+  function crown(cx, bottom, s) { sprite(CROWN, cx - (11 * s) / 2, bottom - 8 * s, s / 3); }
   function thought(x, y, emoji) {
     ctx.fillStyle = "#2b1a52";
     ctx.beginPath(); ctx.ellipse(x, y, 11, 9, 0, 0, Math.PI * 2); ctx.fill();
@@ -2731,8 +2836,8 @@
     drawFighter(f, now);
     if (o.crown) {
       const C = CHARS[id];
-      const top = C.kind === "pet" ? f.y - f.bh - f.hh + C.headDrop + 7 : f.y - 42;
-      crown(C.kind === "pet" ? f.x : f.x + f.face * 11, o.pose === "roll" ? f.y - 14 : top, 2);
+      const top = C.kind === "pet" ? f.y - f.bh - f.hh + C.headDrop + 7 : f.y - 54;
+      crown(C.kind === "pet" ? f.x : f.x + f.face * 14, o.pose === "roll" ? f.y - 14 : top, 2);
     }
     return f;
   }
