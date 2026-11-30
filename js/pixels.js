@@ -208,6 +208,23 @@ window.Pixel = (function () {
         "BLBBBLLBBBLBB",
       ],
     },
+    dignity: { // Battle for the Bowl: a top hat and a tiara over a golden bowl
+      colors: { K: "#2b1a52", B: "#2b2440", R: "#c9284e", Y: "#ffd23f", O: "#e0a012", P: "#ff5aa8", N: "#b06a34", L: "#e2a860", W: "#fff6c2" },
+      grid: [
+        ".YBB......Y..",
+        ".BBBB..Y.YYY.",
+        ".BBBB..YYYYY.",
+        ".RRRR..YPYPY.",
+        "BBBBBB.YYYYY.",
+        "....LNLN.....",
+        "..NLNLNNLN...",
+        ".NLNNLNNLNLN.",
+        "KYYYYYYYYYYYK",
+        ".YWYYYPYYYYO.",
+        ".YWYYPPPYYOO.",
+        "..OOOOOOOOO..",
+      ],
+    },
     handstand: { // Handstand Hero: Yvy upside down, with a chicken on her feet
       colors: { K: "#2b1a52", C: "#fbeed6", L: "#c99a62", Y: "#ffb62e", F: "#f2c09c", B: "#7c62d8", P: "#ff6fae", H: "#3a2319", M: "#3fb8b0" },
       grid: [
