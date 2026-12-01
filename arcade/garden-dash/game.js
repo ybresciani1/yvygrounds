@@ -46,104 +46,147 @@
   }
 
   /* ---------- Pixel art ---------- */
-  // Tools and veggies are the same pixel emoji the main site uses (js/emoji-sprites.js)
-  const FX_ART = {
-    "💧": {
-      c: { K: "#2b1a52", S: "#7cc6ff", W: "#ffffff", B: "#5aa8f0" },
-      g: [".....KK.....", "....KSSK....", "...KSSSSK...", "..KSSSSSSK..", ".KSWSSSSSBK.", ".KSWSSSSSBK.", ".KSWSSSSSBK.", ".KSSSSSSBBK.", ".KSSSSSSBBK.", "..KSSSSBBK..", "...KKKKKK...", "............"],
-    },
-    "🌱": {
-      c: { K: "#2b1a52", L: "#a8e384", g: "#7cc85a", D: "#3f8f2e", N: "#a0643a", n: "#6b4224" },
-      g: ["............", ".KKK....KKK.", "KLLgK..KgLLK", "KLggDKKDggLK", ".KgggDDgggK.", "..KKKDDKKK..", "....KDDK....", "....KDDK....", "..KKNDDNKK..", ".KNNNNNNNNK.", "KNnNNNNNNnNK", "KKKKKKKKKKKK"],
-    },
-    "🌿": {
-      c: { K: "#2b1a52", G: "#7cc85a", L: "#a8e384", D: "#3f8f2e" },
-      g: [".....KK.....", "....KLGK....", "....KLGK....", ".KK.KLGK.KK.", "KLGKKLGKKGDK", "KLGGKLGKGGDK", ".KLGGKKGGDK.", "..KKGGDDKK..", "....KDDK....", "....KDDK....", "....KDDK....", ".....KK....."],
-    },
-    "🧺": {
-      c: { K: "#2b1a52", N: "#a0643a", R: "#e8352e", W: "#ffffff", T: "#e0c98e" },
-      g: ["...KKKKKK...", "..KNKKKKNK..", "..KNK..KNK..", "..KNK..KNK..", ".KRWRWRWRWK.", "KNNNNNNNNNNK", ".KTTNTTNTTK.", ".KNTTNTTNTK.", ".KTTNTTNTTK.", "..KTNTTNTK..", "..KNTTNTTK..", "...KKKKKK..."],
-    },
-    "🪱": {
-      c: { K: "#2b1a52", P: "#ff8cc6", H: "#ff4d8d" },
-      g: ["............", "......KKKK..", ".....KPPPPK.", ".....KPKPPK.", ".....KPPHPK.", "......KPPPK.", "..KK..KHPPK.", ".KPPK.KPPPK.", ".KHPK.KPHPK.", ".KPPKKKPPK..", "..KPPPPPK...", "...KKKKK...."],
-    },
-    "🍅": {
-      c: { K: "#2b1a52", R: "#e8352e", D: "#b8241f", W: "#ffffff", G: "#7cc85a" },
-      g: [".....KK.....", "..KKKGGKKK..", ".KRGGGGGGRK.", "KRRRGRRGRRRK", "KRWWRRRRRRRK", "KRWRRRRRRRRK", "KRRRRRRRRRDK", "KRRRRRRRRRDK", ".KRRRRRRRDK.", "..KDRRRRDK..", "...KKKKKK...", "............"],
-    },
-    "🥕": {
-      c: { K: "#2b1a52", G: "#7cc85a", O: "#ff8a1e", E: "#d9620b", W: "#ffd23f" },
-      g: ["............", "...KK..KK...", "..KGGKKGGK..", "...KGGGGK...", "..KKKGGKKK..", "..KOWOOOEK..", "..KOOOKOEK..", "...KOOOEK...", "...KOKOEK...", "....KOOK....", ".....KK.....", "............"],
-    },
-    "🥒": {
-      c: { K: "#2b1a52", G: "#3f8f2e", L: "#7cc85a", D: "#2a6a20", B: "#a0643a" },
-      g: ["........KKKB", ".......KLGGK", "......KLGGDK", ".....KLGLDK.", "....KLGGDK..", "...KLLGDK...", "..KLGGDK....", ".KLGLDK.....", "KLGGDK......", "KGGDK.......", ".KKK........", "............"],
-    },
-    "🍓": {
-      c: { K: "#2b1a52", E: "#3f8f2e", R: "#e8352e", G: "#7cc85a", Q: "#ff6b6b", Y: "#ffd23f", r: "#b31f2a" },
-      g: [".....KK.....", "..KKKEEKKK..", ".KRGGEEGGRK.", "KRRRKGGKRRRK", "KRQRRRRRYRRK", "KRRRYRRRRRRK", ".KRRRRRYRRK.", ".KRYRRRRRrK.", "..KRRRYRrK..", "...KRRRrK...", "....KRrK....", ".....KK....."],
-    },
-    "🐛": {
-      c: { K: "#2b1a52", G: "#7cc85a", D: "#3f8f2e", P: "#ff8cc6" },
-      g: ["............", ".....K.....K", "......K...K.", "......KKKKK.", ".....KGGGGGK", ".KKKKKGKGKGK", "KGDGDKPGGGPK", "KGDGDKGGKGGK", "KGDGDGKGGGK.", ".KKKKKKKKKK.", "..K.K.K.....", "............"],
-    },
-    "✨": {
-      c: { Y: "#ffd23f", G: "#e0a800", W: "#ffffff" },
-      g: ["............", ".........Y..", "....G...YWY.", "....Y....Y..", "...YYY......", "..YYWYY.....", "GYYWWWYYG...", "..YYWYY.....", "...YYY...Y..", "....Y...YWY.", "....G....Y..", "............"],
-    },
-    "💥": {
-      c: { K: "#2b1a52", R: "#e8352e", O: "#ff8a1e", Y: "#ffd23f" },
-      g: [".K...KK...K.", "KRK.KRRK.KRK", ".KRKKRRKKRK.", "..KROOOORK..", ".KKOOYYOOKK.", "KRROYYYYORRK", "KRROYYYYORRK", ".KKOOYYOOKK.", "..KROOOORK..", ".KRKKRRKKRK.", "KRK.KRRK.KRK", ".K...KK...K."],
-    },
-    "❤️": {
-      c: { K: "#2b1a52", R: "#e8352e", Q: "#ff6b6b", r: "#b31f2a" },
-      g: ["............", "..KKK..KKK..", ".KRRRKKRRRK.", "KRQQRRRRRRRK", "KRQRRRRRRRRK", "KRRRRRRRRRrK", ".KRRRRRRRrK.", "..KRRRRRrK..", "...KRRRrK...", "....KRrK....", ".....KK.....", "............"],
-    },
-    "🌻": {
-      c: { K: "#2b1a52", Y: "#ffd23f", G: "#e0a800", n: "#6b4224", N: "#a0643a", g: "#7cc85a", D: "#3f8f2e", L: "#a8e384" },
-      g: ["....KKKK....", "..KKYGGYKK..", ".KYYKKKKYYK.", ".KGKnNNnKGK.", "KYYKNNnNKYYK", "KYYKNnNNKYYK", ".KGKnNNnKGK.", ".KYYKKKKYYK.", "..KKYGGYKK..", "....KKgKK.KK", "....KgDKKgLK", "....KgDKKKK."],
-    },
-    "🥬": {
-      c: { K: "#2b1a52", g: "#7cc85a", D: "#3f8f2e", L: "#a8e384" },
-      g: ["....KK.KK...", "..KKgDKgDKK.", ".KgDgLgDggDK", "KgDDgLgDDgK.", ".KgDgLggDgDK", "KgggDLgDggK.", ".KDggLgggDK.", "..KgDLDgDK..", "...KKLLKK...", "....KLLK....", "....KLLK....", ".....KK....."],
-    },
-  };
-
-  function bakeGrid(grid, colors) {
+  /* ---------- Pixel painter: crisp little sprites built from pixel ovals and lines ---------- */
+  function pix(w, h, paint) {
     const c = document.createElement("canvas");
-    c.width = grid[0].length;
-    c.height = grid.length;
+    c.width = w;
+    c.height = h;
     const g = c.getContext("2d");
-    grid.forEach((row, y) => [...row].forEach((ch, x) => {
-      if (colors[ch]) { g.fillStyle = colors[ch]; g.fillRect(x, y, 1, 1); }
-    }));
+    const r = (x, y, rw, rh, color) => { g.fillStyle = color; g.fillRect(x, y, rw, rh); };
+    const oval = (cx, cy, rx, ry, color) => {
+      g.fillStyle = color;
+      for (let y = Math.floor(cy - ry); y <= cy + ry; y++) for (let x = Math.floor(cx - rx); x <= cx + rx; x++) {
+        const dx = (x + 0.5 - cx) / rx, dy = (y + 0.5 - cy) / ry;
+        if (dx * dx + dy * dy <= 1) g.fillRect(x, y, 1, 1);
+      }
+    };
+    const line = (x0, y0, x1, y1, size, color) => {
+      const n = Math.max(1, Math.ceil(Math.hypot(x1 - x0, y1 - y0)));
+      g.fillStyle = color;
+      for (let i = 0; i <= n; i++) g.fillRect(Math.round(x0 + ((x1 - x0) * i) / n - size / 2), Math.round(y0 + ((y1 - y0) * i) / n - size / 2), size, size);
+    };
+    const tri = (pts, color) => {
+      const [[ax, ay], [bx, by], [cx, cy]] = pts;
+      const side = (px, py, qx, qy, x, y) => (x - qx) * (py - qy) - (px - qx) * (y - qy);
+      g.fillStyle = color;
+      for (let y = Math.floor(Math.min(ay, by, cy)); y <= Math.max(ay, by, cy); y++) for (let x = Math.floor(Math.min(ax, bx, cx)); x <= Math.max(ax, bx, cx); x++) {
+        const s1 = side(ax, ay, bx, by, x + 0.5, y + 0.5), s2 = side(bx, by, cx, cy, x + 0.5, y + 0.5), s3 = side(cx, cy, ax, ay, x + 0.5, y + 0.5);
+        if ((s1 >= 0 && s2 >= 0 && s3 >= 0) || (s1 <= 0 && s2 <= 0 && s3 <= 0)) g.fillRect(x, y, 1, 1);
+      }
+    };
+    paint({ g, r, oval, line, tri });
     return c;
   }
-  const FX = {};
-  Object.keys(FX_ART).forEach((k) => { FX[k] = bakeGrid(FX_ART[k].g, FX_ART[k].c); });
+  // A tapered, round-ended limb drawn row by row, so it's crisp at any angle
+  function limbOn(g, x0, y0, r0, x1, y1, r1, color) {
+    const top = Math.floor(Math.min(y0 - r0, y1 - r1)), bottom = Math.ceil(Math.max(y0 + r0, y1 + r1));
+    const left = Math.floor(Math.min(x0 - r0, x1 - r1)), right = Math.ceil(Math.max(x0 + r0, x1 + r1));
+    const dx = x1 - x0, dy = y1 - y0, len = dx * dx + dy * dy || 1;
+    g.fillStyle = color;
+    for (let y = top; y <= bottom; y++) {
+      let a = null, b = 0;
+      for (let x = left; x <= right; x++) {
+        const px = x + 0.5 - x0, py = y + 0.5 - y0;
+        const t = Math.min(1, Math.max(0, (px * dx + py * dy) / len));
+        const ex = px - dx * t, ey = py - dy * t, r = r0 + (r1 - r0) * t;
+        if (ex * ex + ey * ey <= r * r) { if (a === null) a = x; b = x; }
+      }
+      if (a !== null) g.fillRect(a, y, b - a + 1, 1);
+    }
+  }
+  // Tools and veggies (18 x 18 each; fx() draws them 12 or 24 wide)
+  const FX = {
+    "💧": pix(18, 18, ({ r, oval, line }) => { r(4, 6, 8, 9, "#3fb8b0"); r(4, 6, 2, 9, "#8ae8dc"); r(10, 6, 2, 9, "#2a8f90"); oval(8, 6, 4, 1.6, "#bff5ee"); r(4, 14, 8, 1, "#2a8f90"); line(11, 11, 15, 5, 2, "#2a8f90"); r(14, 3, 3, 2, "#8ae8dc"); line(3, 7, 1, 9, 1, "#2a8f90"); line(1, 9, 2, 13, 1, "#2a8f90"); line(2, 13, 4, 13, 1, "#2a8f90"); r(5, 3, 6, 1, "#2a8f90"); r(4, 4, 1, 2, "#2a8f90"); r(11, 4, 1, 2, "#2a8f90"); r(7, 9, 2, 2, "#ffffff"); r(15, 7, 1, 2, "#7cc6ff"); r(17, 6, 1, 2, "#7cc6ff"); r(16, 10, 1, 2, "#4ab0ff"); }),
+    "🌱": pix(18, 18, ({ r, oval, line }) => { r(3, 2, 12, 15, "#fff8e4"); r(3, 2, 12, 3, "#ff8cc6"); r(3, 2, 2, 15, "#ffffff"); r(13, 2, 2, 15, "#e0d0b4"); r(3, 16, 12, 1, "#e0d0b4"); line(9, 14, 9, 9, 1, "#2f7a38"); oval(6.5, 8.5, 2.6, 2, "#4fa64a"); oval(11.5, 8.5, 2.6, 2, "#7fd06a"); r(6, 14, 7, 1, "#8f5f38"); r(5, 3, 8, 1, "#fff0f8"); }),
+    "🌿": pix(18, 18, ({ line, oval, r }) => { line(9, 17, 9, 5, 1, "#2f7a38"); [[5, 13, 4, 10], [5, 9, 3, 6], [13, 13, 14, 10], [13, 9, 15, 6], [9, 4, 9, 1]].forEach(([x, y, a, b], i) => { line(9, y + 2, a, b, 2, i % 2 ? "#4fa64a" : "#3f8f3a"); oval(a, b, 2, 2, i % 2 ? "#8ad46a" : "#6fc45a"); }); r(8, 1, 3, 3, "#ffd23f"); r(9, 2, 1, 1, "#ff8a1e"); r(6, 16, 7, 2, "#8f5f38"); }),
+    "🧺": pix(18, 18, ({ r, oval, line }) => { line(4, 9, 5, 4, 1, "#8f5f38"); line(5, 4, 12, 4, 2, "#a8714a"); line(13, 4, 14, 9, 1, "#8f5f38"); oval(6, 8, 2.6, 2.6, "#e8352e"); oval(11, 8, 2.6, 2.4, "#ff9a3c"); oval(8.6, 7, 2.4, 2.4, "#6fc45a"); r(2, 9, 14, 2, "#d9a670"); r(3, 11, 12, 5, "#b57f4e"); r(4, 16, 10, 1, "#8f5f38"); for (let i = 0; i < 6; i++) r(3 + i * 2, 11 + (i % 2) * 2, 1, 3, "#8f5f38"); r(2, 9, 14, 1, "#f0c890"); }),
+    "🪱": pix(18, 18, ({ r, oval }) => { r(3, 10, 12, 7, "#8f5f38"); r(3, 10, 12, 1, "#c98f5e"); r(3, 13, 12, 1, "#6f452a"); oval(9, 10, 6, 2.4, "#4a2f22"); r(6, 9, 2, 1, "#6b4632"); r(11, 10, 2, 1, "#6b4632"); [[8, 8, 2.6], [7, 5, 2.6], [10, 3.4, 2.8]].forEach(([x, y, n]) => oval(x, y, n, n, "#e0718f")); [[8, 7.4, 2], [7, 4.4, 2], [10, 3, 2.3]].forEach(([x, y, n]) => oval(x, y, n, n, "#ff9eb5")); r(9, 2, 1, 2, "#2b1a52"); r(11, 2, 1, 2, "#2b1a52"); }),
+    "🍅": pix(18, 18, ({ oval, r, line }) => { oval(9, 11, 7, 6, "#b0211a"); oval(8.6, 10.4, 6.2, 5.2, "#e8352e"); oval(6.4, 8.4, 2.2, 1.6, "#ff8a78"); r(5, 7, 1, 1, "#fff"); [[5, 5], [13, 5], [9, 8], [7, 4], [11, 4]].forEach(([x, y]) => line(9, 5, x, y, 1, "#3f8f2e")); line(9, 5, 10, 1, 1, "#2f6b24"); }),
+    "🥕": pix(18, 18, ({ tri, line, r }) => { tri([[4, 6], [13, 6], [8, 17]], "#d9620b"); tri([[5, 6], [12, 6], [8, 15]], "#ff8a1e"); r(6, 7, 2, 4, "#ffb66b"); r(8, 9, 3, 1, "#d9620b"); r(6, 12, 2, 1, "#d9620b"); line(8, 6, 4, 1, 2, "#3f8f3a"); line(8, 6, 9, 1, 2, "#4fa64a"); line(8, 6, 13, 2, 2, "#3f8f3a"); r(4, 1, 1, 2, "#8ad46a"); r(9, 1, 1, 3, "#8ad46a"); r(13, 2, 1, 2, "#8ad46a"); }),
+    "🥒": pix(18, 18, ({ line, r }) => { line(4, 14, 14, 4, 6, "#1f4a24"); line(4, 13, 13, 4, 5, "#2f6b34"); line(4, 12, 12, 4, 2, "#5fa860"); [[5, 13], [8, 10], [11, 7], [8, 13], [11, 10]].forEach(([x, y]) => r(x, y, 1, 1, "#a8dca0")); r(15, 1, 2, 3, "#c9b06a"); }),
+    "🍓": pix(18, 18, ({ oval, tri, r, line }) => { oval(9, 9, 6, 4.6, "#c9284e"); tri([[3, 9], [15, 9], [9, 17]], "#c9284e"); oval(8.6, 8.6, 5, 3.6, "#ff4f6a"); tri([[4, 9], [13, 9], [9, 15]], "#ff4f6a"); [[6, 8], [10, 8], [8, 11], [11, 11], [9, 14]].forEach(([x, y]) => r(x, y, 1, 1, "#ffe27a")); [[4, 4], [14, 4], [9, 6], [6, 3], [12, 3]].forEach(([x, y]) => line(9, 4, x, y, 1, "#3f8f2e")); r(8, 1, 2, 3, "#4fa64a"); r(5, 7, 2, 1, "#ff9eb0"); }),
+    "🥬": pix(18, 18, ({ oval, line, r }) => { oval(9, 10, 7.6, 6.6, "#2f7a38"); oval(4.4, 8, 3.4, 4, "#3f8f3a"); oval(13.6, 8, 3.4, 4, "#3f8f3a"); oval(9, 9, 5.8, 6, "#6fc45a"); oval(9, 8, 4, 4.4, "#a8e37a"); line(9, 4, 9, 15, 1, "#e6f6c2"); line(9, 10, 5, 7, 1, "#e6f6c2"); line(9, 10, 13, 7, 1, "#e6f6c2"); }),
+    "🌻": pix(18, 18, ({ oval, r, line }) => { line(9, 17, 9, 12, 2, "#3f8f3a"); oval(5, 15, 3, 1.6, "#4fa64a"); oval(13, 15, 3, 1.6, "#4fa64a"); for (let i = 0; i < 10; i++) { const a = (i / 10) * Math.PI * 2; oval(9 + Math.cos(a) * 5.2, 7 + Math.sin(a) * 5.2, 2.2, 2.2, i % 2 ? "#ffd23f" : "#ffa31a"); } oval(9, 7, 4, 4, "#6b3d1e"); r(7, 6, 1, 2, "#26150f"); r(10, 6, 1, 2, "#26150f"); r(8, 9, 2, 1, "#26150f"); }),
+    "🐛": pix(18, 18, ({ oval, r, line }) => { [[3, 12, 2.6], [6.4, 11, 2.8], [10, 12, 2.8]].forEach(([x, y, n], i) => { oval(x, y, n, n, "#3f8f3a"); oval(x, y - 0.6, n - 0.7, n - 0.8, i % 2 ? "#a8e37a" : "#8ad46a"); }); oval(14, 9, 3.4, 3.4, "#3f8f3a"); oval(14, 8.6, 2.8, 2.8, "#a8e37a"); r(12, 7, 1, 2, "#2b1a52"); r(15, 7, 1, 2, "#2b1a52"); r(13, 10, 2, 1, "#ff6fa8"); line(12, 6, 11, 2, 1, "#3f8f3a"); line(15, 6, 16, 2, 1, "#3f8f3a"); r(11, 1, 2, 2, "#ff8cc6"); r(16, 1, 2, 2, "#ff8cc6"); }),
+    "✨": pix(18, 18, ({ r, tri }) => { tri([[9, 1], [6, 9], [12, 9]], "#ffd23f"); tri([[9, 17], [6, 9], [12, 9]], "#ffd23f"); tri([[1, 9], [9, 6], [9, 12]], "#ffd23f"); tri([[17, 9], [9, 6], [9, 12]], "#ffd23f"); r(8, 8, 3, 3, "#fff6c2"); r(15, 2, 1, 3, "#ffd23f"); r(14, 3, 3, 1, "#ffd23f"); r(2, 14, 1, 3, "#ffd23f"); r(1, 15, 3, 1, "#ffd23f"); }),
+  };
+  const CROP_PLANT = { "🍅": "tomato", "🥕": "carrot", "🥒": "cucumber", "🍓": "strawberry", "🥬": "lettuce", "🌻": "sunflower" };
+
+  /* ---------- Plants in the beds: stage (0 sprout, 1 leafy, 2 nearly, 3 ripe) x wilt (0 happy, 3 crispy) ---------- */
+  const GREENS = [["#4fa64a", "#7fd06a", "#2f7a38"], ["#8fae4a", "#b9cc6a", "#6c8a34"], ["#b3a04a", "#d0bd6e", "#8a7630"], ["#9a7448", "#b48f5e", "#735330"]];
+  const PLANT = {
+    lettuce: (p, s, w, [G, L, D]) => {
+      const n = [6, 8, 9, 11][s], y = 25;
+      p.oval(13, y - n * 0.45 + w, n, n * (0.62 - w * 0.1), D); p.oval(13, y - n * 0.6 + w, n * 0.82, n * (0.5 - w * 0.07), G); p.oval(13, y - n * 0.75 + w, n * 0.55, n * 0.36, L);
+      if (s > 1) { p.line(13, y - n, 13, y - 2, 1, "#e6f6c2"); [[-0.6, -0.4], [0.6, -0.4], [-0.3, -0.8], [0.35, -0.8]].forEach(([a, b]) => p.r(13 + n * a, y + n * b + w, 2, 1, "#e6f6c2")); }
+      if (s === 3) [[-0.8, -0.6], [0.8, -0.6], [0, -1]].forEach(([a, b]) => p.oval(13 + n * a * 0.9, y + n * b * 0.9 + w, 2.4, 2, L));
+    },
+    radish: (p, s, w, [G, L, D]) => {
+      const n = [7, 9, 11, 12][s], y = s === 3 ? 18 : 25, bend = w * 2;
+      [[-5, 0.8], [0, 1], [5, 0.8]].forEach(([dx, k], i) => {
+        const tx = 13 + dx * (n / 11) + Math.sign(dx || 1) * bend, ty = y - n * k + bend * 1.6;
+        p.line(13, y, tx, ty, 1, D); p.oval(tx, ty, n * 0.26 + 0.8, n * 0.36 + 0.8, i % 2 ? L : G); p.r(tx, ty, 1, 2, D);
+      });
+      if (s === 3) { p.oval(13, 22, 5.4, 4.6, "#c9284e"); p.oval(12.4, 21.4, 4.4, 3.6, "#ff4f7a"); p.r(10, 20, 2, 1, "#ffb3c8"); p.r(12, 25, 2, 2, "#ffe6ee"); }
+      else if (s === 2) { p.oval(13, 25, 4, 1.8, "#ff4f7a"); }
+    },
+    strawberry: (p, s, w, [G, L, D]) => {
+      const n = [6, 8, 10, 11][s], y = 25, b = w * 1.5;
+      [[-1, 0.3], [1, 0.3], [-0.5, 0.75], [0.55, 0.8], [0, 0.45]].slice(0, s === 0 ? 2 : 5).forEach(([a, k], i) => { const x = 13 + a * n * 0.8, yy = y - n * k + b - 1; p.line(13, y, x, yy, 1, D); p.oval(x, yy, n * 0.34 + 0.6, n * 0.28 + 0.6, i % 2 ? L : G); p.r(x, yy, 1, 1, D); });
+      if (s === 2) [[7, 18], [18, 15]].forEach(([x, yy]) => { p.r(x - 1, yy + b, 4, 2, "#fff"); p.r(x, yy - 1 + b, 2, 4, "#fff"); p.r(x, yy + b, 2, 2, "#ffd23f"); });
+      if (s === 3) [[5, 20], [13, 22], [20, 19]].forEach(([x, yy]) => { p.oval(x, yy + b * 0.6, 3, 2.8, "#e0263e"); p.r(x - 1, yy + 2 + b * 0.6, 2, 2, "#e0263e"); p.r(x - 2, yy - 3 + b * 0.6, 5, 1, "#7fd06a"); p.r(x - 1, yy + b * 0.6, 1, 1, "#ffd08a"); p.r(x + 1, yy + 1 + b * 0.6, 1, 1, "#ffd08a"); });
+    },
+    tomato: (p, s, w, [G, L, D]) => {
+      const n = [8, 13, 18, 21][s], y = 26, b = w * 2;
+      if (s > 0) { p.r(13, y - n - 2, 1, n + 2, "#c98f5e"); p.r(12, y - n - 2, 1, n + 2, "#a8714a"); }
+      p.line(14, y, 14 + b, y - n + b, 2, D);
+      [[-5, 0.35], [5, 0.5], [-4, 0.7], [4, 0.88], [0, 1]].slice(0, s === 0 ? 2 : 5).forEach(([a, k], i) => p.oval(14 + a * (n / 16) + (a ? Math.sign(a) * b * 0.4 : b), y - n * k + b * 1.4, n * 0.2 + 1.2, n * 0.14 + 1.4, i % 2 ? L : G));
+      if (s === 2) [[9, 15], [19, 12]].forEach(([x, yy]) => p.oval(x, yy + b, 2.4, 2.4, "#b9d45a"));
+      if (s === 3) [[8, 17], [19, 14], [13, 9], [18, 21]].forEach(([x, yy]) => { p.oval(x, yy + b, 3.2, 3, "#c9281e"); p.oval(x - 0.4, yy - 0.4 + b, 2.4, 2.2, "#ff4a36"); p.r(x - 2, yy - 2 + b, 1, 1, "#ffc2b0"); p.r(x - 1, yy - 3 + b, 3, 1, "#4fa64a"); });
+    },
+    sunflower: (p, s, w, [G, L, D]) => {
+      const n = [9, 14, 20, 23][s], y = 26, b = w * 2.2, hx = 13 + b, hy = y - n + b * 1.6;
+      p.line(13, y, 13, y - n * 0.6, 2, D); p.line(13, y - n * 0.6, hx, hy, 2, D);
+      p.oval(8 - w * 0.6, y - n * 0.35 + b, 4, 2.2, G); p.oval(19 + w * 0.6, y - n * 0.45 + b, 4, 2.2, L);
+      if (s === 1) p.oval(hx, hy, 3, 3, L);
+      if (s === 2) { p.oval(hx, hy, 4.4, 4.4, G); p.oval(hx, hy, 2.6, 2.6, "#ffd23f"); }
+      if (s === 3) {
+        const yel = w > 1 ? "#d9b45a" : "#ffd23f", or = w > 1 ? "#b8913a" : "#ffa31a";
+        for (let i = 0; i < 10; i++) { const a = (i / 10) * Math.PI * 2; p.oval(hx + Math.cos(a) * 5.4, hy + Math.sin(a) * 5.2, 2.2, 2.2, i % 2 ? yel : or); }
+        p.oval(hx, hy, 4.2, 4, "#6b3d1e"); p.r(hx - 2, hy - 1, 1, 1, "#2b1418"); p.r(hx + 1, hy - 1, 1, 1, "#2b1418"); p.r(hx - 1, hy + 1, 2, 1, w > 1 ? "#2b1418" : "#ff9a8a");
+      }
+    },
+    nopal: (p, s, w) => {
+      const A = "#4f9a6a", B = "#7cc48c", C = "#347850", y = 26, k = [0.5, 0.75, 0.95, 1][s];
+      p.oval(13, y - 7 * k, 5 * k + 0.5, 7 * k, C); p.oval(12.6, y - 7 * k, 4.4 * k, 6.4 * k, A); p.oval(11.6, y - 9 * k, 2 * k, 3 * k, B);
+      if (s > 0) { p.oval(7, y - 15 * k, 4 * k, 5 * k, C); p.oval(6.7, y - 15 * k, 3.3 * k, 4.4 * k, A); }
+      if (s > 1) { p.oval(19, y - 16, 4, 5.2, C); p.oval(18.7, y - 16, 3.3, 4.5, A); }
+      [[11, 8], [15, 5], [14, 11]].forEach(([x, yy]) => p.r(x, y - yy * k, 1, 1, "#fff6c2"));
+      if (s > 1) { p.r(7, y - 16, 1, 1, "#fff6c2"); p.r(19, y - 17, 1, 1, "#fff6c2"); }
+      if (s === 3) [[6, 5], [19, 4]].forEach(([x, yy]) => { p.oval(x, yy, 3, 2.4, "#ff5a8a"); p.r(x - 1, yy - 2, 3, 2, "#ffd23f"); });
+      if (s > 0) { p.r(11, y - 6, 1, 2, INK); p.r(15, y - 6, 1, 2, INK); if (w) p.r(12, y - 3, 3, 1, INK); else { p.r(12, y - 3, 1, 1, INK); p.r(13, y - 2, 1, 1, INK); p.r(14, y - 3, 1, 1, INK); } }
+    },
+  };
+  PLANT.carrot = (p, s, w, [G, L, D]) => {
+    const n = [6, 10, 13, 13][s], y = 24;
+    [[-6, 0.75], [-3, 0.95], [0, 1], [4, 0.9], [7, 0.7]].forEach(([dx, k], i) => { const tx = 13 + dx * (n / 12) + w * 1.6 * Math.sign(dx || 1), ty = y - n * k + w * 2.4; p.line(13, y, tx, ty, 1, i % 2 ? G : D); p.oval(tx, ty, 2, 2.4, i % 2 ? L : G); p.oval(tx - 1, ty + 2, 1.6, 1.6, G); });
+    if (s === 3) { p.oval(13, 24, 5, 3, "#d9620b"); p.oval(12.6, 23.4, 4.2, 2.4, "#ff8a1e"); p.r(10, 22, 2, 1, "#ffb66b"); }
+  };
+  PLANT.cucumber = (p, s, w, [G, L, D]) => {
+    const n = [7, 14, 19, 22][s], y = 26, b = w * 2;
+    if (s > 0) { p.r(7, y - n, 1, n, "#c98f5e"); p.r(19, y - n, 1, n, "#c98f5e"); p.r(7, y - n, 13, 1, "#e0b27a"); p.r(7, Math.round(y - n * 0.5), 13, 1, "#c98f5e"); }
+    p.line(13, y, 12, y - n * 0.9 + b, 1, D);
+    [[-5, 0.25], [5, 0.4], [-4, 0.6], [5, 0.75], [0, 0.95]].slice(0, s === 0 ? 2 : 5).forEach(([a, k], i) => { const x = 13 + a * (n / 18), yy = y - n * k + b; p.oval(x, yy, 3.6, 2.8, i % 2 ? G : D); p.r(x - 2, yy - 1, 3, 1, L); });
+    if (s === 2) [[9, 15], [17, 11]].forEach(([x, yy]) => { p.r(x - 1, yy, 3, 1, "#ffd23f"); p.r(x, yy - 1, 1, 3, "#ffd23f"); });
+    if (s === 3) [[7, 17], [18, 14], [13, 20]].forEach(([x, yy]) => { p.oval(x, yy + b, 2, 5, "#1f4a24"); p.oval(x - 0.5, yy - 0.5 + b, 1.2, 4, "#4a9450"); p.r(x - 1, yy - 3, 1, 1, "#c2ecb4"); });
+  };
+  const SPR = {};
+  Object.values(CROP_PLANT).forEach((k) => { SPR[k] = [0, 1, 2, 3].map((s) => [0, 3].map((w) => pix(27, 29, (p) => PLANT[k](p, s, w, GREENS[w])))); });
+  const WEED = pix(16, 16, ({ line, oval, r }) => { [[3, 6], [6, 2], [10, 2], [13, 6]].forEach(([x, y], i) => { line(8, 15, x, y, 2, i % 2 ? "#5a7a2a" : "#6f8f34"); oval(x, y, 1.6, 2.2, "#8fae4a"); }); r(6, 1, 2, 2, "#ffd23f"); });
 
   // ----- The Garden Society: thirteen students (first names only) -----
-  // Everyone wears the green Garden Society apron (unless their shirt should show). Looks are built from
-  // one body plus a hairstyle; name is first name only.
-  const KID_BASE = [
-    "....HHHH....",
-    "...HHHHHH...",
-    "..HHHHHHHH..",
-    "..HSSSSSSH..",
-    "..SSESSESS..",
-    "..SSSSSSSS..",
-    "...SSMMSS...",
-    "....SSSS....",
-    "..TTAAAATT..",
-    ".STTAAAATTS.",
-    ".S.TAGAAT.S.",
-    "...TAAAAT...",
-    "...PPPPPP...",
-    "...PP..PP...",
-    "...PP..PP...",
-    "..BBB..BBB..",
-  ];
+  // Everyone wears the green Garden Society apron (unless their shirt should show). Looks are painted from
+  // these by paintKid(); name is first name only.
   const SKIN = ["#f6d2b5", "#e9b48f", "#c98e62", "#a0663f", "#7a4a2a"];
   const BLACK_HAIR = ["#141014", "#2c2633", "#5a5470"];   // black with a cool sheen
   const STUDENTS = [
@@ -188,361 +231,139 @@
     { name: "Lucas", skin: "#d39a6e", hair: "#141014", tones: BLACK_HAIR, style: "combover", outfit: "layers", shirt: "#8f96a3", trim: "#4f8fe0",
       blurb: ["Blue shirt,", "gray sweater!"] },
   ];
-  // Outfits that show instead of the apron bib (rows 8-11 of the body)
-  const OUTFITS = {
-    cat: ["..TTCTTCTT..", ".STTCCCCTTS.", ".S.TICCIT.S.", "...TCNNCT..."],            // a cat face on the shirt
-    anime: ["..TTJJJJTT..", ".TTTJCCJTTT.", ".STTICCITTS.", "...TCCCCT..."],          // pullover: long sleeves, anime face
-    babyTee: ["..YYTYYTYY..", ".SYTTTTTTYX.", ".S.TTTTTT.S.", "...TTTTTT..."],         // maroon sleeves and collar, a watch
-    gym: ["..TTTTTTTT..", ".STTTTTTTTS.", ".S.TTYYTT.S.", "...TTTTTT..."],              // gym tee with a little logo
-    sweater: ["..TTTTTTTT..", ".TTTTTTTTTT.", ".S.TTTTTT.S.", "...TTTTTT..."],          // sweatshirt: sleeves to the wrists
-    tee: ["..TTTTTTTT..", ".STTTTTTTTS.", ".S.TTTTTT.S.", "...TTTTTT..."],              // a plain tee (art goes on top)
-    ringer: ["..YTTYYTTY..", ".SYTTTTTTYS.", ".S.TTTTTT.S.", "...TTTTTT..."],           // baby tee, contrast sleeves and collar
-    layers: ["..TTYYYYTT..", ".TTTYYYYTTT.", ".S.TYYYYT.S.", "...TYYYYT..."],           // open sweater over a tee
-  };
-  function kidGrid(k) {
-    const style = k.style;
-    const g = KID_BASE.map((r) => [...r]);
-    const outfit = k.outfit || (k.catShirt ? "cat" : null);
-    if (outfit) OUTFITS[outfit].forEach((row, n) => { g[8 + n] = [...row]; });
-    if (outfit === "anime") g[7] = [..."...TSSSST..."];                                     // the hood around the neck
-    if (outfit === "gym") g[14] = [..."...SS..SS..."];                                      // shorts: bare knees below
-    if (k.skirt) g[12] = [..."..KKKKKKKK.."];                                               // a skirt over leggings
-    if (k.shorts) g[14] = [..."...SS..SS..."];                                              // shorts: bare knees below
-    const bodyRow = g[8];                                                                   // where the shoulders start
-    const set = (x, y, c) => { if (y >= 0 && y < g.length && x >= 0 && x < 12) g[y][x] = c; };
-    if (style === "long") { for (let y = 3; y <= 9; y++) { set(1, y, "H"); set(10, y, "H"); } set(2, 3, "H"); set(9, 3, "H"); }
-    else if (style === "pony") { set(10, 2, "H"); for (let y = 2; y <= 7; y++) set(11, y, "H"); set(10, 3, "R"); }
-    else if (style === "curly") { for (let x = 1; x <= 10; x++) { set(x, 1, "H"); set(x, 2, "H"); } set(2, 0, "H"); set(9, 0, "H"); [3, 4].forEach((y) => { set(1, y, "H"); set(10, y, "H"); }); }
-    else if (style === "buns") { [[2, 0], [3, 0], [8, 0], [9, 0], [1, 1], [2, 1], [9, 1], [10, 1]].forEach(([x, y]) => set(x, y, "H")); }
-    else if (style === "braids") { for (let y = 3; y <= 10; y++) { set(1, y, "H"); set(10, y, "H"); } set(1, 11, "R"); set(10, 11, "R"); }
-    else if (style === "spiky") { [3, 5, 7].forEach((x) => set(x, 0, ".")); [2, 4, 6, 8].forEach((x) => { set(x, 0, "H"); }); set(9, 0, "H"); }
-    else if (style === "bucket") { for (let x = 3; x <= 8; x++) { set(x, 0, "U"); set(x, 1, "U"); } for (let x = 2; x <= 9; x++) set(x, 2, "U"); for (let x = 1; x <= 10; x++) set(x, 3, "V"); }
-    else if (style === "cap") { for (let x = 3; x <= 8; x++) { set(x, 0, "U"); set(x, 1, "U"); set(x, 2, "U"); } set(2, 2, "U"); set(9, 2, "U"); for (let x = 2; x <= 9; x++) set(x, 3, "V"); }
-    else if (style === "swoop") {   // side-swept bangs, Justin Bieber style
-      ["...HHHHH....", "..HHHHHHHH..", ".HHHHHHHHHH.", ".HHHHHHHSSH.", "..HSESSESS.."].forEach((row, y) => { g[y] = [...row]; });
-    } else if (style === "lowpony") {   // hair pulled back into a low ponytail
-      set(2, 4, "H"); set(9, 4, "H"); set(10, 5, "R"); for (let y = 5; y <= 10; y++) set(11, y, "H");
-    } else if (style === "longback") {  // long hair, past the shoulders to mid-back
-      for (let y = 3; y <= 8; y++) { set(1, y, "H"); set(10, y, "H"); } set(2, 3, "H"); set(9, 3, "H"); set(2, 4, "H"); set(9, 4, "H");
-      for (let y = 8; y <= 11; y++) { set(0, y, "H"); set(11, y, "H"); }   // the rest hangs down behind her arms
-    } else if (style === "bobknot") {   // shoulder-length bob
-      for (let x = 1; x <= 10; x++) set(x, 2, "H"); for (let y = 3; y <= 7; y++) { set(1, y, "H"); set(10, y, "H"); } set(2, 8, "H"); set(9, 8, "H");
-    } else if (style === "headband") { for (let x = 2; x <= 9; x++) set(x, 2, "R"); for (let y = 3; y <= 8; y++) { set(1, y, "H"); set(10, y, "H"); } }
-    if (k.freckles) { set(3, 5, "F"); set(8, 5, "F"); }
-    if (k.hoops) { set(1, 5, "O"); set(10, 5, "O"); }
-    if (k.converse) g[15] = [..."..BWB..BWB.."];                                            // high-tops with white toe caps
-    // Tall kids get a longer body and longer legs
-    if (k.tall) { g.splice(11, 0, [...g[11]]); g.splice(14, 0, [...g[14]]); }
-    // Half-up ponytail on top, held with a claw clip (added last: it sits above the head)
-    if (style === "bobknot") { g.unshift([..."....HHH....."]); g[1][4] = "Q"; g[1][7] = "Q"; }
-    const rows = g.map((r) => r.join(""));
-    rows.body = g.indexOf(bodyRow);
-    return rows;
-  }
-  // Slimmer kids: take one fine column out of each side of the body, from the shoulders down
-  // (baggy pants stay wide)
-  function slim(g, from, k) {
-    for (let y = from; y < g.length; y++) {
-      if (k.baggy && g[y].some((c) => c === "P" || c === "p")) continue;
-      const r = [...g[y]];
-      r.splice(16, 1); r.splice(7, 1);
-      g[y] = [".", ...r, "."];
-    }
-  }
-  // Pictures printed on shirts, painted at the fine level over the chest (from the shoulder row)
-  const SHIRT_ART = {
-    // A white kitty with a pink bow on one ear
-    kitty: { x: 8, rows: ["C.....RNR", "CC...CR.R", "CCCCCCC..", "CqCCCqC..", "JCCNCCJ..", ".CCCCC..."] },
-    // Band name across the top, a lightning bolt underneath
-    band: { x: 8, rows: ["W.WW.WWW", "........", "....WW..", "...WW...", "..WWWW..", "...WW...", "..WW...."] },
-  };
-  function shirtArt(g, k, body) {
-    const art = SHIRT_ART[k.art];
-    if (!art) return;
-    const { set } = painter(g);
-    art.rows.forEach((row, n) => [...row].forEach((c, i) => { if (c !== ".") set(art.x + i, body + 1 + n, c); }));
-  }
-  // Double the resolution: each pixel becomes 2x2, so detail can be painted on top
-  const upscale = (rows) => rows.flatMap((r) => { const w = [...r].map((c) => c + c).join(""); return [w, w]; });
-  function painter(g) {
-    const set = (x, y, c) => { if (y >= 0 && y < g.length && x >= 0 && x < g[0].length) g[y][x] = c; };
-    const fill = (x, y, w, h, c) => { for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) set(x + i, y + j, c); };
-    return { set, fill };
-  }
-  // Finer detail for every kid, painted on the doubled grid: a shine in the eyes, brows, a smile,
-  // blush or freckles, soft shading on the jaw, neck, arms and clothes, hair outline and shine,
-  // shoe highlights (light comes from the top left, so shading sits on the right and bottom edges)
-  const SKINISH = "SsbFMEWk";
-  const CLOTH_SHADE = { T: "t", A: "a", P: "p", U: "u" };
-  function refine(g, k) {
-    const h = g.length, w = g[0].length;
-    const { set } = painter(g);
-    // Round off the square corners of hair, hats, shoulders and shoes (runs at least 3 wide)
-    let src = g.map((r) => [...r]);
-    let at = (x, y) => (y >= 0 && y < h && x >= 0 && x < w ? src[y][x] : ".");
-    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
-      const c = src[y][x];
-      if (!"HUTB".includes(c) || at(x, y - 1) !== ".") continue;
-      if (at(x - 1, y) === "." && at(x + 1, y) === c && at(x + 2, y) === c) set(x, y, ".");
-      if (at(x + 1, y) === "." && at(x - 1, y) === c && at(x - 2, y) === c) set(x, y, ".");
-    }
-    // ...and the jaw: the bottom corners of the face
-    let mouthRow = -1;
-    for (let y = 0; y < h; y++) if (src[y].includes("M")) mouthRow = y;
-    for (let y = 0; y <= mouthRow; y++) for (let x = 0; x < w; x++) {
-      if (src[y][x] !== "S" || src[y].includes("E") || at(x, y + 1) === "S" || at(x, y + 1) === "M") continue;
-      if (y < mouthRow - 4) continue;
-      if (at(x - 1, y) !== "S" && at(x + 1, y) === "S") set(x, y, at(x - 1, y));
-      else if (at(x + 1, y) !== "S" && at(x - 1, y) === "S") set(x, y, at(x + 1, y));
-    }
-    src = g.map((r) => [...r]);
-    at = (x, y) => (y >= 0 && y < h && x >= 0 && x < w ? src[y][x] : ".");
-    const eyes = [];
-    let mouthX = -1, mouthY = -1, top = -1;
-    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
-      const c = src[y][x];
-      if (c === "E" && at(x - 1, y) !== "E" && at(x, y - 1) !== "E") eyes.push([x, y]);
-      if (c === "M") { if (mouthX < 0) mouthX = x; mouthY = y; }
-      if (c === "H" && top < 0) top = y;
-    }
-    const eyeY = eyes.length ? eyes[0][1] : 8;
-    const neckY = mouthY + 1;
-    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
-      const c = src[y][x];
-      if (c === "S") {
-        const edge = !SKINISH.includes(at(x - 1, y)) || !SKINISH.includes(at(x + 1, y)) || !SKINISH.includes(at(x, y + 1));
-        if (y >= eyeY + 2 && y <= mouthY && edge) set(x, y, "s");                      // jaw
-        else if (y === neckY) set(x, y, "s");                                           // under the chin
-        else if (y > neckY + 1 && !SKINISH.includes(at(x + 1, y))) set(x, y, "s");      // arms
-      } else if (CLOTH_SHADE[c] && (at(x + 1, y) !== c || at(x, y + 1) !== c)) {
-        set(x, y, CLOTH_SHADE[c]);
-      } else if (c === "H") {
-        if ([at(x - 1, y), at(x + 1, y), at(x, y - 1), at(x, y + 1)].includes(".")) set(x, y, "h");
-        else if (y < eyeY - 2 && ((y === top + 2 && x >= 7 && x <= 10) || (y === top + 3 && (x === 6 || x === 15 || x === 16)))) set(x, y, "l");
-      } else if (c === "B") {
-        if (at(x, y + 1) === ".") set(x, y, k.converse || k.shoes ? "W" : "z");          // soles (Converse, sneakers: white)
-        else if (at(x - 1, y) !== "B" && at(x, y - 1) !== "B") set(x, y, "w");
-      } else if (c === "W" && k.converse && at(x, y + 1) === ".") set(x, y, "W");
-    }
-    // Eyes: a white shine; brows two rows up
-    eyes.forEach(([x, y]) => {
-      set(x + 1, y, "W");
-      [x, x + 1].forEach((bx) => { if (at(bx, y - 2) === "S") set(bx, y - 2, "k"); });
-    });
-    // A little smile with the corners up
-    if (mouthX >= 0) {
-      for (let x = mouthX; x < mouthX + 4; x++) { set(x, mouthY - 1, "S"); set(x, mouthY, "S"); }
-      set(mouthX, mouthY - 1, "M"); set(mouthX + 3, mouthY - 1, "M"); set(mouthX + 1, mouthY, "M"); set(mouthX + 2, mouthY, "M");
-    }
-    // Freckles scattered across the cheeks, or a soft blush
-    if (eyes.length === 2) {
-      const [[lx], [rx]] = eyes, cy = eyeY + 3;
-      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (src[y][x] === "F") set(x, y, "S");
-      if (k.freckles) [[lx - 2, cy], [lx - 1, cy + 1], [rx + 3, cy], [rx + 2, cy + 1]].forEach(([x, y]) => set(x, y, "F"));
-      else [lx - 2, lx - 1, rx + 2, rx + 3].forEach((x) => set(x, cy, "b"));
-    }
-  }
-  // Gym clothes: white stripes down the shorts and white socks. Jeans: light cuffs and seams
-  function clothesDetail(g, k) {
-    const { set } = painter(g);
-    if (k.skirt) {
-      const hem = g.reduce((last, r, y) => (r.includes("K") ? y : last), -1);
-      g.forEach((r, y) => r.forEach((c, x) => { if (c === "K" && r[x + 1] !== "K") set(x, y, "f"); }));
-      g[hem].forEach((c, x) => { if ((c === "K" || c === "f") && x % 2) set(x, hem, "e"); });   // frayed hem
-    }
-    if (k.baggy) {                                                                          // loose legs, a little flare at the ankle
-      const y = g.findIndex((r) => r.some((c) => "Bwz".includes(c))) - 1;
-      const xs = g[y].map((c, x) => ("Pp".includes(c) ? x : -1)).filter((x) => x >= 0);
-      set(Math.min(...xs) - 1, y, "P"); set(Math.max(...xs) + 1, y, "p");
-    }
-    if (k.outfit !== "gym" && !k.jeans) return;
-    const shoeY = g.findIndex((r) => r.some((c) => "Bwz".includes(c)));
-    const legs = g.map((r) => r.map((c, x) => (c === "P" || c === "p" ? x : -1)).filter((x) => x >= 0));
-    if (k.outfit === "gym") {
-      g.forEach((r, y) => { if (legs[y].length) { set(Math.min(...legs[y]), y, "W"); set(Math.max(...legs[y]), y, "W"); } });
-      for (let x = 0; x < g[0].length; x++) if ("Ss".includes(g[shoeY - 1][x])) set(x, shoeY - 1, "W");
-    } else {
-      for (let x = 0; x < g[0].length; x++) if ("Pp".includes(g[shoeY - 1][x])) set(x, shoeY - 1, "d");
-      g.forEach((r, y) => { if (y < shoeY - 1 && legs[y].length > 4) { set(9, y, "d"); set(14, y, "d"); } });
-    }
-  }
-  // Cuter faces: each eye grows from 2x2 to 2x3, dark on top with a sparkle and a lighter iris
-  // underneath; the girls get a little lash flick at the outer corner
-  function cuteEyes(g, k) {
-    const { set } = painter(g);
-    const eyes = [];
-    g.forEach((r, y) => r.forEach((c, x) => { if (c === "E" && r[x - 1] !== "E" && (y === 0 || g[y - 1][x] !== "E")) eyes.push([x, y]); }));
-    eyes.slice(0, 2).forEach(([x, y], n) => {
-      set(x + 1, y, "W"); set(x, y + 1, "E"); set(x + 1, y + 1, "E");
-      set(x, y + 2, "v"); set(x + 1, y + 2, "v");
-      const lash = n === 0 ? x - 1 : x + 2;
-      if (k.lashes && !k.glasses && "Ssb4".includes(g[y][lash])) set(lash, y, "E");
+  // Each student is painted from their entry above: [standing, step, step, working]
+  const KW = 44, KH = 66;
+  function paintKid(k, pose) {
+    return pix(KW, KH, (p) => {
+      const { g, r, oval, line, tri } = p, limb = (a, b, c, d, e, f, col) => limbOn(g, a, b, c, d, e, f, col);
+      const S = k.skin, SD = k.skinShade || mix(shade(k.skin, 0.86), "#7a3a5a", 0.12), SL = mix(k.skin, "#ffffff", 0.3);
+      const [D, M, L] = k.tones || [shade(k.hair, 0.78), k.hair, mix(k.hair, "#ffffff", 0.3)];
+      const E = k.eye || "#2b1a52", outfit = k.outfit || (k.catShirt ? "cat" : "apron");
+      const T = k.tall ? 0 : 4, cx = 22, hy = 18 + T, sy = 32 + T, hip = 46 + Math.round(T / 2), bw = k.thin ? 6.4 : 7.6;
+      const shirt = k.shirt, shirtD = shade(k.shirt, 0.82), shirtL = mix(k.shirt, "#ffffff", 0.35), trim = k.trim || "#7a1f3a";
+      const pants = k.pants || "#3d5aa8", pantsD = shade(pants, 0.8), pantsL = mix(pants, "#ffffff", 0.25);
+      const la = pose === 1 ? 3 : 0, lb = pose === 2 ? 3 : 0, work = pose === 3;
+      const longSleeve = ["anime", "sweater", "layers"].includes(outfit), sleeve = ["babyTee", "ringer"].includes(outfit) ? trim : shirt, sleeveD = shade(sleeve, 0.82);
+      const long = k.style === "longHair", hairEnd = long ? (k.hairTo ? sy + 8 : hip) : 0;
+
+      // Hair behind everything
+      if (long) { limb(13, hy + 4, 5, 13.5, hairEnd - 1, 4, D); limb(31, hy + 4, 5, 30.5, hairEnd - 1, 4, D); oval(cx, hy + 6, 11.4, 12, D); }
+      if (k.style === "lowpony") { limb(31, hy + 8, 3.4, 33, sy + 8, 3, D); limb(31, hy + 8, 2.6, 32.6, sy + 7, 2.2, M); line(31, hy + 10, 33, sy + 6, 1, L); r(29, hy + 7, 4, 3, k.ribbon || "#ff8cc6"); }
+
+      // Legs: pants, shorts, a skirt over leggings, baggy jeans
+      const lw = k.baggy ? 4 : k.thin ? 2.7 : 3.1, knee = hip + 8;
+      [[17.5, la, false], [26.5, lb, true]].forEach(([x, lift, far]) => {
+        const c = far ? pantsD : pants, bare = outfit === "gym" || k.shorts, foot = 61 - lift;
+        limb(x, hip, lw, x, foot - 2, bare ? lw - 0.4 : lw, bare ? (far ? SD : S) : c);
+        if (bare) { limb(x, hip, lw + 0.9, x, knee - 2, lw + 0.9, c); if (k.shorts) r(Math.round(x - 3), knee, 7, 1, mix(pants, "#ffffff", 0.45)); if (outfit === "gym") { r(Math.round(far ? x + 3 : x - 4), hip, 1, 8, "#ffffff"); r(Math.round(x - 2), foot - 4, 5, 3, "#ffffff"); } }
+        if (k.jeans) { r(Math.round(x - 3), foot - 5, 6, 2, pantsL); r(Math.round(x), hip + 2, 1, 8, pantsL); }
+        if (k.baggy) { r(Math.round(x - 5), foot - 4, 10, 3, c); r(Math.round(x - 1), hip + 3, 1, 9, pantsL); }
+        // Shoes
+        const sh = k.converse ? "#2b2433" : k.shoes || "#6f4a2e";
+        r(Math.round(x - 4), foot - 2, 8, 4, sh); r(Math.round(x - 3), foot - 3, 6, 1, sh); r(Math.round(x - 4), foot + 1, 9, 2, k.converse || k.shoes ? "#ffffff" : shade(sh, 0.7));
+        if (k.converse) { r(Math.round(x + 2), foot - 1, 3, 2, "#ffffff"); r(Math.round(x - 1), foot - 3, 3, 3, "#ffffff"); r(Math.round(x), foot - 2, 1, 1, sh); }
+        else r(Math.round(x - 3), foot - 2, 3, 1, mix(sh, "#ffffff", 0.4));
+      });
+
+      // Body and arms
+      const ax = bw + 1.2;
+      const arm = (s, far) => {
+        const x0 = cx + s * ax, hx = work ? cx + s * (bw + 4) : cx + s * (ax + 2.2), hnd = work ? sy + 2 : hip - 1, mx = (x0 + hx) / 2, my = work ? sy + 8 : (sy + hnd) / 2 + 1;
+        const c = far ? sleeveD : sleeve;
+        if (work) { limb(x0, sy + 3, 2.8, hx + s * 1.5, sy + 8, 2.4, longSleeve ? c : far ? SD : S); limb(x0, sy + 3, 3, x0 + s * 1.6, sy + 6, 2.8, c); limb(hx + s * 1.5, sy + 8, 2.4, hx, hnd, 2.2, longSleeve ? c : far ? SD : S); }
+        else { limb(x0, sy + 3, 2.8, hx, hnd, 2.2, longSleeve ? c : far ? SD : S); limb(x0, sy + 3, 3.1, mx, longSleeve ? my : sy + 8, 2.9, c); }
+        oval(hx, hnd + 1, 2.3, 2.3, far ? SD : S);
+        if (outfit === "babyTee" && far) r(Math.round(hx - 2), hnd - 2, 4, 2, "#2b1a52");
+        if (outfit === "sweater") r(Math.round(hx - 2), hnd - 2, 5, 2, shade(shirt, 0.7));
+      };
+      arm(1, true);
+      limb(cx, sy + 4, bw, cx, hip - 7, bw - 0.6, shirt); r(Math.round(cx - bw + 1), hip - 9, Math.round(bw * 2 - 2), 8, shirt);
+      r(Math.round(cx + bw - 3), sy + 3, 2, hip - sy - 5, shirtD); r(Math.round(cx - bw + 1), hip - 2, Math.round(bw * 2 - 2), 1, shirtD);
+      arm(-1, false);
+      if (k.skirt) { const SK = k.skirt; tri([[cx - 7, hip - 4], [cx + 7, hip - 4], [cx + 11, hip + 8]], SK); tri([[cx - 7, hip - 4], [cx + 11, hip + 8], [cx - 11, hip + 8]], SK); for (let x = -10; x < 11; x += 2) r(cx + x, hip + 8, 1, 1, mix(SK, "#ffffff", 0.6)); r(cx - 7, hip - 4, 14, 1, shade(SK, 0.75)); r(cx - 3, hip, 1, 7, shade(SK, 0.82)); r(cx + 4, hip, 1, 7, mix(SK, "#ffffff", 0.3)); }
+      // Neck
+      r(cx - 3, sy - 3, 6, 5, SD); r(cx - 2, sy - 2, 4, 3, S);
+
+      // What's on the front
+      if (outfit === "apron") {
+        const A = "#5aa83c", AD = "#458a2c", AL = "#8ad46a";
+        r(cx - 6, sy + 4, 12, hip - sy - 1, A); r(cx - 7, hip - 3, 14, 7, A); r(cx + 4, sy + 4, 2, hip - sy, AD); r(cx + 5, hip - 3, 2, 7, AD); r(cx - 5, sy, 2, 5, A); r(cx + 3, sy, 2, 5, AD); r(cx - 6, sy + 4, 12, 1, AL);
+        r(cx - 4, hip - 4, 8, 5, AD); r(cx - 4, hip - 4, 8, 1, AL); r(cx, sy + 8, 1, 3, "#e6f6c2"); r(cx - 2, sy + 6, 2, 2, "#c8f0a0"); r(cx + 1, sy + 6, 2, 2, "#c8f0a0");
+      } else if (outfit === "cat") {
+        const C = k.cat; tri([[cx - 5, sy + 8], [cx - 5, sy + 3], [cx - 1, sy + 6]], C); tri([[cx + 5, sy + 8], [cx + 5, sy + 3], [cx + 1, sy + 6]], C); oval(cx, sy + 9, 5, 4, C); r(cx - 3, sy + 8, 2, 2, "#7cc6ff"); r(cx + 2, sy + 8, 2, 2, "#7cc6ff"); r(cx - 1, sy + 11, 2, 1, "#ff8cc6"); r(cx - 7, sy + 10, 2, 1, C); r(cx + 5, sy + 10, 2, 1, C); r(cx - 3, sy - 1, 6, 2, shirtD);
+      } else if (outfit === "anime") {
+        oval(cx, sy, 7.4, 3.4, shirtD); oval(cx, sy - 1, 4.6, 2, SD); line(cx - 2, sy + 2, cx - 2, sy + 5, 1, "#fff"); line(cx + 2, sy + 2, cx + 2, sy + 5, 1, "#fff");
+        oval(cx, sy + 9, 5, 4.4, "#ff8cc6"); oval(cx, sy + 10, 3.8, 3.4, "#fff0e0"); tri([[cx - 4, sy + 6], [cx + 4, sy + 6], [cx, sy + 10]], "#ff8cc6"); r(cx - 3, sy + 9, 2, 3, "#5aa8f0"); r(cx + 2, sy + 9, 2, 3, "#5aa8f0"); r(cx - 3, sy + 9, 1, 1, "#fff"); r(cx + 2, sy + 9, 1, 1, "#fff"); r(cx, sy + 12, 1, 1, "#e8607a"); r(cx - 6, hip - 2, 12, 2, shirtD);
+      } else if (outfit === "babyTee" || outfit === "ringer") {
+        oval(cx, sy, 4.6, 2.4, trim); oval(cx, sy - 1, 3, 1.8, S); r(cx - 3, hip - 2, 6, 1, shirtD); if (outfit === "babyTee") { r(cx - 3, sy + 6, 2, 2, trim); r(cx + 1, sy + 6, 2, 2, trim); r(cx - 3, sy + 8, 6, 1, trim); r(cx - 2, sy + 9, 4, 1, trim); r(cx - 1, sy + 10, 2, 1, trim); } else { r(cx - 4, sy + 7, 8, 1, trim); r(cx - 4, sy + 9, 8, 1, trim); }
+      } else if (outfit === "gym") {
+        r(cx - 3, sy - 1, 6, 2, shirtD); tri([[cx - 3, sy + 9], [cx + 4, sy + 6], [cx - 2, sy + 7]], trim); r(cx - 3, sy + 8, 4, 1, trim);
+      } else if (outfit === "sweater") {
+        r(cx - 4, sy - 1, 8, 2, shade(shirt, 0.7)); r(cx - 6, hip - 5, 12, 2, shade(shirt, 0.7)); r(cx - 3, sy + 6, 2, 4, shirtL); line(cx - 6, sy + 12, cx - 4, sy + 14, 1, shirtD);
+      } else if (outfit === "layers") {
+        r(cx - 3, sy, 6, hip - sy - 1, trim); r(cx + 1, sy + 1, 2, hip - sy - 2, shade(trim, 0.88)); oval(cx, sy - 0.5, 3, 1.6, SD); r(cx - 4, sy, 1, hip - sy - 1, shirtD); r(cx + 3, sy, 1, hip - sy - 1, shirtD); line(cx - 5, sy + 1, cx - 4, sy + 4, 1, shirtL);
+      } else {
+        r(cx - 3, sy - 1, 6, 2, shirtD);
+        if (k.art === "kitty") { const C = k.cat; tri([[cx - 5, sy + 8], [cx - 5, sy + 3], [cx - 1, sy + 6]], C); tri([[cx + 5, sy + 8], [cx + 5, sy + 3], [cx + 1, sy + 6]], C); oval(cx, sy + 9, 5.2, 4, C); r(cx - 3, sy + 9, 1, 2, "#2b1a52"); r(cx + 2, sy + 9, 1, 2, "#2b1a52"); r(cx - 1, sy + 10, 2, 1, "#ffb62e"); r(cx - 5, sy + 11, 2, 1, "#ffb3cf"); r(cx + 3, sy + 11, 2, 1, "#ffb3cf"); r(cx + 2, sy + 3, 2, 3, k.ribbon); r(cx + 6, sy + 3, 2, 3, k.ribbon); r(cx + 4, sy + 4, 2, 2, "#ffd23f"); }
+        else if (k.art === "band") { [0, 2, 3, 5, 6, 8].forEach((x) => r(cx - 4 + x, sy + 4, 1, 2, "#ffffff")); r(cx - 4, sy + 4, 9, 1, "#ffffff"); tri([[cx + 2, sy + 7], [cx - 3, sy + 11], [cx, sy + 11]], "#ffd23f"); tri([[cx - 1, sy + 15], [cx + 3, sy + 10], [cx, sy + 10]], "#ffd23f"); }
+        else r(cx - 4, sy + 7, 2, 2, shirtL);
+      }
+      // Long hair falls in front of the shoulders
+      if (long) [[-1], [1]].forEach(([s]) => { limb(cx + s * 9, hy + 6, 3.2, cx + s * 8.4, hairEnd, 2.2, D); limb(cx + s * 9, hy + 6, 2.5, cx + s * 8.4, hairEnd - 1, 1.6, M); line(cx + s * 9.6, hy + 8, cx + s * 8.6, hairEnd - 3, 1, L); line(cx + s * 7.6, hy + 12, cx + s * 7.6, hairEnd - 6, 1, L); });
+
+      // Head: hair cap, ears, face
+      const bob = k.style === "bob", knot = k.style === "bobknot";
+      if (bob || knot) { const end = k.bobTo === 17 || knot ? sy + 2 : sy - 3; oval(cx, hy, 12, 11.4, D); limb(12.5, hy + 2, 3.6, 12.6, end - 2, 3.4, D); limb(31.5, hy + 2, 3.6, 31.4, end - 2, 3.4, D); limb(13, hy + 2, 2.8, 13, end - 3, 2.6, M); limb(31, hy + 2, 2.8, 31, end - 3, 2.6, M); line(11.6, hy + 2, 12, end - 4, 1, L); line(32, hy + 4, 31.6, end - 4, 1, L); }
+      else oval(cx, hy - 0.5, k.style === "crew" ? 10.6 : 11.4, 11, D);
+      oval(cx, hy - 0.8, k.style === "crew" ? 9.9 : 10.7, 10.2, M);
+      const ears = !long && !bob && !knot;
+      if (ears) [[-1, S], [1, SD]].forEach(([s, c]) => { oval(cx + s * 10, hy + 4, 2, 2.6, c); r(Math.round(cx + s * 10), hy + 4, 1, 2, SD); });
+      oval(cx, hy + 2.4, 9.4, 9, S); oval(cx, hy + 7, 7, 4.8, S);  oval(cx - 3, hy - 1, 4, 2, SL);
+      // Brows, eyes, cheeks, nose, smile
+      const ey = hy + 2;
+      [[-6, -1], [3, 1]].forEach(([dx, s]) => {
+        const x = cx + dx;
+        r(x, ey - 4, 4, 1, shade(D === M ? k.hair : M, 0.85));
+        r(x, ey, 4, 5, "#ffffff"); r(x + (s < 0 ? 1 : 0), ey, 3, 5, mix(E, "#ffffff", 0.22)); r(x + (s < 0 ? 1 : 0), ey, 3, 3, E); r(x + (s < 0 ? 1 : 0) + (s < 0 ? 1 : 0), ey + 1, 1, 2, "#ffffff"); r(x, ey - 1, 4, 1, "#26150f");
+        if (k.lashes) { r(s < 0 ? x - 1 : x + 4, ey - 1, 1, 1, "#26150f"); r(s < 0 ? x - 1 : x + 4, ey, 1, 1, "#26150f"); if (!k.glasses) r(s < 0 ? x - 2 : x + 5, ey - 2, 1, 1, "#26150f"); }
+      });
+      const blush = mix(k.skin, "#ff6f8f", 0.3);
+      r(cx - 8, hy + 8, 4, 2, blush); r(cx + 4, hy + 8, 4, 2, blush);
+      if (k.freckles) { const FR = mix(k.skin, "#a0603a", 0.6); [[-7, 7], [-5, 8], [-8, 9], [-3, 8], [3, 8], [5, 8], [7, 7], [7, 9]].forEach(([x, y]) => r(cx + x, hy + y, 1, 1, FR)); }
+      r(cx, hy + 7, 1, 1, SD); r(cx - 1, hy + 8, 2, 1, SD);
+      if (work) { r(cx - 2, hy + 10, 5, 1, "#b03a56"); r(cx - 2, hy + 11, 5, 1, "#7a2238"); r(cx - 1, hy + 12, 3, 1, "#ff8aa4"); } else { r(cx - 2, hy + 10, 1, 1, "#b03a56"); r(cx - 1, hy + 11, 3, 1, "#b03a56"); r(cx + 2, hy + 10, 1, 1, "#b03a56"); }
+      if (k.hoops) [[-10], [9]].forEach(([x]) => { r(cx + x, hy + 10, 2, 1, "#ffd23f"); r(cx + x - 1, hy + 11, 1, 3, "#ffd23f"); r(cx + x + 2, hy + 11, 1, 3, "#ffd23f"); r(cx + x, hy + 14, 2, 1, "#ffd23f"); });
+      if (k.glasses) { const q = "#2b1a52"; [[-8], [2]].forEach(([dx]) => { const x = cx + dx; r(x, ey - 2, 7, 1, q); r(x, ey + 6, 7, 1, q); r(x - 1, ey - 1, 1, 7, q); r(x + 7, ey - 1, 1, 7, q); r(x + 5, ey, 1, 2, "#eaf4ff"); }); r(cx, ey, 1, 1, q); r(cx - 11, ey, 2, 1, q); r(cx + 10, ey, 2, 1, q); }
+
+      // Hair in front
+      if (long) {
+        tri([[cx, hy - 11], [cx - 11, hy - 4], [cx - 10, hy + 6]], M); tri([[cx, hy - 11], [cx + 11, hy - 4], [cx + 10, hy + 6]], M); tri([[cx, hy - 8], [cx - 10, hy - 2], [cx - 9, hy + 3]], M); tri([[cx, hy - 8], [cx + 10, hy - 2], [cx + 9, hy + 3]], M);
+        line(cx, hy - 11, cx, hy - 6, 1, D); line(cx - 3, hy - 9, cx - 9, hy - 1, 1, L); line(cx + 3, hy - 9, cx + 9, hy - 1, 1, L); line(cx - 6, hy - 8, cx - 10, hy + 2, 1, D); line(cx + 6, hy - 8, cx + 10, hy + 2, 1, D);
+        if (k.bangs) { limb(cx - 2, hy - 6, 1.8, cx - 9, hy + 1, 1.8, M); limb(cx + 2, hy - 6, 1.8, cx + 9, hy + 1, 1.8, M); limb(cx - 9, hy + 1, 1.8, cx - 9.4, hy + 9, 1.2, M); limb(cx + 9, hy + 1, 1.8, cx + 9.4, hy + 9, 1.2, M); line(cx - 3, hy - 6, cx - 8, hy - 1, 1, L); line(cx + 3, hy - 6, cx + 8, hy - 1, 1, L); }
+        if (k.band) { r(cx - 10, hy - 6, 20, 2, k.band); }
+      } else if (k.style === "sweep" || k.style === "swoop" || k.style === "combover") {
+        const s = k.sweepRight ? -1 : 1, X = (v) => cx + s * v;
+        if (k.style === "combover") {
+          tri([[X(-10), hy - 3], [X(-6), hy - 11], [X(11), hy - 5]], M); tri([[X(-6), hy - 12], [X(10), hy - 10], [X(11), hy - 2]], M); oval(X(2), hy - 9, 8.6, 3.6, M); tri([[X(6), hy - 7], [X(11), hy - 4], [X(10), hy + 1]], M); [[-5, -10, 8, -9], [-6, -8, 9, -6], [-3, -12, 7, -11]].forEach(([a, b, c, d]) => line(X(a), hy + b, X(c), hy + d, 1, L)); line(X(-7), hy - 11, X(-9), hy - 4, 1, SD); r(Math.round(X(-10)) - (s < 0 ? 1 : 0), hy - 2, 2, 5, D); r(Math.round(X(9)), hy - 2, 2, 5, D);
+        } else {
+          tri([[X(9), hy - 10], [X(-11), hy - 5], [X(-10), hy + 2]], M); tri([[X(9), hy - 10], [X(-10), hy + 2], [X(3), hy - 4]], M); tri([[X(6), hy - 10], [X(12), hy - 5], [X(10), hy + 3]], M); tri([[X(8), hy - 9], [X(10), hy + 2], [X(5), hy - 4]], M);
+          [[7, -9, -7, -1], [4, -10, -9, -3], [8, -7, -3, -3]].forEach(([a, b, c, d]) => line(X(a), hy + b, X(c), hy + d, 1, L)); line(X(9), hy - 9, X(10), hy - 1, 1, D);
+          if (k.style === "swoop") { oval(X(-6), hy - 8, 5, 3.4, M); tri([[X(-4), hy - 8], [X(-12), hy - 3], [X(-10), hy + 4]], M); line(X(-3), hy - 9, X(-10), hy - 1, 1, L); r(Math.round(X(-11)), hy - 2, 2, 6, D); }
+          r(Math.round(X(-10)) - (s < 0 ? 1 : 0), hy + 1, 2, 4, D); r(Math.round(X(9)), hy + 1, 2, 4, D);
+        }
+      } else if (k.style === "crew") {
+        oval(cx, hy - 8, 9, 3.4, M); for (let x = -8; x <= 8; x += 2) r(cx + x, hy - 6 + (Math.abs(x) > 5 ? 1 : 0), 2, x % 4 ? 2 : 3, M); [[-5, -10], [0, -11], [4, -10], [-2, -8], [6, -8]].forEach(([a, b]) => r(cx + a, hy + b, 2, 1, L)); r(cx - 10, hy - 3, 2, 5, D); r(cx + 8, hy - 3, 2, 5, D);
+      } else if (k.style === "lowpony") {
+        tri([[cx - 3, hy - 11], [cx - 11, hy - 3], [cx - 9, hy + 3]], M); tri([[cx - 3, hy - 11], [cx + 11, hy - 3], [cx + 9, hy + 3]], M); tri([[cx - 3, hy - 9], [cx + 10, hy - 2], [cx + 4, hy - 6]], M); tri([[cx - 3, hy - 9], [cx - 10, hy - 2], [cx - 6, hy - 6]], M); line(cx - 1, hy - 9, cx + 8, hy - 3, 1, L); line(cx - 5, hy - 9, cx - 9, hy - 3, 1, L); r(cx - 10, hy + 2, 1, 5, M); r(cx + 9, hy + 2, 1, 4, M);
+      } else if (bob) {
+        tri([[cx - 4, hy - 11], [cx - 12, hy - 2], [cx - 9, hy + 5]], M); tri([[cx - 4, hy - 11], [cx + 12, hy - 3], [cx + 9, hy + 5]], M); tri([[cx - 4, hy - 10], [cx + 10, hy - 1], [cx + 2, hy - 5]], M); line(cx - 4, hy - 11, cx - 4, hy - 6, 1, D); line(cx - 1, hy - 9, cx + 9, hy - 1, 1, L); line(cx - 6, hy - 8, cx - 10, hy + 2, 1, L); line(cx + 3, hy - 9, cx + 10, hy - 3, 1, L);
+      } else if (knot) {
+        tri([[cx, hy - 11], [cx - 11, hy - 4], [cx - 10, hy + 5]], M); tri([[cx, hy - 11], [cx + 11, hy - 4], [cx + 10, hy + 5]], M); tri([[cx, hy - 10], [cx - 10, hy - 1], [cx - 4, hy - 5]], M); tri([[cx, hy - 10], [cx + 10, hy - 1], [cx + 4, hy - 5]], M); line(cx - 2, hy - 10, cx - 9, hy - 2, 1, L); line(cx + 2, hy - 10, cx + 9, hy - 2, 1, L); line(cx - 5, hy - 10, cx - 9, hy - 5, 1, D);
+        oval(cx, hy - 13, 5, 4, D); oval(cx, hy - 13.4, 4.2, 3.2, M); line(cx - 2, hy - 16, cx + 2, hy - 13, 1, L); r(cx - 5, hy - 12, 2, 3, "#c98a4a"); r(cx + 4, hy - 12, 2, 3, "#c98a4a"); r(cx - 4, hy - 11, 9, 1, "#e0b070");
+      }
     });
   }
-  // A little sprout stitched on the apron bib, above the pocket
-  function apronSprout(g) {
-    const { set } = painter(g);
-    const pocket = g.findIndex((r) => r.includes("G"));
-    if (pocket < 0) return;
-    const px = g[pocket].indexOf("G");
-    [[px, pocket - 3], [px + 3, pocket - 3], [px + 1, pocket - 2], [px + 2, pocket - 2], [px + 1, pocket - 1]].forEach(([x, y]) => {
-      if (g[y] && "Aa".includes(g[y][x])) set(x, y, "n");
-    });
-  }
-  // Glasses: a frame around each eye with a clear lens on the outer side, a bridge, arms to the ears
-  function glasses(g) {
-    const { set } = painter(g);
-    const eyes = [];
-    g.forEach((r, y) => r.forEach((c, x) => { if (c === "E" && r[x - 1] !== "E" && (y === 0 || g[y - 1][x] !== "E")) eyes.push([x, y]); }));
-    eyes.forEach(([x, y], n) => {
-      const a = n === 0 ? x - 2 : x - 1, b = a + 4;
-      for (let i = a; i <= b; i++) { set(i, y - 1, "q"); set(i, y + 3, "q"); }
-      for (let j = y; j <= y + 2; j++) { set(a, j, "q"); set(b, j, "q"); set(n === 0 ? a + 1 : b - 1, j, "L"); }
-      if (n === 0) for (let i = b + 1; i < eyes[1][0] - 1; i++) set(i, y, "q");   // bridge
-      const arm = n === 0 ? a - 1 : b + 1;
-      if ("Ssb".includes(g[y][arm])) set(arm, y, "q");
-    });
-  }
-  // Hairstyles painted at the fine level (24-wide grid). Hair tones: 1 dark, 2 mid, 3 highlight;
-  // 4 is the skin's shading
-  const DETAIL = {
-    // Short hair: a close crop with a little texture, short sideburns
-    crew(g) {
-      const { set, fill } = painter(g);
-      fill(0, 0, 24, 6, ".");
-      [[8, 15], [6, 17], [5, 18], [4, 19], [4, 19]].forEach(([a, b], y) => {
-        for (let x = a; x <= b; x++) set(x, y + 1, y === 0 || x === a || x === b ? "1" : "2");
-      });
-      for (let x = 6; x <= 17; x++) set(x, 6, x % 2 ? "1" : "2");                    // a short, choppy fringe line
-      [4, 5, 18, 19].forEach((x) => { set(x, 6, x === 4 || x === 19 ? "1" : "2"); set(x, 7, x === 4 || x === 19 ? "1" : "2"); });
-      [[9, 2], [10, 2], [14, 3], [15, 3], [7, 4], [8, 4], [12, 4]].forEach(([x, y]) => set(x, y, "3"));   // a soft shine
-    },
-    // Combed over from a side part, with a little lift in the front
-    combover(g) {
-      const { set, fill } = painter(g);
-      fill(0, 0, 24, 6, ".");
-      [[9, 16], [7, 18], [5, 19], [4, 19], [4, 19], [4, 19]].forEach(([a, b], y) => {
-        for (let x = a; x <= b; x++) set(x, y, y === 0 || x === a || x === b ? "1" : "2");
-      });
-      for (let y = 3; y <= 5; y++) set(8, y, "4");                                    // the part
-      [4, 5, 18, 19].forEach((x) => { set(x, 6, x === 4 || x === 19 ? "1" : "2"); set(x, 7, x === 4 || x === 19 ? "1" : "2"); });
-      [[10, 1], [11, 1], [12, 2], [13, 2], [14, 2], [15, 3], [16, 3], [10, 3], [11, 4], [12, 4], [13, 5], [14, 5], [6, 3], [5, 4]].forEach(([x, y]) => set(x, y, "3"));
-    },
-    // A short cut with side-swept bangs falling across the forehead (k.sweepRight sweeps them the other way)
-    sweep(g, k) {
-      const { set, fill } = painter(g);
-      const px = (x, y, c) => set(k.sweepRight ? 23 - x : x, y, c);
-      fill(0, 0, 24, 6, ".");
-      [[8, 15], [6, 17], [5, 18], [4, 19], [4, 19], [4, 19]].forEach(([a, b], y) => {
-        for (let x = a; x <= b; x++) px(x, y, y === 0 || x === a || x === b ? "1" : "2");
-      });
-      // Bangs: long over one eye, short over the other, sideburns by the ears
-      for (let x = 4; x <= 13; x++) px(x, 6, x === 4 || x === 13 ? "1" : "2");
-      for (let x = 4; x <= 9; x++) px(x, 7, x === 4 || x === 9 ? "1" : "2");
-      px(4, 8, "1"); px(5, 8, "1");
-      [18, 19].forEach((x) => { px(x, 6, x === 19 ? "1" : "2"); px(x, 7, x === 19 ? "1" : "2"); });
-      // Highlight strands, combed the way the bangs fall
-      [[15, 1], [14, 2], [13, 3], [12, 4], [11, 5], [10, 6], [9, 2], [8, 3], [7, 4], [6, 5], [6, 6], [17, 3], [18, 4]].forEach(([x, y]) => px(x, y, "3"));
-    },
-    // A bob with a side part; k.bobTo is the row it ends on (14 at the chin, 17 for a long bob to the shoulders)
-    bob(g, k) {
-      const { set, fill } = painter(g);
-      const end = k.bobTo || 14;
-      fill(0, 0, 24, 6, ".");
-      [[8, 15], [6, 17], [4, 19], [3, 20], [3, 20], [2, 21]].forEach(([a, b], y) => {
-        for (let x = a; x <= b; x++) set(x, y, y === 0 || x === a || x === b ? "1" : "2");
-      });
-      for (let y = 1; y <= 5; y++) set(9, y, "1");                                   // the part
-      [[11, 1], [12, 2], [13, 3], [14, 4], [7, 2], [6, 3], [5, 4], [16, 2], [17, 3], [18, 4]].forEach(([x, y]) => set(x, y, "3"));
-      // Swoop over the forehead from the part
-      fill(10, 6, 6, 1, "2"); set(16, 6, "1"); fill(13, 7, 3, 1, "2"); set(16, 7, "1");
-      // Sides falling to the bob's edge, curling under at the end
-      for (let y = 6; y <= end; y++) {
-        const strand = y % 4 === 2 ? "2" : "3";
-        const tip = y === end;
-        set(tip ? 3 : 2, y, "1"); set(3, y, tip ? "1" : "2"); set(4, y, strand); set(5, y, "2");
-        set(tip ? 20 : 21, y, "1"); set(20, y, tip ? "1" : "2"); set(19, y, strand); set(18, y, "2");
-      }
-    },
-    // Long hair parted in the middle, framing the face in two columns down to the waist
-    longHair(g, k) {
-      const { set, fill } = painter(g);
-      const waist = g.findIndex((r) => r.includes("P") || r.includes("p") || r.includes("K")) - 1;
-      const end = k.hairTo || waist;                                         // where the hair ends
-      fill(0, 0, 24, 16, ".");
-      // Crown, parted in the middle, with highlights
-      [[8, 15], [6, 17], [5, 18], [4, 19], [4, 19]].forEach(([a, b], y) => {
-        for (let x = a; x <= b; x++) set(x, y, y === 0 || x === a || x === b ? "1" : "2");
-      });
-      for (let y = 1; y <= 4; y++) { set(11, y, "1"); set(12, y, "1"); }
-      [[10, 1], [9, 2], [8, 3], [7, 4], [5, 4], [13, 1], [14, 2], [15, 3], [16, 4], [18, 4]].forEach(([x, y]) => set(x, y, "3"));
-      if (k.band) fill(4, 3, 16, 2, "R");                                    // a headband across the crown
-      // Face, soft shading under the hair and along the jaw
-      fill(7, 5, 10, 9, "S"); fill(8, 14, 8, 1, "S"); fill(10, 15, 4, 1, "4");
-      set(7, 5, "2"); set(16, 5, "2");
-      for (let y = 11; y <= 13; y++) { set(7, y, "4"); set(16, y, "4"); }
-      set(8, 14, "4"); set(15, 14, "4");
-      // Face-framing bangs: parted in the middle, sweeping out past the brows and down the cheeks
-      if (k.bangs) {
-        [["2321", 7, 5], ["1232", 13, 5], ["21", 7, 6], ["12", 15, 6], ["2", 7, 7], ["2", 16, 7]]
-          .forEach(([row, x0, y]) => [...row].forEach((c, i) => set(x0 + i, y, c)));
-        for (let y = 8; y <= 11; y++) { const c = y === 11 ? "1" : "2"; set(7, y, c); set(16, y, c); }
-      }
-      // Brows, eyes with a shine, freckles or blush, nose, smile
-      fill(9, 7, 2, 1, "2"); fill(13, 7, 2, 1, "2");
-      fill(9, 8, 2, 2, "E"); fill(13, 8, 2, 2, "E"); set(10, 8, "W"); set(14, 8, "W");
-      if (k.freckles) [[7, 11], [8, 12], [16, 11], [15, 12]].forEach(([x, y]) => set(x, y, "F"));   // out on the cheeks, clear of eyes and mouth
-      else [8, 9, 14, 15].forEach((x) => set(x, 11, "b"));
-      set(11, 11, "4"); set(12, 11, "4");
-      set(11, 13, "M"); set(12, 13, "M");
-      if (k.hoops) { set(7, 14, "O"); set(7, 15, "O"); set(16, 14, "O"); set(16, 15, "O"); }
-      // Baby tee: white, round maroon collar, maroon sleeves out past her hair; a watch
-      if (k.outfit === "babyTee") {
-        const o = k.thin ? 1 : 0;                                            // slimmer: sleeves and arms sit one in
-        fill(5 + o, 16, 14 - 2 * o, waist - 15, "T");
-        set(9, 15, "Y"); set(14, 15, "Y"); fill(9, 16, 6, 1, "Y");
-        fill(2 + o, 16, 3, 4, "Y"); fill(19 - o, 16, 3, 4, "Y");
-        fill(2 + o, 20, 2, 3, "S"); fill(20 - o, 20, 2, 3, "S"); set(3 + o, 20, "4"); set(20 - o, 20, "4");
-        fill(20 - o, 21, 2, 1, "X");
-      }
-      // Two long columns of hair down to the waist
-      for (let y = 5; y <= end; y++) {
-        const strand = y % 4 === 1 ? "2" : "3";   // highlights broken into strands
-        if (y < end) { set(4, y, "1"); set(19, y, "1"); }
-        set(5, y, strand); set(18, y, strand);
-        set(6, y, "2"); set(17, y, "2");
-      }
-    },
-  };
-  const KIDS = STUDENTS.map((s, i) => {
-    const tones = s.tones || [shade(s.hair, 0.8), s.hair, mix(s.hair, "#ffffff", 0.4)];
-    const skinShade = mix(shade(s.skin, 0.86), "#7a3a5a", 0.12);
-    const colors = {
-      H: s.hair, S: s.skin, E: s.eye || "#2b1a52", M: "#e8607a", T: s.shirt, A: "#5aa83c", G: "#3f8f2e",
-      P: s.pants || "#3d5aa8", B: s.shoes || (s.converse ? "#2b2433" : "#5a3a26"), U: s.hat || "#e6c35c", V: s.hat ? shade(s.hat) : "#c9a23c",
-      R: s.ribbon || s.band || "#ff8cc6", C: s.cat || "#fff8e4", I: "#5aa8f0", N: "#ff8cc6",
-      F: mix(s.skin, "#a0603a", 0.55), O: "#ffd23f", Q: "#c98a4a", W: "#ffffff", J: "#ff8cc6", Y: s.trim || "#7a1f3a", X: "#2b1a52",
-      1: tones[0], 2: tones[1], 3: tones[2], 4: s.skinShade || skinShade, q: "#2b1a52", L: "#eaf4ff",
-      v: mix(s.eye || "#2b1a52", "#ffffff", 0.35), n: "#c8f0a0",
-      // Detail shades (see refine)
-      k: shade(s.hair, 0.85), h: shade(s.hair, 0.7), l: mix(s.hair, "#d8cce8", 0.3),
-      s: skinShade, b: mix(s.skin, "#ff6f8f", 0.3),
-      t: shade(s.shirt, 0.82), a: shade("#5aa83c", 0.82), p: shade(s.pants || "#3d5aa8", 0.8), u: shade(s.hat || "#e6c35c", 0.88),
-      K: s.skirt || "#7d98bd", e: mix(s.skirt || "#7d98bd", "#ffffff", 0.5), f: shade(s.skirt || "#7d98bd", 0.82),
-      w: mix(s.shoes || (s.converse ? "#2b2433" : "#5a3a26"), "#ffffff", 0.3), d: mix(s.pants || "#3d5aa8", "#ffffff", 0.35), z: shade("#5a3a26", 0.7),
-    };
-    const coarse = kidGrid(s);
-    const fine = upscale(coarse).map((r) => [...r]);
-    refine(fine, s);
-    if (s.thin) slim(fine, coarse.body * 2, s);
-    if (DETAIL[s.style]) DETAIL[s.style](fine, s);
-    cuteEyes(fine, s);
-    if (s.glasses) glasses(fine);
-    clothesDetail(fine, s);
-    shirtArt(fine, s, coarse.body * 2);
-    apronSprout(fine);
-    return { name: s.name || `Player ${i + 1}`, blurb: s.blurb, img: bakeGrid(fine.map((r) => r.join("")), colors) };
-  });
+  const KIDS = STUDENTS.map((s, i) => ({ name: s.name || `Player ${i + 1}`, blurb: s.blurb, img: [0, 1, 2, 3].map((n) => paintKid(s, n)) }));
   function shade(hex, by = 0.75) {
     const n = parseInt(hex.slice(1), 16);
     const f = (v) => Math.max(0, Math.round(v * by));
@@ -943,120 +764,140 @@
     ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, y, w, h, r || 4) : ctx.rect(x, y, w, h); ctx.fill();
   }
 
+  // Icons are painted 18 wide and shown 12 (scale 1) or 24 (scale 2)
+  function fx(e, x, y, scale) { ctx.drawImage(FX[e], Math.round(x), Math.round(y), 12 * scale, 12 * scale); }
+
   // The garden never changes, so it's painted once
-  function layer(paint) {
+  const GARDEN = (() => {
     const c = document.createElement("canvas");
-    c.width = W * K; c.height = H * K;
+    c.width = W; c.height = H;
     const g = c.getContext("2d");
-    g.setTransform(K, 0, 0, K, 0, 0);
-    paint(g);
-    return c;
-  }
-  const GARDEN = layer((g) => {
-    g.fillStyle = "#8fd16a"; g.fillRect(0, 0, W, H);
-    g.fillStyle = "#6cb84a";
-    for (let i = 0; i < 90; i++) { const x = (i * 97) % W, y = 20 + ((i * 53) % (H - 20)); g.fillRect(x, y, 1, 3); g.fillRect(x + 2, y - 1, 1, 4); }
-    // Wood-chip paths around the beds
+    const R = (x, y, w, h, color) => { g.fillStyle = color; g.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); };
+    const O = (cx, cy, rx, ry, color) => { g.fillStyle = color; for (let y = Math.floor(cy - ry); y <= cy + ry; y++) { const dy = (y + 0.5 - cy) / ry; if (dy * dy > 1) continue; const half = Math.sqrt(1 - dy * dy) * rx, a = Math.round(cx - half), b = Math.round(cx + half); g.fillRect(a, y, b - a, 1); } };
+    let seed = 19;
+    const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    // Lawn
+    R(0, 0, W, H, "#8ccf6a"); for (let y = 20; y < H; y += 22) R(0, y, W, 11, "#96d674");
+    for (let i = 0; i < 420; i++) { const x = rnd() * W, y = 20 + rnd() * (H - 22); R(x, y, 1, 3, i % 2 ? "#78bd58" : "#aee48c"); }
+    // Back fence, a pastel for every board
+    for (let x = 64, i = 0; x < W; x += 12, i++) { const col = ["#fff8e4", "#ffd6ec", "#e2d6ff", "#d6f5e0", "#d6f0ff"][i % 5]; R(x, 8, 11, 22, col); R(x, 8, 2, 22, "rgba(255,255,255,.7)"); R(x + 9, 8, 2, 22, "rgba(43,26,82,.12)"); } R(64, 16, W - 64, 2, "rgba(43,26,82,.12)"); R(64, 25, W - 64, 2, "rgba(43,26,82,.12)"); R(64, 30, W - 64, 2, "rgba(43,26,82,.16)");
+    for (let i = 0; i < 16; i++) { const x = 70 + i * 16 + rnd() * 6; R(x, 27, 1, 6, "#4fa64a"); O(x + 0.5, 26, 2.6, 2.6, ["#ff8cc6", "#ffd23f", "#c9b8f2", "#ff8a5c"][i % 4]); R(x, 26, 1, 1, "#fff6c2"); }
+    // Wood-chip paths
     g.fillStyle = "#d9b98a";
-    g.fillRect(62, 20, 4, H - 20);
-    g.fillRect(84, 86, 230, 34); g.fillRect(84, 172, 230, 30);
-    g.fillStyle = "#c8a070";
-    for (let i = 0; i < 160; i++) { const x = 84 + ((i * 37) % 230), y = (i % 2 ? 86 : 172) + ((i * 13) % 28); g.fillRect(x, y, 2, 1); }
-    // Tool shed
-    g.fillStyle = "#a5643a"; g.fillRect(2, 22, 58, 166);
-    g.fillStyle = "#8a5230"; for (let y = 26; y < 188; y += 8) g.fillRect(2, y, 58, 1);
-    g.fillStyle = "#e85d75"; g.fillRect(0, 18, 62, 6);
-    // Farm stand: striped awning
-    for (let i = 0; i < 7; i++) { g.fillStyle = i % 2 ? "#fff8e4" : "#e8352e"; g.fillRect(STAND.x - 2 + i * 8, STAND.y - 2, 8, 8); }
-    g.fillStyle = "#c98a4a"; g.fillRect(STAND.x, STAND.y + 6, STAND.w, STAND.h - 6);
-    g.fillStyle = "#a5643a"; g.fillRect(STAND.x, STAND.y + 26, STAND.w, 3);
-  });
+    const path = (x, y, w, h) => { g.beginPath(); g.roundRect ? g.roundRect(x, y, w, h, 7) : g.rect(x, y, w, h); g.fill(); };
+    path(60, 34, 24, H - 38); path(66, 84, 250, 38); path(66, 170, 250, 36);
+    for (let i = 0; i < 620; i++) { const q = i % 3, x = q === 0 ? 62 + rnd() * 19 : 70 + rnd() * 240, y = q === 0 ? 38 + rnd() * 196 : (q === 1 ? 87 : 173) + rnd() * 30; R(x, y, 2 + (i % 2), 1, ["#c9a274", "#e8cda2", "#b98f60"][i % 3]); }
+    // Flowers along the bottom, and a little pond-side stepping stones
+    for (let i = 0; i < 26; i++) { const x = 92 + rnd() * 222, y = 212 + rnd() * 24, col = ["#ff8cc6", "#ffd23f", "#ffffff", "#c9b8f2"][i % 4]; R(x - 1, y, 3, 1, col); R(x, y - 1, 1, 3, col); R(x, y, 1, 1, "#ff8a1e"); R(x, y + 2, 1, 2, "#4fa64a"); }
+    // Tool shed: planks, shelves, a shingled pink roof
+    R(1, 30, 60, 158, "#b5673f"); for (let y = 30; y < 188; y += 8) { R(1, y, 60, 1, "#8f4f2e"); R(1, y + 1, 60, 1, "#c97f52"); } R(1, 30, 2, 158, "#d9946a"); R(59, 30, 2, 158, "#8f4f2e");
+    for (let i = 0; i < 4; i++) { R(3, 62 + i * 40, 56, 3, "#e0b27a"); R(3, 65 + i * 40, 56, 1, "#7d4a2a"); }
+    R(0, 17, 63, 9, "#e85d75"); for (let x = 0; x < 63; x += 9) { O(x + 4.5, 25, 5, 3.4, "#d4486a"); O(x + 4.5, 24, 4.4, 2.6, "#ff7f94"); } R(0, 17, 63, 2, "#ff9aac");
+    // Farm stand: striped awning, counter, crates
+    R(STAND.x + 1, STAND.y + 6, 3, STAND.h - 6, "#a8714a"); R(STAND.x + STAND.w - 4, STAND.y + 6, 3, STAND.h - 6, "#8f5f38"); R(STAND.x, STAND.y + 24, STAND.w, STAND.h - 24, "#c98a4a"); R(STAND.x, STAND.y + 24, STAND.w, 3, "#e8b478"); for (let x = STAND.x + 4; x < STAND.x + STAND.w - 4; x += 9) R(x, STAND.y + 29, 1, STAND.h - 30, "#a86c34"); R(STAND.x, STAND.y + STAND.h - 1, STAND.w, 1, "#8f5f38");
+    for (let i = 0; i < 7; i++) { const cc = i % 2 ? "#fff8e4" : "#e8352e", cd = i % 2 ? "#e6d8bc" : "#b8241f"; R(STAND.x - 3 + i * 8, STAND.y - 4, 8, 10, cc); O(STAND.x + 1 + i * 8, STAND.y + 6, 4, 3, cc); R(STAND.x + 3 + i * 8, STAND.y - 4, 2, 10, cd); } R(STAND.x - 3, STAND.y - 5, 56, 2, "#ffb3ac");
+    return c;
+  })();
 
   function drawBed(b, i, now) {
     const sx = b.shake > 0 && !reduceMotion ? Math.round(Math.sin(now / 25) * 2) : 0;
     const x = b.x + sx, y = b.y;
-    box(x, y, BED_W, BED_H, "#a5643a", 3);
-    const soil = b.extra === "compost" ? "#a8957a" : b.state === "wilt" ? "#7a5a3a" : "#6b4224";
-    ctx.fillStyle = soil; ctx.fillRect(x + 4, y + 4, BED_W - 8, BED_H - 8);
-    ctx.fillStyle = "rgba(0, 0, 0, .15)";
-    for (let k = 0; k < 8; k++) ctx.fillRect(x + 7 + ((k * 23) % (BED_W - 14)), y + 8 + ((k * 7) % (BED_H - 16)), 2, 1);
+    // A wooden raised bed
+    ctx.fillStyle = "rgba(43, 26, 82, .22)"; ctx.fillRect(x - 1, y + BED_H + 1, BED_W + 5, 3);
+    ctx.fillStyle = "#8f5f38"; ctx.fillRect(x, y, BED_W, BED_H);
+    ctx.fillStyle = "#d9a670"; ctx.fillRect(x, y, BED_W, 2); ctx.fillStyle = "#c98f5e"; ctx.fillRect(x, y, 3, BED_H - 8); ctx.fillStyle = "#a8714a"; ctx.fillRect(x + BED_W - 3, y, 3, BED_H - 8);
+    const soil = b.extra === "compost" ? "#a8957a" : b.state === "wilt" ? "#8a6a48" : b.stage >= 2 || b.state === "grow" ? "#4f3426" : "#6b4a34";
+    ctx.fillStyle = soil; ctx.fillRect(x + 3, y + 2, BED_W - 6, BED_H - 10);
+    ctx.fillStyle = "rgba(0, 0, 0, .18)";
+    for (let k = 0; k < 14; k++) ctx.fillRect(x + 6 + ((k * 23) % (BED_W - 14)), y + 4 + ((k * 11) % (BED_H - 16)), 3, 1);
+    ctx.fillStyle = "rgba(255, 255, 255, .1)";
+    for (let k = 0; k < 10; k++) ctx.fillRect(x + 8 + ((k * 31) % (BED_W - 18)), y + 6 + ((k * 13) % (BED_H - 18)), 2, 1);
+    ctx.fillStyle = "#b57f4e"; ctx.fillRect(x, y + BED_H - 8, BED_W, 8); ctx.fillStyle = "#d9a670"; ctx.fillRect(x, y + BED_H - 8, BED_W, 1); ctx.fillStyle = "#7d5230"; ctx.fillRect(x, y + BED_H - 1, BED_W, 1);
+    ctx.fillStyle = "#a06c3e"; ctx.fillRect(x + 8, y + BED_H - 5, 12, 1); ctx.fillRect(x + 34, y + BED_H - 4, 10, 1);
+    ctx.fillStyle = "#8f5f38"; ctx.fillRect(x, y + BED_H - 9, 4, 9); ctx.fillRect(x + BED_W - 4, y + BED_H - 9, 4, 9); ctx.fillStyle = "#c98f5e"; ctx.fillRect(x, y + BED_H - 9, 1, 9); ctx.fillRect(x + BED_W - 4, y + BED_H - 9, 1, 9);
     // What's growing
-    const cx = x + BED_W / 2, cy = y + BED_H / 2;
-    if (b.state === "wilt") {
-      ctx.fillStyle = "#8a6a3a";
-      [-16, 0, 16].forEach((d) => { ctx.fillRect(cx + d, cy - 2, 2, 8); ctx.fillRect(cx + d - 4, cy - 4, 5, 2); });
-    } else if (b.stage === 1) {
-      ctx.fillStyle = "#e6cfa6";
-      [-18, -6, 6, 18].forEach((d, k) => ctx.fillRect(cx + d, cy + (k % 2) * 3, 2, 2));
-    } else if (b.stage === 2) {
-      [-16, 0, 16].forEach((d) => sprite(FX["🌱"], cx + d - 6, cy - 6, 1));
-    } else if (b.stage >= 3) {
-      [-18, 0, 18].forEach((d) => sprite(b.stage === 4 ? FX[b.crop] : FX["🌿"], cx + d - 6, cy - 7, 1));
+    const cx = x + BED_W / 2, cy = y + BED_H / 2, base = y + BED_H - 10, kind = CROP_PLANT[b.crop];
+    const plant = (s, w, d, n) => { const bob = s === 3 && !w && !reduceMotion ? Math.abs(Math.round(Math.sin(now / 240 + n) * 1.4)) : 0; ctx.drawImage(SPR[kind][s][w], Math.round(cx + d - 9), Math.round(base - 18 - bob), 18, 29 * (2 / 3)); };
+    if (b.state === "wilt") [-17, 0, 17].forEach((d, n) => plant(1, 1, d, n));
+    else if (b.stage === 1) {
+      [-18, -9, 0, 9, 18].forEach((d, k) => { ctx.fillStyle = "#3f2a1e"; ctx.fillRect(cx + d - 3, base - 8 + (k % 2) * 4, 7, 3); ctx.fillStyle = "#f2dcae"; ctx.fillRect(cx + d - 1, base - 9 + (k % 2) * 4, 3, 2); });
+    } else if (b.stage === 2) [-17, 0, 17].forEach((d, n) => plant(b.state === "grow" && b.growT < b.growMax / 2 ? 1 : 0, 0, d, n));
+    else if (b.stage === 3) [-17, 0, 17].forEach((d, n) => plant(2, 0, d, n));
+    else if (b.stage >= 4) {
+      [-17, 0, 17].forEach((d, n) => plant(3, 0, d, n));
+      if (!reduceMotion && Math.floor(now / 300 + i) % 2) { ctx.fillStyle = "#fff6c2"; [[-24, 8], [10, 5], [22, 14]].forEach(([a, c]) => { ctx.fillRect(cx + a, y + c - 1, 1, 3); ctx.fillRect(cx + a - 1, y + c, 3, 1); }); }
     }
     if (b.state === "grow") {
       // Growing bar
       const total = b.growMax;
-      ctx.fillStyle = "rgba(43, 26, 82, .6)"; ctx.fillRect(x + 8, y + BED_H - 7, BED_W - 16, 3);
-      ctx.fillStyle = "#a8e384"; ctx.fillRect(x + 8, y + BED_H - 7, Math.round((BED_W - 16) * clamp(1 - b.growT / total, 0, 1)), 3);
+      ctx.fillStyle = "#2b1a52"; ctx.fillRect(x + 9, y + BED_H - 6, BED_W - 18, 4);
+      ctx.fillStyle = "#a8e384"; ctx.fillRect(x + 10, y + BED_H - 5, Math.round((BED_W - 20) * clamp(1 - b.growT / total, 0, 1)), 2);
     }
-    if (b.extra === "weed" && b.state === "need") { sprite(FX["🌿"], x + 2, y + 2, 1); sprite(FX["🌿"], x + BED_W - 14, y + BED_H - 14, 1); sprite(FX["🐛"], x + BED_W - 15, y + 3, 1); }
+    if (b.extra === "weed" && b.state === "need") { sprite(WEED, x + 3, y + 4, 1); sprite(WEED, x + BED_W - 20, y + BED_H - 26, 1); fx("🐛", x + BED_W - 16, y + 14, 1); }
     // Speech bubble with what it needs and how patient it still is
     if (b.state === "need") {
       const p = b.patience / b.maxPatience;
       const bob = reduceMotion ? 0 : Math.round(Math.sin(now / 250 + i) * 1);
-      const bx = cx - 14, by = y - 18 + bob;
+      const bx = cx - 15, by = y - 18 + bob;
       const urgent = p < 0.3 && !reduceMotion && Math.floor(now / 200) % 2;
-      box(bx, by, 28, 16, urgent ? "#ffd6d6" : "#ffffff", 4);
-      ctx.fillStyle = "#2b1a52"; ctx.beginPath(); ctx.moveTo(cx - 3, by + 16); ctx.lineTo(cx + 3, by + 16); ctx.lineTo(cx, by + 20); ctx.fill();
-      sprite(FX[TASK_EMOJI[b.task]], bx + 2, by + 2, 1);
+      box(bx, by, 30, 16, urgent ? "#ffd6d6" : "#ffffff", 5);
+      ctx.fillStyle = "#2b1a52"; ctx.beginPath(); ctx.moveTo(cx - 4, by + 16); ctx.lineTo(cx + 4, by + 16); ctx.lineTo(cx, by + 21); ctx.fill();
+      ctx.fillStyle = urgent ? "#ffd6d6" : "#ffffff"; ctx.beginPath(); ctx.moveTo(cx - 2, by + 15); ctx.lineTo(cx + 2, by + 15); ctx.lineTo(cx, by + 18); ctx.fill();
+      fx(TASK_EMOJI[b.task], bx + 2, by + 2, 1);
       // Hearts of patience
       const hearts = Math.ceil(p * 3);
       for (let h = 0; h < 3; h++) {
-        ctx.fillStyle = h < hearts ? (hearts === 1 ? "#ff4d6d" : "#ff8cc6") : "#d8cfe8";
-        const hx = bx + 16 + (h % 2) * 5, hy = by + 3 + Math.floor(h / 2) * 6;
-        ctx.fillRect(hx, hy, 2, 2); ctx.fillRect(hx + 2, hy, 2, 2); ctx.fillRect(hx, hy + 2, 4, 1); ctx.fillRect(hx + 1, hy + 3, 2, 1);
+        const on = h < hearts, hx = bx + 16 + (h % 2) * 6, hy = by + 2 + Math.floor(h / 2) * 7;
+        ctx.fillStyle = on ? (hearts === 1 ? "#ff4d6d" : "#ff6fae") : "#ddd3ee";
+        ctx.fillRect(hx, hy, 2, 1); ctx.fillRect(hx + 3, hy, 2, 1); ctx.fillRect(hx, hy + 1, 5, 2); ctx.fillRect(hx + 1, hy + 3, 3, 1); ctx.fillRect(hx + 2, hy + 4, 1, 1);
+        if (on) { ctx.fillStyle = "#ffd6ec"; ctx.fillRect(hx + 1, hy + 1, 1, 1); }
       }
     }
     // Keyboard hint: Q W E on the top row, A S D on the bottom
-    text("QWEASD"[BED_ORDER[i]], x + BED_W - 5, y + BED_H - 5, { size: 4, color: "rgba(255, 248, 228, .7)", outline: false });
+    text("QWEASD"[BED_ORDER[i]], x + BED_W - 8, y + BED_H - 4, { size: 4, color: "#fff8e4", outline: false });
   }
 
   function drawShed(now) {
     TOOLS.forEach((t, i) => {
-      box(t.x, t.y, t.w, t.h, "#e6cfa6", 4);
-      sprite(FX[t.emoji], t.x + 4, t.y + 4, 2);
-      text(t.label, t.x + 38, t.y + t.h - 6, { size: 4, color: "#2b1a52", outline: false });
-      text(String(i + 1), t.x + t.w - 5, t.y + 6, { size: 5, color: "#7d5ad4", outline: false });
+      // A cubby with the tool in it
+      ctx.fillStyle = "#7d4a2a"; ctx.fillRect(t.x, t.y, t.w, t.h);
+      ctx.fillStyle = ["#ffe9f4", "#e2f2ff", "#eaf8dc", "#fff2d6"][i]; ctx.fillRect(t.x + 2, t.y + 2, t.w - 4, t.h - 4);
+      ctx.fillStyle = "rgba(43, 26, 82, .1)"; ctx.fillRect(t.x + 2, t.y + 2, t.w - 4, 3);
+      fx(t.emoji, t.x + 9, t.y + 5, 1.5);
+      ctx.fillStyle = "#e0b27a"; ctx.fillRect(t.x, t.y + t.h - 3, t.w, 3);
+      text(t.label, t.x + 25, t.y + t.h - 6, { size: 4, color: "#2b1a52", outline: false });
+      ctx.fillStyle = "#7d5ad4"; ctx.beginPath(); ctx.arc(t.x + t.w - 8, t.y + 9, 5, 0, Math.PI * 2); ctx.fill();
+      text(String(i + 1), t.x + t.w - 7.5, t.y + 9.5, { size: 5, color: "#fff8e4", outline: false });
     });
-    sprite(FX["🧺"], STAND.x + 4, STAND.y + 9, 2);
-    text("STAND", STAND.x + 38, STAND.y + 38, { size: 4, color: "#fff8e4" });
-    text("5", STAND.x + STAND.w - 5, STAND.y + 13, { size: 5, color: "#fff8e4" });
+    const hop = cheerT > 0 && !reduceMotion ? Math.abs(Math.round(Math.sin(now / 90) * 3)) : 0;
+    fx("🧺", STAND.x + 6, STAND.y + 8 - hop, 2);
+    fx("🍅", STAND.x + 30, STAND.y + 14 - hop, 1);
+    text("STAND", STAND.x + 25, STAND.y + 37, { size: 5, color: "#fff8e4" });
+    ctx.fillStyle = "#7d5ad4"; ctx.beginPath(); ctx.arc(STAND.x + STAND.w - 7, STAND.y + 14, 5, 0, Math.PI * 2); ctx.fill();
+    text("5", STAND.x + STAND.w - 6.5, STAND.y + 14.5, { size: 5, color: "#fff8e4", outline: false });
   }
 
   function drawKid(img, x, y, now, opts) {
     opts = opts || {};
-    const bob = opts.walking && !reduceMotion ? Math.floor(now / 120) % 2 : 0;
-    ctx.fillStyle = "rgba(43, 26, 82, .25)";
-    ctx.beginPath(); ctx.ellipse(Math.round(x), Math.round(y), 9, 3, 0, 0, Math.PI * 2); ctx.fill();
-    const s = opts.scale || 2;
+    const step = opts.walking && !reduceMotion ? 1 + (Math.floor(now / 130) % 2) : 0;
+    const s = (opts.scale || 2) / 3, frame = img[opts.work ? 3 : step];
+    ctx.fillStyle = "rgba(43, 26, 82, .28)";
+    ctx.beginPath(); ctx.ellipse(Math.round(x), Math.round(y), 15 * s, 4.5 * s, 0, 0, Math.PI * 2); ctx.fill();
     ctx.save();
-    ctx.translate(Math.round(x), Math.round(y) - bob);
+    ctx.translate(Math.round(x), Math.round(y) - (step === 1 ? 1 : 0));
     if (opts.face < 0) ctx.scale(-1, 1);
-    ctx.drawImage(img, -6 * s, -(img.height / 2) * s, 12 * s, (img.height / 2) * s);   // sprites are 2x resolution
+    ctx.drawImage(frame, -(KW / 2) * s, -(KH - 2) * s, KW * s, KH * s);
     ctx.restore();
   }
 
   function drawPlayer(now) {
-    drawKid(KIDS[hero].img, kid.x, kid.y, now, { walking: kid.walking, face: kid.face });
+    drawKid(KIDS[hero].img, kid.x, kid.y, now, { walking: kid.walking, face: kid.face, work: kid.workT > 0 });
     // What they're carrying
-    kid.hands.forEach((h, k) => {
-      const img = FX[TASK_EMOJI[h] || h];
-      sprite(img, kid.x + (k ? 5 : -17), kid.y - 16, 1);
-    });
+    kid.hands.forEach((h, k) => fx(TASK_EMOJI[h] || h, kid.x + (k ? 6 : -18), kid.y - 19 - (kid.walking && !reduceMotion ? Math.floor(now / 130) % 2 : 0), 1));
     if (kid.workT > 0) {
       const a = reduceMotion ? 0 : now / 90;
       ctx.fillStyle = "#fff6c2";
-      ctx.fillRect(Math.round(kid.x + Math.cos(a) * 12), Math.round(kid.y - 34 + Math.sin(a) * 4), 2, 2);
+      [0, 2.1, 4.2].forEach((o) => { const sx = Math.round(kid.x + Math.cos(a + o) * 15), sy = Math.round(kid.y - 26 + Math.sin(a + o) * 8); ctx.fillRect(sx, sy - 1, 1, 3); ctx.fillRect(sx - 1, sy, 3, 1); });
     }
   }
 
@@ -1079,12 +920,12 @@
     text(`DAY ${dayIdx + 1}`, 6, 10, { size: 6, align: "left", outline: false, color: "#a8e384" });
     const met = score >= day.goal;
     text(`${score} / ${day.goal}`, 120, 10, { size: 7, outline: false, color: met ? "#ffd23f" : "#fff8e4" });
-    if (met) sprite(FX["✨"], 160, 3, 1);
+    if (met) fx("✨", 160, 3, 1);
     if (combo > 1) text(`COMBO x${combo}`, 205, 10, { size: 5, outline: false, color: "#ff8cc6" });
     // Hands (tap to empty them)
     for (let k = 0; k < HANDS; k++) {
       box(244 + k * 16, 3, 13, 13, "#4a3a72", 3);
-      if (kid.hands[k]) sprite(FX[TASK_EMOJI[kid.hands[k]] || kid.hands[k]], 244 + k * 16, 3, 1);
+      if (kid.hands[k]) fx(TASK_EMOJI[kid.hands[k]] || kid.hands[k], 244 + k * 16, 3, 1);
     }
     const secs = Math.ceil(timeLeft / 1000);
     const urgent = secs <= 10 && (reduceMotion || Math.floor(now / 250) % 2);
@@ -1121,17 +962,19 @@
 
   function drawTitle(now) {
     ctx.drawImage(GARDEN, 0, 0, W, H);
-    ctx.fillStyle = "rgba(43, 26, 82, .25)"; ctx.fillRect(0, 0, W, H);
+    drawShed(now);
+    ctx.fillStyle = "rgba(43, 26, 82, .18)"; ctx.fillRect(0, 0, W, H);
     const bounce = reduceMotion ? 0 : Math.round(Math.sin(now / 400) * 2);
     text("Garden", W / 2 - 50, 44 + bounce, { font: "logo", size: 38, color: "#a8e384", outline: "#2b1a52", ow: 7 });
     text("Society", W / 2 + 30, 78 - bounce, { font: "logo", size: 34, color: "#ffd23f", outline: "#2b1a52", ow: 7 });
     text("DASH!", W / 2, 108, { font: "logo", size: 26, color: "#ff8cc6", outline: "#2b1a52", ow: 6 });
-    ["🍅", "💧", "🌱", "🥕"].forEach((e, i) => sprite(FX[e], [26, 274, 40, 262][i], [34, 34, 96, 96][i], 2));
+    ["🍅", "💧", "🌻", "🥕"].forEach((e, i) => fx(e, [26, 274, 40, 262][i], [36, 36, 92, 92][i] + (reduceMotion ? 0 : Math.round(Math.sin(now / 300 + i * 2) * 2)), 2));
     lineup(now, 182, false);
   }
 
   function drawSelect(now) {
     ctx.drawImage(GARDEN, 0, 0, W, H);
+    drawShed(now);
     text("Who's on garden duty?", W / 2, 16, { font: "logo", size: 20, color: "#ffd23f", outline: "#2b1a52", ow: 5 });
     panel(40, 30, 240, 130);
     const k = KIDS[preview];
@@ -1148,6 +991,7 @@
 
   function drawDays(now) {
     ctx.drawImage(GARDEN, 0, 0, W, H);
+    drawShed(now);
     panel(24, 18, 272, 160);
     text("Pick a garden day", W / 2, 36, { font: "logo", size: 24, color: "#3f8f2e", outline: "#2b1a52", ow: 5 });
     drawKid(KIDS[hero].img, 46, 72, now, { walking: true });
@@ -1187,6 +1031,7 @@
 
   function drawChampion(now) {
     ctx.drawImage(GARDEN, 0, 0, W, H);
+    drawShed(now);
     panel(28, 18, 264, 118);
     text("Garden Champions!", W / 2, 42, { font: "logo", size: 28, color: "#3f8f2e", outline: "#2b1a52", ow: 5 });
     text("The whole garden is growing", W / 2, 66, { size: 6, color: "#2b1a52", outline: false });
