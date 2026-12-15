@@ -757,6 +757,7 @@ window.YVY = {
     ],
     // Garden students: date ("YYYY-MM-DD", when the photo was taken) shows under the caption in the scrapbook.
     students: [     // images/students/  garden students (families gave the OK to post these)
+      { src: "images/students/garlic-buddy-drawing.jpg", caption: "Student art: a sprouting bulb buddy with big googly eyes 🧄✏️", focus: "50% 45%" },
       { date: "2026-06-04", src: "images/students/sunflowers.jpg",        caption: "Sunflowers reaching for the sky 🌻", focus: "50% 25%" },
       { date: "2026-05-07", src: "images/students/worm-hello.jpg",        caption: "Hello, worm! Compost crew member of the day 🪱", focus: "45% 55%" },
       { date: "2025-10-02", src: "images/students/bug-buddies.jpg",       caption: "Pill bug meet and greet 🐞", focus: "40% 60%" },
