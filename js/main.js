@@ -1132,6 +1132,7 @@
       if (box.hidden) return;
       box.hidden = true;
       frame.src = "about:blank"; // stops the game and its sounds
+      box.classList.remove("is-fill");
       document.body.classList.remove("arcade-open");
       if (lastFocus) lastFocus.focus();
     };
@@ -1148,7 +1149,10 @@
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
     // Pressing Esc inside a game (when it isn't mid-round) asks to close the pop-up
     window.addEventListener("message", (e) => {
-      if (e.origin === location.origin && e.data && e.data.yvyArcade === "close") close();
+      if (e.origin !== location.origin || !e.data) return;
+      if (e.data.yvyArcade === "close") close();
+      // A game's full-screen button on a phone that can't go truly full screen (iPhone): fill the window
+      if (e.data.yvyArcade === "fill") box.classList.toggle("is-fill", Boolean(e.data.on));
     });
   }
 

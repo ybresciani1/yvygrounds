@@ -97,6 +97,33 @@ body.embedded .arcade-title,
 body.embedded .arcade-help { display: none; }
 body.embedded .stage { width: min(100vw, calc(100vh * 4 / 3)); border: 0; border-radius: 0; box-shadow: none; }
 
+/* Full-screen button (arcade/fullscreen.js), placed next to the sound button */
+.fs {
+  position: absolute;
+  z-index: 3;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 3px solid #2b1a52;
+  border-radius: 50%;
+  background: #fff8e4;
+  color: #2b1a52;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.fs svg { width: 52%; height: 52%; }
+.fs:hover { background: #ffd23f; }
+.fs:focus-visible { outline: 3px dashed #ff8a1e; outline-offset: 2px; }
+/* Full screen (or, on iPhones, filling the window): just the game, as big as it fits.
+   "html body" so it wins over each game's own phone-sideways styles. */
+html body.is-full { padding: 0; min-height: 0; height: 100vh; height: 100dvh; overflow: hidden; background: #000; display: grid; place-items: center; }
+html body.is-full .arcade-back,
+html body.is-full .arcade-title,
+html body.is-full .arcade-help { display: none; }
+html body.is-full .stage { width: min(100vw, calc(100vh * 4 / 3)); width: min(100vw, calc(100dvh * 4 / 3)); margin: 0; border: 0; border-radius: 0; box-shadow: none; }
+
 /* High scores box over the game screen (arcade/scores.js). Sized in cqw like the menus. */
 .scores {
   position: absolute;
