@@ -1,8 +1,8 @@
 /*
  * ☁️ Snow's Cloud Dash: a YvyGrounds arcade game.
  * Snow, our fluffy Silkie, runs across the clouds with a rainbow behind her.
- * Jump (and flap for a second jump), and dash to burst right through the star
- * crystals. Every crystal you burst keeps the dash going. Dandelion puffs are
+ * Jump (and flap for a second jump), and dash to burst right through the crystal
+ * marshmallows. Every one you burst keeps the dash going. Dandelion puffs are
  * points, and a heart gives back a try.
  *
  * Plain canvas, no libraries. Everything is drawn on a 320x240 "pixel" grid
@@ -120,13 +120,27 @@
   })();
   /* ---------- Things in the sky ---------- */
   const IMG = {
-    crystal: [0, 1].map((n) => pix(26, 28, ({ g, r }) => {
-      for (let y = 0; y < 28; y++) for (let x = 0; x < 26; x++) {
-        const dx = x - 12.5, dy = y - 14.5, a = Math.atan2(dy, dx) + Math.PI / 2 + n * 0.12, k = Math.abs((((a / (Math.PI * 2)) * 5) % 1 + 1) % 1 - 0.5) * 2, edge = 6 + 7 * k, d = Math.hypot(dx, dy);
-        if (d < edge) { g.fillStyle = d > edge - 1.4 ? "#7d5ad4" : d < 4 ? "#f6eeff" : (x + y) % 5 < 2 ? "#c9b8f2" : "#a98fe6"; g.fillRect(x, y, 1, 1); }
+    // Crystal marshmallows: tall white marshmallows with a hard rock-candy crust and rainbow sparkles
+    mallow: [0, 1].map((v) => [0, 1].map((n) => pix(26, 28, ({ g, r, oval, tri }) => {
+      const X0 = 6, X1 = 20, Y0 = 9, Y1 = 27, RR = 4.5;
+      for (let y = Y0; y < Y1; y++) for (let x = X0; x < X1; x++) {
+        const dx = Math.max(X0 + RR - (x + 0.5), 0, x + 0.5 - (X1 - RR)), dy = Math.max(Y0 + RR - (y + 0.5), 0, y + 0.5 - (Y1 - RR)), d = Math.hypot(dx, dy);
+        if (d > RR) continue;
+        g.fillStyle = d > RR - 1.1 ? "#a89cc4" : y > Y1 - 4 || x > X1 - 5 ? "#e9e3f4" : "#ffffff";
+        g.fillRect(x, y, 1, 1);
       }
-      r(9, 9, 2, 3, "#ffffff"); r(8, 10, 4, 1, "#ffffff");
-    })),
+      oval(12.4, 11.6, 5.2, 1.8, "#f4f0fa"); r(8, 14, 2, 9, "#fbf9ff");
+      // Blue rock-candy crystals: a cluster on top and one little shard poking out low on the side
+      [[[10, 10.5], [15, 10.5], [12.5, 0.5]], [[6.5, 12], [10.5, 10], [4, 3]], [[15, 10], [19.5, 12], [22, 3.5]], [[19, 20], [19.5, 24], [23.6, 18.4]]].forEach((p) => {
+        tri(p, "#7fa8dc");
+        tri([p[0], [(p[0][0] + p[1][0]) / 2, (p[0][1] + p[1][1]) / 2], p[2]], "#d6f2ff");
+        r(Math.round(p[2][0]) - (p[2][0] > 23 ? 1 : 0), Math.round(p[2][1]), 1, 1, "#ffffff");
+      });
+      // Rainbow sparkles, twinkling between the two frames
+      const RB = ["#ff5a8a", "#ffa24a", "#ffd23f", "#5fd068", "#4fb8f0", "#9f7ae6"];
+      const spots = (n + v) % 2 ? [[9, 15], [16, 17], [11, 23], [15, 25], [2, 18], [24, 12]] : [[15, 14], [9, 19], [16, 22], [9, 25], [23, 25], [2, 12]];
+      spots.forEach(([x, y], k) => { const c = RB[(k + n * 2 + v) % 6]; r(x - 1, y, 3, 1, c); r(x, y - 1, 1, 3, c); r(x, y, 1, 1, k < 4 ? "#ffffff" : c); });
+    }))),
     puff: [0, 1].map((n) => pix(14, 16, ({ r, line, oval }) => {
       line(7, 15, 7, 9, 1, "#4fa64a");
       for (let i = 0; i < 10; i++) { const a = (i / 10) * Math.PI * 2 + n * 0.3; line(7, 6, 7 + Math.cos(a) * 5.4, 6 + Math.sin(a) * 5.4, 1, "#ffffff"); r(Math.round(7 + Math.cos(a) * 5.6), Math.round(6 + Math.sin(a) * 5.6), 1, 1, "#e6def8"); }
@@ -247,10 +261,10 @@
     flap: () => { const p = rand(0.95, 1.08); cry(680 * p, 950 * p, 0.05, 0, 0.22); cry(900 * p, 620 * p, 0.1, 0.05, 0.22); [0, 0.05, 0.1].forEach((d) => hiss(0.05, 0.12, 2400, "bandpass", d)); }, // bu-gawk, flap flap
     land: () => noise(0.06, 0.05, 900),
     dash: () => { tone(300, 1200, 0.18, "sawtooth", 0.035); noise(0.16, 0.05, 3000); },
-    smash: (n) => { noise(0.18, 0.14, 4000); [784, 988, 1175].forEach((f, i) => tone(f * (1 + Math.min(8, n) * 0.06), 0, 0.08, "square", 0.04, i * 0.04)); },
+    smash: (n) => { noise(0.18, 0.14, 4000); hiss(0.22, 0.14, 700, "lowpass", 0.03); /* crunch, then a soft poof */ [784, 988, 1175].forEach((f, i) => tone(f * (1 + Math.min(8, n) * 0.06), 0, 0.08, "square", 0.04, i * 0.04)); },
     puff: (n) => tone(880 + (n % 10) * 50, 0, 0.05, "triangle", 0.04),
     heart: () => [660, 880, 1175].forEach((f, i) => tone(f, 0, 0.1, "triangle", 0.06, i * 0.07)),
-    // Crashing into a crystal: breaking glass, a thump, and one very offended hen
+    // Crashing into a crystal marshmallow's candy crust: a crack, a thump, and one very offended hen
     crystalCrash: () => {
       hiss(0.4, 0.3, 3200, "highpass");
       for (let i = 0; i < 12; i++) tone(rand(2400, 6200), 0, rand(0.04, 0.1), "triangle", 0.045, rand(0, 0.3));
@@ -260,7 +274,7 @@
     cloudBonk: () => { tone(200, 60, 0.2, "sine", 0.35); hiss(0.18, 0.2, 500); tone(300, 600, 0.14, "triangle", 0.05, 0.05); squawk(0.14); },
     fall: () => { tone(1100, 180, 0.7, "triangle", 0.07); cry(900, 600, 0.18, 0.05, 0.22); },
     poof: () => [523, 392, 330, 262].forEach((f, i) => tone(f, 0, 0.12, "triangle", 0.05, 0.5 + i * 0.08)),
-    penny: () => [0, 0.16, 0.9].forEach((d, i) => { cry(1250 - i * 60, 760, 0.11, d, 0.24); hiss(0.07, 0.1, 1500, "lowpass", d); }), // arf arf! ... arf!
+    arf: (n) => [0, 0.15].slice(0, n).forEach((d, i) => { const p = rand(0.95, 1.06); cry(1280 * p - i * 70, 760 * p, 0.12, d, 0.34); hiss(0.08, 0.14, 1500, "lowpass", d); }), // Penny: arf! (or arf arf!)
     go: () => [523, 659, 784].forEach((f, i) => tone(f, 0, 0.1, "square", 0.045, i * 0.08)),
     sky: () => [784, 988, 1175, 1568].forEach((f, i) => tone(f, 0, 0.16, "triangle", 0.04, i * 0.1)),
     end: () => [392, 370, 349, 294].forEach((f, i) => tone(f, i === 3 ? 200 : 0, i === 3 ? 0.5 : 0.18, "triangle", 0.08, i * 0.2)),
@@ -326,7 +340,7 @@
   let best = parseInt(store.get(BEST_KEY), 10) || 0, newBest = false, quip = "";
   let stats = { smashed: 0, puffs: 0, best: 0, hearts: 0 };
   let shakeT = 0, flashT = 0, heartT = 0, genX = 0, lastY = 170;
-  let penny = null, nextPenny = 5000;   // Penny comes to cheer every 5,000 points
+  let penny = null;   // Penny comes to cheer at every 1,000 m
   const snow = { y: 170, vy: 0, on: true, flaps: 1, dash: 0, cool: 0, hold: 0, run: 0, safe: 0 };
   const plats = [], things = [], trail = [], bits = [], popups = [];
   const keys = { jump: 0, dash: 0 };
@@ -349,11 +363,11 @@
     const kind = Math.random() < 0.25 + hard() * 0.25 ? "rainbow" : "cloud";
     plats.push({ x, y, w, kind, h: kind === "rainbow" ? 20 : 26 });
     // Things on (and above) it
-    // Crystals stay clear of where Snow lands, and far enough apart for the dash to come back
+    // Marshmallows stay clear of where Snow lands, and far enough apart for the dash to come back
     if (w > 150 && Math.random() < 0.35 + hard() * 0.45) {
       const c1 = x + rand(100, Math.min(w - 40, 170));
-      things.push({ kind: "crystal", x: c1, y: y - 13, t: rand(0, 1000) });
-      if (c1 + 220 < x + w - 40 && hard() > 0.25 && Math.random() < 0.6) things.push({ kind: "crystal", x: c1 + rand(Math.max(220, speed * 0.75), Math.max(230, x + w - 40 - c1)), y: y - 13 - (Math.random() < 0.5 ? 0 : 34), t: rand(0, 1000) });
+      things.push({ kind: "mallow", x: c1, y: y - 13, t: rand(0, 1000), v: Math.random() < 0.5 ? 1 : 0 });
+      if (c1 + 220 < x + w - 40 && hard() > 0.25 && Math.random() < 0.6) things.push({ kind: "mallow", x: c1 + rand(Math.max(220, speed * 0.75), Math.max(230, x + w - 40 - c1)), y: y - 13 - (Math.random() < 0.5 ? 0 : 34), t: rand(0, 1000), v: Math.random() < 0.5 ? 1 : 0 });
     }
     if (Math.random() < 0.55) {
       const n = 7, T = (2 * JUMP) / GRAV;
@@ -384,7 +398,7 @@
       clearThings(ux, ux + uw, uy, uy + 18);
       plats.push({ x: ux, y: uy, w: uw, kind: "high", h: 18 });
       if (Math.random() < 0.6) { const n = Math.floor(uw / 24); for (let i = 0; i < n; i++) things.push({ kind: "puff", x: ux + 12 + i * 22, y: uy - 18, t: i * 90 }); }
-      if (uw > 200 && Math.random() < 0.4 + hard() * 0.3) { clearThings(ux + uw * 0.6 - 30, ux + uw * 0.6 + 30, uy - 40, uy); things.push({ kind: "crystal", x: ux + uw * 0.6, y: uy - 13, t: rand(0, 1000) }); }
+      if (uw > 200 && Math.random() < 0.4 + hard() * 0.3) { clearThings(ux + uw * 0.6 - 30, ux + uw * 0.6 + 30, uy - 40, uy); things.push({ kind: "mallow", x: ux + uw * 0.6, y: uy - 13, t: rand(0, 1000), v: Math.random() < 0.5 ? 1 : 0 }); }
     } else if (dist > 250 && r < 0.55 + hard() * 0.25) {
       const hw = rand(60, Math.min(160, room)), hx = start + rand(0, room - hw), bottom = y - rand(34, 42);
       clearThings(hx, hx + hw, 0, bottom);
@@ -410,7 +424,7 @@
   }
   function startGame() {
     audio();
-    penny = null; nextPenny = 5000;
+    penny = null;
     score = 0; dist = 0; tries = TRIES; speed = 170; worldX = 0; chain = 0; chainT = 0; puffs = 0; puffT = 0; nextSky = 1000; newBest = false;
     stats = { smashed: 0, puffs: 0, best: 0, hearts: 0 };
     plats.length = things.length = trail.length = bits.length = popups.length = 0;
@@ -470,7 +484,13 @@
     worldX += v * s;
     dist += (v * s) / 10;
     score += (v * s) / 10;
-    if (dist > nextSky) { nextSky += 1000; SFX.sky(); popup(`${Math.round(nextSky - 1000)}m!`, W / 2, 70, "#fff6c2"); }
+    if (dist > nextSky) {
+      nextSky += 1000;
+      SFX.sky();
+      penny = { t: 0 };
+      SFX.arf(1);
+      popup(`${Math.round(nextSky - 1000)}m! PENNY SAYS HI!`, W / 2, 66, "#ffd6ec");
+    }
     ["dash", "cool", "safe", "hold", "chainT", "puffT"].forEach((k) => { if (k === "chainT" || k === "puffT") { if ((k === "chainT" ? chainT : puffT) > 0) { if (k === "chainT") chainT -= dt; else puffT -= dt; } } else if (snow[k] > 0) snow[k] -= dt; });
     if (chainT <= 0) chain = 0;
     if (puffT <= 0) puffs = 0;
@@ -506,8 +526,8 @@
     // Things
     for (let i = things.length - 1; i >= 0; i--) {
       const q = things[i], dx = q.x - wx, dy = q.y - (snow.y - 16);
-      if (q.kind === "crystal") {
-        if (Math.abs(dx) < 15 && Math.abs(dy) < 17) {
+      if (q.kind === "mallow") {
+        if (Math.abs(dx) < 13 && Math.abs(dy) < 17) {
           if (snow.dash > 0 || snow.safe > 0) {
             things.splice(i, 1);
             if (snow.safe > 0 && snow.dash <= 0) continue;
@@ -515,8 +535,8 @@
             const pts = 100 * chain;
             score += pts;
             SFX.smash(chain);
-            popup(chain > 1 ? `x${chain}! +${pts}` : `+${pts}`, q.x - worldX, q.y - 22, "#c9b8f2");
-            burst(q.x - worldX, q.y, 18, ["#c9b8f2", "#a98fe6", "#ffffff", "#ffd23f"], 0.16);
+            popup(chain > 1 ? `x${chain}! +${pts}` : `+${pts}`, q.x - worldX, q.y - 22, "#fff6c2");
+            burst(q.x - worldX, q.y, 22, ["#ffffff", "#ffffff", "#ff5a8a", "#ffa24a", "#ffd23f", "#5fd068", "#4fb8f0", "#9f7ae6"], 0.16); // sugar crystals and mini marshmallows
             // A burst keeps the dash going, and gives back the flap
             snow.dash = DASH_MS; snow.cool = DASH_MS + 120; snow.flaps = 1;
             if (!reduceMotion) shakeT = 90;
@@ -534,8 +554,8 @@
   function endGame() {
     score = Math.floor(score);
     if (score > best) { best = score; newBest = score > 0; store.set(BEST_KEY, String(best)); }
-    if (stats.best >= 5) quip = "Five crystals in one dash. Snow is unstoppable.";
-    else if (stats.smashed === 0) quip = "Not one crystal burst. Snow prefers hugs.";
+    if (stats.best >= 5) quip = "Five marshmallows in one dash. Snow is unstoppable.";
+    else if (stats.smashed === 0) quip = "Not one marshmallow burst. Snow prefers hugs.";
     else if (stats.puffs >= 80) quip = "That's a lot of wishes on dandelions.";
     else quip = pick(["Snow says: everyone gets a hug.", "Fluffy, fast, and fabulous.", "Back to the cloud for a nap.", "The clouds will be here tomorrow."]);
     SFX.end();
@@ -584,15 +604,10 @@
       music("title", true);
       document.getElementById("again").focus({ preventScroll: true });
     }
-    if (state === "play" && score >= nextPenny) {
-      penny = { t: 0, at: nextPenny };
-      nextPenny += 5000;
-      SFX.penny();
-      popup(`PENNY SAYS HI! ${(penny.at).toLocaleString("en-US")}!`, W / 2, 62, "#ff8cc6");
-    }
     if (penny && state !== "paused") {
       penny.t += dt;
       const p = pennyPos(), k0 = ((penny.t - dt) / PENNY_MS) * 3 % 1, k1 = (penny.t / PENNY_MS) * 3 % 1;
+      if (k1 < k0 && penny.t < PENNY_MS - 100) SFX.arf(Math.floor(penny.t / (PENNY_MS / 3)) >= 2 ? 2 : 1); // a bark every time she pops out of the clouds
       if (k1 < k0 || (k0 < 0.88 && k1 >= 0.88)) burst(p.x, H - 4, 10, ["#ffffff", "#e6def8", "#ffd6ec"], 0.1); // out of the clouds, back into them
       if (!reduceMotion && penny.t % 90 < dt && p.y < H) bits.push({ x: p.x - 16, y: p.y - 4, vx: -0.03, vy: -0.02, life: 0, max: 600, color: pick(["#ff8cc6", "#ffd6ec", "#ffffff"]), size: 2, g: 0 });
       if (penny.t > PENNY_MS) penny = null;
@@ -824,7 +839,7 @@
       const x = q.x - worldX;
       if (x < -20 || x > W + 20) return;
       const bob = reduceMotion ? 0 : Math.round(Math.sin(now / 260 + q.x / 30) * 2);
-      if (q.kind === "crystal") { const glow = !reduceMotion && Math.floor(now / 200 + q.t) % 2; ctx.fillStyle = "rgba(201, 184, 242, .3)"; ctx.beginPath(); ctx.arc(x, q.y + bob, 15, 0, Math.PI * 2); ctx.fill(); centered(IMG.crystal[glow ? 1 : 0], x, q.y + bob); }
+      if (q.kind === "mallow") centered(IMG.mallow[q.v || 0][!reduceMotion && Math.floor(now / 200 + q.t) % 2 ? 1 : 0], x, q.y + bob);
       else if (q.kind === "puff") centered(IMG.puff[reduceMotion ? 0 : Math.floor(now / 300 + q.t) % 2], x, q.y + bob);
       else { centered(IMG.heart, x, q.y + bob); sparkles(x, q.y + bob, 12, now, "#ffd6e6"); }
     });
@@ -874,12 +889,12 @@
     text("Run, puff and burst through the stars!", W / 2, 76, { size: 6, color: "#d4377f", outline: false });
     const rows = [
       [IMG.puff[0], "JUMP, THEN JUMP AGAIN TO FLAP", 1],
-      [IMG.crystal[0], "DASH TO BURST STAR CRYSTALS", 0.7],
-      [IMG.crystal[1], "EACH BURST KEEPS THE DASH GOING", 0.7],
+      [IMG.mallow[0][0], "DASH TO BURST CRYSTAL MARSHMALLOWS", 0.7],
+      [IMG.mallow[1][1], "EACH BURST KEEPS THE DASH GOING", 0.7],
       [IMG.heart, "HEARTS GIVE BACK A TRY", 1],
     ];
     rows.forEach(([img, label, s], i) => { const y = 96 + i * 17; centered(img, 38, y, s); text(label, 54, y, { size: 6, align: "left", color: INK, outline: false }); });
-    text("No dash? Don't touch a crystal!", 140, 168, { size: 5, color: "#7d5ad4", outline: false });
+    text("No dash? Don't touch a marshmallow!", 140, 168, { size: 5, color: "#7d5ad4", outline: false });
     if (best) text(`BEST ${best}`, 296, 40, { size: 5, align: "right", color: "#7d5ad4", outline: false });
     const b = reduceMotion ? 0 : Math.floor(now / 160) % 2;
     ctx.drawImage(SNOW[b ? "calmup" : "calmout"], 244, 136, 48, 42.7);
@@ -891,7 +906,7 @@
     if (newBest) { if (reduceMotion || Math.floor(now / 300) % 2 === 0) text("NEW BEST!", W / 2, 99, { size: 7, color: "#ff5a3c", outline: false }); }
     else text(`BEST ${best}`, W / 2, 99, { size: 7, color: "#7d5ad4", outline: false });
     text(`RAN ${Math.floor(dist)}m   PUFFS ${stats.puffs}`, W / 2, 117, { size: 7, color: INK, outline: false });
-    text(`CRYSTALS ${stats.smashed}   BEST BURST x${Math.max(1, stats.best)}`, W / 2, 130, { size: 7, color: INK, outline: false });
+    text(`MALLOWS ${stats.smashed}   BEST BURST x${Math.max(1, stats.best)}`, W / 2, 130, { size: 7, color: INK, outline: false });
     text(quip, W / 2, 146, { size: 5, color: "#7d5ad4", outline: false });
     text(`RANK: ${rankFor(score).toUpperCase()}`, W / 2, 161, { size: 7, color: "#ff5a3c", outline: false });
     ctx.drawImage(SNOW.calmrest, 40, 168, 48, 42.7);

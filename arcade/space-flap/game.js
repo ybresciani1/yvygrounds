@@ -94,7 +94,7 @@
     }
   }
   /* ---------- Riot and Beyonce, side-on (facing right): mood (calm, hurt) x wing (rest, up, out) ---------- */
-  const WINGS = ["rest", "up", "out"];
+  const WINGS = ["rest", "up", "out", "back", "down"];  // back and down are for flying
   function bird(name, c) {
     const frames = {};
     ["calm", "hurt"].forEach((m) => WINGS.forEach((w) => {
@@ -122,6 +122,8 @@
         } else if (m === "hurt") { oval(54, 24, 3.4, 3.4, "#fff6dc"); r(53, 23, 2, 2, "#1d1018"); }    // ...so THAT'S where Riot's eyes are
         // Wing
         if (w === "up") { tri([[20, 40], [38, 40], [22, 10]], c.dark); tri([[22, 40], [36, 40], [24, 15]], c.mid); tri([[25, 40], [34, 40], [26, 22]], c.base); line(24, 34, 23, 18, 1, c.lace); line(28, 36, 25, 22, 1, c.lace); }
+        else if (w === "back") { tri([[26, 33], [42, 38], [0, 41]], c.dark); tri([[28, 34], [40, 38], [5, 40]], c.mid); oval(34, 36, 7, 3.6, c.base); line(34, 36, 10, 39, 1, c.lace); line(36, 38, 15, 40, 1, c.lace); }
+        else if (w === "down") { tri([[26, 35], [42, 38], [12, 60]], c.dark); tri([[28, 36], [40, 38], [15, 56]], c.mid); oval(34, 37, 7, 4, c.base); line(33, 38, 18, 54, 1, c.lace); line(37, 38, 24, 52, 1, c.lace); }
         else if (w === "out") { tri([[26, 34], [28, 46], [60, 40]], c.dark); tri([[27, 35], [29, 45], [57, 40]], c.mid); oval(32, 40, 7, 5, c.base); line(34, 38, 54, 39, 1, c.lace); line(34, 42, 52, 41, 1, c.lace); }
         else { oval(28, 39, 11, 7.6, c.dark); oval(29, 38, 10.4, 7, c.mid); oval(30, 37, 8, 5, c.base); [[22, 37], [26, 40], [31, 41], [27, 35], [33, 37]].forEach(([x, y]) => { r(x, y, 3, 1, c.lace); r(x + 1, y + 1, 3, 1, c.lace); }); }
       });
@@ -707,7 +709,7 @@
     ctx.globalAlpha = 1;
   }
   function drawHen(set, x, y, flip, now, hurt) {
-    const wing = reduceMotion ? "out" : ["up", "out", "rest", "out"][Math.floor(now / 90) % 4];
+    const wing = reduceMotion ? "back" : ["up", "back", "down", "back"][Math.floor(now / 90) % 4];
     const img = set[(hurt ? "hurt" : "calm") + wing], k = 2 / 3;
     ctx.save();
     ctx.translate(Math.round(x), Math.round(y));
@@ -797,7 +799,7 @@
     text(touch ? "Drag up and down to steer" : "Steer with UP and DOWN", W / 2, 166, { size: 5, color: "#7d5ad4", outline: false });
     if (best) text(`BEST ${best}`, 296, 40, { size: 5, align: "right", color: "#7d5ad4", outline: false });
     const b = reduceMotion ? 0 : Math.floor(now / 120) % 2;
-    ctx.drawImage(RIOT[b ? "calmup" : "calmout"], 246, 128 - b, 48, 42.7);
+    ctx.drawImage(RIOT[b ? "calmup" : "calmdown"], 246, 128 - b, 48, 42.7);
   }
   function drawOver(now) {
     panel(26, 34, 268, 198);
