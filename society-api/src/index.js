@@ -77,6 +77,8 @@ const GAMES = {
   "battle-bowl": { order: "high", min: 1, max: 500000 },
   "mealworm-mayhem": { order: "high", min: 1, max: 200000 },
   "riots-big-day": { order: "high", min: 1, max: 200000 },
+  "cloud-dash": { order: "high", min: 1, max: 500000 },
+  "space-flap": { order: "high", min: 1, max: 500000 },
 };
 const SCORES_PER_HOUR = 20;
 // 3-letter initials that aren't allowed on the board
