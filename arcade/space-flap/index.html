@@ -34,6 +34,7 @@
     }
     .pad-act { display: flex; flex-direction: column; gap: 1cqw; align-items: flex-end; }
     .pad button.dash { width: 22cqw; height: 14cqw; background: rgba(255, 210, 63, .55); font-size: 2.6cqw; }
+    .pad button.pluck { width: 16cqw; height: 12cqw; background: rgba(255, 122, 106, .5); font-size: 5cqw; }
     .pad button.is-down { background: #ff8cc6; transform: translateY(.4cqw); }
     .arcade-menu button[hidden] { display: none; }
     .mute, .pause, .arcade-menu button { touch-action: manipulation; }
@@ -56,7 +57,7 @@
 
   <div class="stage">
     <canvas id="game" width="960" height="720" tabindex="0"
-      aria-label="Riot's Space Flap. Riot the Buff Laced Polish hen flaps through outer space with a rainbow behind her. Steer up and down to eat mealworms, corn and passion fruit, and dodge the space rocks. A rainbow star lets her smash through rocks for a few seconds. Beyonce sometimes follows her; touching Beyonce costs a feather."></canvas>
+      aria-label="Riot's Space Flap. Riot the Buff Laced Polish hen flaps through outer space with a rainbow behind her. Steer up and down to eat mealworms, corn and passion fruit, and dodge the space rocks. The farther she flies, the more garden surprises show up: crumbling compost clods, rotten tomatoes to pluck, slippery sprinkler mist, squirrels, thistles, dust baths and flowerpot saucers. Beyonce sometimes follows her; touching Beyonce costs a feather."></canvas>
     <!-- Menus sit at the bottom of the title and results panels (positions match the canvas layout) -->
     <div class="arcade-menu" id="menu" style="top: 84%; bottom: auto;">
       <button type="button" id="start">🚀 Start!</button>
@@ -65,7 +66,7 @@
       <button type="button" id="again">🚀 Play again!</button>
     </div>
     <div class="pad" id="pad" hidden>
-      <span></span>
+      <button type="button" class="pluck" id="padPluck" aria-label="Pluck the next rotten tomato">🍅</button>
       <div class="pad-act">
         <button type="button" class="pour" id="padUp" aria-label="Fly up">▲</button>
         <button type="button" class="pour" id="padDown" aria-label="Fly down">▼</button>
@@ -75,9 +76,9 @@
     <button class="mute" id="mute" type="button" aria-pressed="false" aria-label="Mute sound">🔊</button>
   </div>
 
-  <p class="arcade-help">Riot is off to space! Steer with <kbd>↑</kbd> and <kbd>↓</kbd> (or <kbd>W</kbd> and <kbd>S</kbd>), or hold the mouse or your finger on the game and drag, and Riot follows. Mealworms and corn are snacks, and the more you eat in a row, the bigger the multiplier. Passion fruit is a big bonus. Space rocks cost a feather, and so does Beyonce, who followed Riot all the way up here. Grab a rainbow star and Riot smashes through rocks for a few seconds, and can even bounce Beyonce away. Hearts give a feather back. <kbd>P</kbd> pauses, <kbd>M</kbd> mutes.</p>
+  <p class="arcade-help">Riot is off to space! Steer with <kbd>↑</kbd> and <kbd>↓</kbd> (or <kbd>W</kbd> and <kbd>S</kbd>), or hold the mouse or your finger on the game and drag, and Riot follows. Mealworms and corn build a snack multiplier with no top, but every bump cuts it in half. The farther Riot flies, the wilder the garden gets: each new zone brings something new. Compost clods crumble apart, rotten tomatoes float toward Riot (press <kbd>X</kbd> or <kbd>Space</kbd>, click them, or tap them or the 🍅 button to pluck them), sprinkler mist is slippery, space squirrels zigzag in, thistles prick even a Rainbow Riot, and flowerpot saucers beam her up. Grab rainbow stars (smash everything), dandelion puffs (a shield), worm charms (snacks come to you) and golden pumpkins (x3), but skip the dust baths and sleepy chamomile. Beyonce followed Riot all the way up here, so avoid her. Hearts give a feather back. <kbd>P</kbd> pauses, <kbd>M</kbd> mutes.</p>
 
   <script src="../scores.js"></script>
-  <script src="game.js?v=2026-12-20b"></script>
+  <script src="game.js?v=2026-12-20c"></script>
 </body>
 </html>

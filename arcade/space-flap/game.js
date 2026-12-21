@@ -3,8 +3,12 @@
  * Riot (the Buff Laced Polish with the pom-pom over her eyes) flaps through
  * outer space with a rainbow behind her, past the garden planets. Steer up and
  * down, gobble mealworms, corn and passion fruit, and dodge the space rocks.
- * A rainbow star lets her smash through everything for a few seconds. And
- * yes, Beyonce followed her all the way up here.
+ * The farther she flies, the wilder the garden gets: every zone brings
+ * something new (crumbling compost clods, rotten tomatoes to pluck, slippery
+ * sprinkler mist, snack-stealing squirrels, prickly thistles, dust baths,
+ * flowerpot saucers), plus power-ups and power-downs. Snacks build a
+ * multiplier with no top; bumps cut it in half. And yes, Beyonce followed
+ * her all the way up here.
  *
  * Plain canvas, no libraries. Everything is drawn on a 320x240 "pixel" grid
  * and scaled up K times so it stays crisp.
@@ -26,6 +30,7 @@
   const pad = document.getElementById("pad");
   const padUp = document.getElementById("padUp");
   const padDown = document.getElementById("padDown");
+  const padPluck = document.getElementById("padPluck");
   const embedded = window.self !== window.top;
   if (embedded) document.body.classList.add("embedded");
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -163,8 +168,81 @@
       }
       [[0.3, 0.2, 0.22], [-0.25, 0.3, 0.16], [0.1, -0.35, 0.14]].forEach(([ox, oy, s]) => { oval(c + ox * R, c + oy * R, R * s + 0.6, R * s + 0.6, "#5d4f84"); oval(c + ox * R + 0.5, c + oy * R + 0.5, R * s, R * s, "#6b5d92"); });
     })),
+    // Compost clods: a big one that crumbles into small ones (with eggshell bits and a leaf)
+    clod: [6, 13].map((R, n) => pix(R * 2 + 4, R * 2 + 4, ({ g, r, oval }) => {
+      const c = R + 2;
+      for (let y = 0; y < R * 2 + 4; y++) for (let x = 0; x < R * 2 + 4; x++) {
+        const dx = x + 0.5 - c, dy = y + 0.5 - c, a = Math.atan2(dy, dx), rr = R * (0.9 + 0.06 * Math.sin(a * 3 + n * 2) + 0.04 * Math.sin(a * 7 + 1) + 0.025 * Math.sin(a * 13)), d = Math.hypot(dx, dy);
+        if (d < rr) { g.fillStyle = d > rr - 1.3 ? "#3a2414" : (x * 7 + y * 13) % 11 === 0 ? "#c9a070" : dx + dy < -R * 0.3 ? "#a8774a" : dx + dy > R * 0.5 ? "#5a3820" : "#7a5030"; g.fillRect(x, y, 1, 1); }
+      }
+      r(Math.round(c - R * 0.35), Math.round(c - R * 0.1), 2, 1, "#fff6e0"); r(Math.round(c + R * 0.3), Math.round(c + R * 0.25), 1, 2, "#f6e6c8");
+      if (n) { oval(c + R * 0.25, c - R * 0.62, 2.6, 1.3, "#3c8a3a"); oval(c + R * 0.25, c - R * 0.66, 2, 0.9, "#6cc04a"); }
+    })),
+    // A rotten tomato, swelling up (two frames)
+    tomato: [0, 1].map((n) => pix(18, 18, ({ oval, r, tri }) => {
+      const s = n ? 0.7 : 0;
+      oval(9, 10.5, 7.4 + s, 6.6 + s, "#6a1414"); oval(9, 10, 6.8 + s, 6 + s, "#c9352e"); oval(6.5, 8, 2.4, 1.8, "#ff7a6a"); r(5, 7, 1, 1, "#ffc4b8");
+      oval(11.5, 12.5, 2.2, 1.7, "#5a4a1a"); oval(11.5, 12.2, 1.4, 1, "#7a6a2a"); oval(6.5, 13.5, 1.4, 1, "#5a4a1a"); r(13, 8, 1, 1, "#5a4a1a");
+      tri([[9, 4.5], [4.5, 3], [8, 6]], "#3c6a2a"); tri([[9, 4.5], [13.5, 3], [10, 6]], "#3c6a2a"); tri([[9, 4.5], [9, 6.5], [6, 6.5]], "#4f8a3a"); r(8, 1, 2, 3, "#4f8a3a");
+    })),
+    // A space squirrel zooming left, tail streaming behind (two frames)
+    squirrel: [0, 1].map((n) => pix(28, 20, ({ oval, r, tri }) => {
+      oval(21, 8 - n, 5.6, 6.8, "#4a4058"); oval(21, 8 - n, 4.6, 5.8, "#8a809a"); oval(20, 6 - n, 2.4, 3, "#b4acc4");
+      oval(12, 12, 6.4, 4.6, "#4a4058"); oval(12, 11.6, 5.6, 3.9, "#8a809a"); oval(11, 13.6, 3.2, 1.8, "#efe6d6");
+      oval(6, 9, 4.4, 3.9, "#4a4058"); oval(6, 8.7, 3.7, 3.2, "#8a809a"); oval(4, 10, 1.8, 1.3, "#efe6d6");
+      tri([[6, 6.2], [7.5, 1.5], [9.2, 6]], "#4a4058"); tri([[6.8, 5.8], [7.6, 3], [8.5, 5.8]], "#d8a0b0");
+      r(4, 7, 2, 2, "#2b1a52"); r(4, 7, 1, 1, "#ffffff"); r(1, 9, 2, 1, "#2b1a52");
+      r(7 - n, 15, 4, 2, "#4a4058"); r(14 + n, 15, 4, 2, "#4a4058");
+      oval(3, 13.5, 1.9, 2.1, "#b07a3c"); r(1, 11, 4, 1, "#5a3a20"); r(3, 10, 1, 1, "#5a3a20");
+    })),
+    // A prickly thistle head (two frames, the spikes twinkle)
+    thistle: [0, 1].map((n) => pix(24, 24, ({ oval, line, r }) => {
+      for (let i = 0; i < 12; i++) { const a = (i * Math.PI) / 6 + n * (Math.PI / 12); line(12 + Math.cos(a) * 6, 13 + Math.sin(a) * 6, 12 + Math.cos(a) * 11, 13 + Math.sin(a) * 10.5, 1, i % 2 ? "#e6f0c8" : "#a8c878"); }
+      oval(12, 13.5, 7, 6.4, "#24522a"); oval(12, 13, 6.2, 5.6, "#4f9a4a");
+      [[9, 12], [13, 11], [11, 15], [15, 14], [8, 16], [14, 17]].forEach(([x, y]) => r(x, y, 1, 1, "#a8d88a"));
+      for (let i = -3; i <= 3; i++) line(12, 8.5, 12 + i * 1.5, 2 + Math.abs(i) * 0.7, 1, i % 2 ? "#b04ad0" : "#e08af8");
+      oval(12, 8, 4.2, 1.7, "#7a2a98");
+    })),
+    // Power-ups: a dandelion puff (a shield), a worm charm (a garden fork that calls the snacks), a golden pumpkin (x3)
+    puff: pix(20, 22, ({ oval, line, r }) => {
+      line(10, 21, 10, 13, 1, "#4fa64a");
+      for (let i = 0; i < 16; i++) { const a = (i * Math.PI) / 8; line(10, 9, 10 + Math.cos(a) * 6.5, 9 + Math.sin(a) * 6.5, 1, "#dfe6f4"); r(Math.round(10 + Math.cos(a) * 7.5), Math.round(9 + Math.sin(a) * 7.5), 1, 1, "#ffffff"); }
+      oval(10, 9, 2, 2, "#c8b070");
+    }),
+    charm: pix(16, 22, ({ r }) => {
+      [3, 6, 9, 12].forEach((x) => { r(x, 1, 1, 8, "#c8d0e0"); r(x, 1, 1, 1, "#ffffff"); });
+      r(3, 9, 10, 2, "#a0a8c0"); r(7, 11, 2, 2, "#a0a8c0");
+      r(6, 13, 4, 8, "#c9284e"); r(7, 13, 1, 8, "#ff5a8a"); r(6, 20, 4, 1, "#8a1a38");
+    }),
+    gold: pix(26, 20, ({ oval, r, line }) => {
+      oval(13, 12, 12, 7.4, "#a86a10");
+      oval(6, 12, 5, 6.4, "#f0a820"); oval(20, 12, 5, 6.4, "#f0a820");
+      oval(10.5, 12, 4.6, 7, "#ffc83a"); oval(15.5, 12, 4.6, 7, "#ffc83a"); oval(13, 12, 2.6, 7.2, "#ffe27c");
+      line(8.2, 7, 8.2, 17, 1, "#d08a18"); line(17.8, 7, 17.8, 17, 1, "#d08a18");
+      oval(10, 8.4, 2, 1.3, "#fff6c2"); r(5, 10, 1, 3, "#ffe27c");
+      r(12, 2, 3, 4, "#5a6a2a"); r(13, 1, 2, 1, "#5a6a2a"); oval(17.5, 4, 2.8, 1.3, "#6cc04a"); line(15, 3, 18, 2, 1, "#4fa64a");
+    }),
+    // Power-downs: a dust-bath cloud (can't see) and a chamomile flower (so sleepy)
+    dust: pix(24, 18, ({ oval, r }) => {
+      [[8, 11, 6, 5], [14, 9, 7, 6], [18, 12, 5, 4], [11, 6, 4, 3.5]].forEach(([x, y, a, b]) => oval(x, y, a, b, "#6a4a2a"));
+      [[8, 11, 5, 4], [14, 9, 6, 5], [18, 12, 4, 3], [11, 6, 3, 2.6]].forEach(([x, y, a, b]) => oval(x, y, a, b, "#a8804e"));
+      oval(12, 7, 3, 1.4, "#d0b080");
+      [[3, 15], [21, 4], [22, 16], [2, 6]].forEach(([x, y]) => r(x, y, 1, 1, "#a8804e"));
+    }),
+    snooze: pix(20, 20, ({ oval }) => {
+      for (let i = 0; i < 10; i++) { const a = (i * Math.PI) / 5; oval(10 + Math.cos(a) * 5.6, 10 + Math.sin(a) * 5.6, 2.7, 2.7, "#c8c0dc"); oval(10 + Math.cos(a) * 5.6, 10 + Math.sin(a) * 5.6, 2.1, 2.1, "#ffffff"); }
+      oval(10, 10, 3.7, 3.7, "#e0a020"); oval(10, 9.6, 3, 3, "#ffd23f");
+    }),
+    // A flying saucer made from a terracotta plant saucer, with a glass cloche and a sprout inside
+    saucer: pix(46, 24, ({ oval, r }) => {
+      oval(23, 10, 10, 8.5, "#6ab0d8"); oval(23, 10, 9, 7.5, "#d6f2ff"); r(18, 5, 2, 3, "#ffffff");
+      r(23, 8, 1, 8, "#4fa64a"); oval(20.5, 9, 2.6, 1.4, "#6cc04a"); oval(25.5, 7.5, 2.6, 1.4, "#6cc04a");
+      oval(23, 16, 22, 5.4, "#6a2a14"); oval(23, 15.5, 21, 4.6, "#c8643a"); oval(23, 14.4, 17, 2.4, "#e8946a");
+      [[7, 17], [15, 19], [22, 20], [29, 19], [37, 17]].forEach(([x, y]) => r(x, y, 2, 1, "#ffe27c"));
+    }),
   };
   const ROCK_R = [7, 10.5, 15];   // hit sizes (a little smaller than they look)
+  const CLOD_R = [4.5, 10.5];
 
   // Garden planets, far away
   const PLANETS = [
@@ -275,6 +353,21 @@
     go: () => [523, 659, 784].forEach((f, i) => tone(f, 0, 0.1, "square", 0.045, i * 0.08)),
     mile: () => [784, 988, 1175, 1568].forEach((f, i) => tone(f, 0, 0.16, "triangle", 0.04, i * 0.1)),
     end: () => [392, 370, 349, 294].forEach((f, i) => tone(f, i === 3 ? 200 : 0, i === 3 ? 0.5 : 0.18, "triangle", 0.08, i * 0.2)),
+    pluck: () => { tone(420, 1500, 0.08, "square", 0.05); hiss(0.05, 0.12, 3000, "bandpass", 0.02); cry(950, 1250, 0.06, 0.1, 0.2); },   // pop! bok
+    pluckMiss: () => tone(300, 220, 0.06, "square", 0.025),
+    splat: () => { hiss(0.28, 0.35, 650); tone(200, 60, 0.2, "sine", 0.3); squawk(0.12); },
+    poof: () => { hiss(0.35, 0.2, 2500, "highpass"); [880, 1320].forEach((f, i) => tone(f, 0, 0.08, "triangle", 0.05, i * 0.06)); },
+    puff: () => [784, 1047, 1319, 1568].forEach((f, i) => tone(f, 0, 0.1, "sine", 0.07, i * 0.05)),
+    charm: () => [523, 784, 659, 988, 784, 1175].forEach((f, i) => tone(f, 0, 0.07, "square", 0.03, i * 0.045)),
+    gold: () => { [1047, 1319, 1568, 2093].forEach((f, i) => tone(f, 0, 0.14, "triangle", 0.06, i * 0.07)); cry(800, 1150, 0.1, 0.3, 0.25); },
+    dust: () => { hiss(0.5, 0.22, 500); cry(600, 900, 0.08, 0.15, 0.2); cry(650, 950, 0.08, 0.28, 0.2); },   // happy dust-bath bok boks
+    snooze: () => { tone(500, 250, 0.5, "triangle", 0.07); tone(380, 190, 0.6, "triangle", 0.05, 0.3); },
+    beamWarn: () => tone(200, 260, 0.25, "square", 0.025),
+    beam: () => { tone(300, 900, 0.6, "sine", 0.08); tone(305, 910, 0.6, "triangle", 0.05); },
+    squirrel: () => [0, 0.07, 0.14].forEach((d) => tone(1800, 2400, 0.04, "square", 0.022, d)),
+    crumble: () => { hiss(0.2, 0.15, 600); tone(140, 70, 0.12, "sine", 0.15); },
+    wet: () => [0, 0.06, 0.12].forEach((d, i) => tone(1400 - i * 200, 700, 0.05, "sine", 0.05, d)),
+    zone: () => [784, 988, 1175, 1568].forEach((f, i) => tone(f, 0, 0.16, "triangle", 0.045, i * 0.1)),
   };
   function setMuted(on) {
     muted = on;
@@ -387,15 +480,32 @@
     [0, "Barnyard Hopper"], [1500, "Sky Chicken"], [4000, "Moon Pecker"], [8000, "Comet Clucker"],
     [14000, "Star Hen"], [22000, "Galaxy Pom-Pom"], [35000, "Queen of the Cosmos"],
   ];
+  // The farther Riot flies, the wilder the garden gets: each zone brings something new
+  const ZONES = [
+    { at: 0, name: "Seedling Sky", adds: "", neb: ["#7a3a8f", "#2a5fb0", "#c9284e"] },
+    { at: 300, name: "Compost Belt", adds: "clod", tip: "Compost clods crumble apart!", neb: ["#8a5a2a", "#5a3a8f", "#c9702e"] },
+    { at: 650, name: "Dandelion Drift", adds: "powers", tip: "Puffs pop to save you. Forks call the snacks!", neb: ["#b8a83a", "#5a7ad8", "#e0e0ff"] },
+    { at: 1000, name: "Tomato Patch", adds: "tomato", tip: "Press X (or click) to pluck rotten tomatoes!", tipTouch: "Tap rotten tomatoes to pluck them!", neb: ["#c9284e", "#7a3a8f", "#e8602e"] },
+    { at: 1400, name: "Sprinkler Nebula", adds: "mist", tip: "Wet mist is slippery! Golden pumpkins: x3!", neb: ["#2a8ad8", "#3fc8d8", "#5a5ad8"] },
+    { at: 1850, name: "Squirrel Moons", adds: "squirrel", tip: "Space squirrels zigzag in fast!", neb: ["#c98a3a", "#7a5a8f", "#e0b060"] },
+    { at: 2300, name: "Thistle Thicket", adds: "thistle", tip: "Thistles prick even a Rainbow Riot!", neb: ["#8a3aa8", "#3c8a3a", "#d878f0"] },
+    { at: 2800, name: "Dust Bath Drift", adds: "downs", tip: "Skip the dust and the sleepy chamomile!", neb: ["#a8804a", "#6a5a4a", "#d0b080"] },
+    { at: 3400, name: "Saucer Space", adds: "saucer", tip: "Flowerpot saucers beam you up!", neb: ["#2aa88a", "#4a3aa8", "#8ae0c0"] },
+    { at: 4200, name: "The Cosmic Garden", adds: "", tip: "Everything at once. Go, Riot, go!", neb: ["#ff5a8a", "#5cc8f2", "#7ed957"] },
+  ];
+  const STAR_MS = 5500, PUFF_MS = 12000, CHARM_MS = 8000, DUST_MS = 6000, SNOOZE_MS = 5000;
   let state = "title";          // title, ready, play, down, paused, over
   let pausedFrom = "play", pausedT = 0, stateT = 0;
-  let score = 0, dist = 0, tries = TRIES, speed = 130, worldX = 0, combo = 0, comboT = 0, nextSpawn = 0, nextMile = 1000;
-  let starT = 0, heartT = 0, shakeT = 0, beyT = 0;
+  let score = 0, dist = 0, tries = TRIES, speed = 130, worldX = 0, nextSpawn = 0;
+  let multV = 1, multP = 0, zone = 0, zoneT = 0, zoneAge = 1e9, forceNext = "";
+  let starT = 0, puffT = 0, charmT = 0, dustT = 0, snoozeT = 0, heartT = 0, shakeT = 0, beyT = 0;
   let best = parseInt(store.get(BEST_KEY), 10) || 0, newBest = false, quip = "";
-  let stats = { worms: 0, corn: 0, fruit: 0, smashed: 0, bestCombo: 0, beyBonks: 0, hits: 0 };
-  const riot = { y: 130, vy: 0, safe: 0, flapT: 0 };
-  const things = [], trail = [], bits = [], popups = [], planets = [], stars = [];
+  const newStats = () => ({ worms: 0, corn: 0, fruit: 0, smashed: 0, topMult: 1, beyBonks: 0, hits: 0, plucked: 0, golds: 0, beamed: 0 });
+  let stats = newStats();
+  const riot = { y: 130, vy: 0, dx: 0, safe: 0, flapT: 0 };
+  const things = [], trail = [], bits = [], popups = [], planets = [], stars = [], tossed = [];
   let bey = null;               // Beyonce, when she shows up
+  let saucer = null, abduct = null;
   const keys = { up: 0, down: 0 };
   let aimY = null;              // where a finger is pointing
 
@@ -410,58 +520,144 @@
   }
   const rankFor = (s) => RANKS.filter((r) => s >= r[0]).pop()[1];
   const hard = () => clamp(dist / 4000, 0, 1);
-  const mult = () => 1 + Math.min(4, Math.floor(combo / 6));
+  const mult = () => multV;
+  const multNeed = () => 6 + multV * 2;   // snacks to the next multiplier: a little more each time
+  const has = (k) => ZONES.some((z, i) => i <= zone && z.adds === k);
+  const zoneTip = (z) => (touch && z.tipTouch) || z.tip || "";
+  function snack(n, x, y) {
+    multP += n;
+    while (multP >= multNeed()) {
+      multP -= multNeed(); multV++;
+      stats.topMult = Math.max(stats.topMult, multV);
+      popup(`x${multV}!`, x, y - 16, "#ffe27c");
+    }
+  }
+  function loseMult() { multV = Math.max(1, Math.ceil(multV / 2)); multP = 0; }
 
   // Star field: three layers drifting at different speeds
   for (let i = 0; i < 90; i++) stars.push({ x: rand(0, W), y: rand(22, H), z: pick([0.08, 0.2, 0.45]), tw: rand(0, 6) });
 
   /* ---------- What's coming ---------- */
+  const SNACKS = { worm: 1, corn: 1, fruit: 1, gold: 1 };
+  const hazR = (q) => (q.kind === "rock" ? ROCK_R[q.s] : q.kind === "clod" ? CLOD_R[q.s] : q.kind === "thistle" ? 8 : q.kind === "tomato" ? 7 : q.kind === "squirrel" ? 9 : 0);
   function add(kind, x, y, extra) { things.push(Object.assign({ kind, x, y, t: rand(0, 1000) }, extra || {})); }
   function snackRow(x, n, y0, amp, kind) { for (let i = 0; i < n; i++) add(kind, x + i * 18, clamp(y0 + Math.sin(i * 0.55) * amp, TOP + 6, BOT - 6)); return n * 18; }
-  function spawn() {
-    const x = worldX + W + 30, h = hard(), r = Math.random();
-    let len;
-    if (r < 0.32 - h * 0.08) {
-      // A snack wave
-      len = snackRow(x, 7 + Math.floor(rand(0, 5)), rand(60, 200), rand(0, 40), Math.random() < 0.6 ? "worm" : "corn");
-    } else if (r < 0.62) {
-      // A wall of rocks with a gap (and a snack in the gap)
+  const PATTERNS = {
+    snacks: (x) => snackRow(x, 7 + Math.floor(rand(0, 5)), rand(60, 200), rand(0, 40), Math.random() < 0.6 ? "worm" : "corn"),
+    // A wall of rocks with a gap (and a snack in the gap)
+    wall: (x, h) => {
       const gap = rand(60, 200), half = lerp(42, 26, h);
       for (let y = TOP + 8; y < BOT; y += rand(24, 34)) if (Math.abs(y - gap) > half + 10) add("rock", x + rand(-8, 8), y, { s: Math.random() < 0.6 ? 1 : 0 });
       add(Math.random() < 0.2 ? "fruit" : "worm", x, gap);
-      len = 60;
-    } else if (r < 0.88) {
-      // A rock field with snacks in between
-      len = lerp(200, 320, h);
-      const n = Math.round(lerp(3, 9, h));
+      return 60;
+    },
+    // A rock field with snacks in between
+    field: (x, h) => {
+      const len = lerp(200, 320, h), n = Math.round(lerp(3, 9, h));
       for (let i = 0; i < n; i++) add("rock", x + rand(0, len), rand(TOP + 10, BOT - 10), { s: Math.random() < 0.25 + h * 0.2 ? 2 : Math.random() < 0.5 ? 1 : 0, vy: Math.random() < 0.3 + h * 0.3 ? rand(-25, 25) : 0 });
       for (let i = 0; i < 6; i++) add("corn", x + 20 + i * (len / 6), rand(TOP + 10, BOT - 10));
-    } else {
-      // A big rock with a passion fruit tucked behind it
+      return len;
+    },
+    // A big rock with a passion fruit tucked behind it
+    bigrock: (x) => {
       const y = rand(70, 190);
       add("rock", x, y, { s: 2 });
       add("fruit", x + 46, y + (Math.random() < 0.5 ? -1 : 1) * 30);
-      len = 80;
+      return 80;
+    },
+    // Big compost clods that crumble into three as they come close
+    clods: (x, h) => {
+      const n = Math.random() < 0.2 + h * 0.4 ? 3 : 2;
+      for (let i = 0; i < n; i++) add("clod", x + i * rand(95, 125), rand(TOP + 26, BOT - 26), { s: 1, at: rand(225, 275) });
+      snackRow(x + 40, 8, rand(70, 190), 30, "corn");
+      return n * 100;
+    },
+    // Rotten tomatoes drift toward Riot: pluck them before they splat
+    tomatoes: (x, h) => {
+      const n = 1 + Math.floor(rand(0, 1.5 + h * 1.5));
+      for (let i = 0; i < n; i++) add("tomato", x + i * rand(60, 90), rand(TOP + 20, BOT - 20));
+      snackRow(x + 20, 6, rand(70, 190), 20, "worm");
+      return 60 + n * 75;
+    },
+    // Sprinkler mist: slippery steering the whole way through
+    mist: (x, h) => {
+      const w = rand(240, 340);
+      add("mist", x, 0, { w });
+      snackRow(x + 30, Math.floor((w - 60) / 18), rand(80, 180), 50, Math.random() < 0.5 ? "worm" : "corn");
+      for (let i = 0; i < 2 + Math.round(h * 2); i++) add("rock", x + rand(40, w - 20), rand(TOP + 10, BOT - 10), { s: 0 });
+      return w;
+    },
+    // Space squirrels zigzag in faster than everything else
+    squirrels: (x, h) => {
+      const n = Math.random() < 0.3 + h * 0.4 ? 2 : 1;
+      for (let i = 0; i < n; i++) add("squirrel", x + i * 120, 130, { base: rand(60, 190), vx: -rand(55, 85) - h * 30, ph: rand(0, 6), amp: rand(18, 34) });
+      snackRow(x + 60, 6, rand(60, 200), 30, "corn");
+      return n * 120 + 60;
+    },
+    // Thistles bob up and down
+    thistles: (x, h) => {
+      const n = 2 + Math.round(rand(0, 1 + h * 2)), len = 220;
+      for (let i = 0; i < n; i++) add("thistle", x + rand(0, len), rand(TOP + 12, BOT - 12), { vy: rand(-30, 30) });
+      for (let i = 0; i < 5; i++) add("corn", x + 20 + i * 44, rand(TOP + 10, BOT - 10));
+      return len;
+    },
+    // A flowerpot saucer comes to visit (with a line of worms as bait)
+    saucer: (x) => {
+      saucer = { x: W + 40, y: riot.y, t: 0, last: -1, warn: false, beam: false };
+      SFX.beam();
+      return snackRow(x, 10, rand(80, 180), 40, "worm");
+    },
+  };
+  // Which patterns can show up by now, and how often
+  function pool() {
+    const h = hard(), p = [["snacks", 1 - h * 0.3], ["wall", 1], ["field", 0.9], ["bigrock", 0.35]];
+    if (has("clod")) p.push(["clods", 0.8]);
+    if (has("tomato")) p.push(["tomatoes", 0.75]);
+    if (has("mist")) p.push(["mist", 0.4]);
+    if (has("squirrel")) p.push(["squirrels", 0.55]);
+    if (has("thistle")) p.push(["thistles", 0.55]);
+    if (has("saucer") && !saucer) p.push(["saucer", 0.25]);
+    return p;
+  }
+  const FIRST = { clod: "clods", tomato: "tomatoes", mist: "mist", squirrel: "squirrels", thistle: "thistles", saucer: "saucer" };
+  const FIRST_ITEM = { powers: "puff", mist: "gold", downs: "dust" };
+  function spawn() {
+    const x = worldX + W + 30, h = hard(), fresh = forceNext;
+    forceNext = "";
+    let kind = FIRST[fresh];
+    if (!kind || (kind === "saucer" && saucer)) {
+      const p = pool();
+      let r = rand(0, p.reduce((a, e) => a + e[1], 0));
+      kind = (p.find((e) => (r -= e[1]) <= 0) || p[0])[0];
     }
-    // Remove snacks stuck inside rocks
+    const len = PATTERNS[kind](x, h);
+    // Remove snacks stuck inside rocks, clods and thistles
     for (let i = things.length - 1; i >= 0; i--) {
       const q = things[i];
-      if (q.kind === "rock" || q.x < x - 40) continue;
-      if (things.some((o) => o.kind === "rock" && Math.hypot(o.x - q.x, o.y - q.y) < ROCK_R[o.s] + 9)) things.splice(i, 1);
+      if (!SNACKS[q.kind] || q.x < x - 40) continue;
+      if (things.some((o) => (o.kind === "rock" || o.kind === "clod" || o.kind === "thistle") && Math.hypot(o.x - q.x, o.y - q.y) < hazR(o) + 9)) things.splice(i, 1);
     }
-    // Power-ups now and then
-    if (Math.random() < 0.07) add("star", x + len + 30, rand(70, 190));
-    else if (tries < TRIES && Math.random() < 0.05) add("heart", x + len + 30, rand(70, 190));
+    // Power-ups (and power-downs) now and then; a new zone shows off its new one first
+    const r = Math.random(), px = x + len + 30, py = rand(70, 190);
+    if (FIRST_ITEM[fresh]) add(FIRST_ITEM[fresh], px, py);
+    else if (r < 0.06) add("star", px, py);
+    else if (has("powers") && r < 0.11) add("puff", px, py);
+    else if (has("powers") && r < 0.16) add("charm", px, py);
+    else if (has("mist") && r < 0.185) add("gold", px, py);
+    else if (has("downs") && r < 0.25) add(Math.random() < 0.5 ? "dust" : "snooze", px, py);
+    else if (tries < TRIES && r < 0.29) add("heart", px, py);
     nextSpawn = worldX + len + lerp(170, 90, h) + rand(0, 60);
   }
 
   function startGame() {
     audio();
-    score = 0; dist = 0; tries = TRIES; speed = 130; worldX = 0; combo = 0; comboT = 0; nextMile = 1000; newBest = false;
-    starT = 0; heartT = 0; shakeT = 0; beyT = 30000; bey = null; aimY = null;
-    stats = { worms: 0, corn: 0, fruit: 0, smashed: 0, bestCombo: 0, beyBonks: 0, hits: 0 };
-    things.length = trail.length = bits.length = popups.length = planets.length = 0;
-    Object.assign(riot, { y: 130, vy: 0, safe: 0, flapT: 0 });
+    score = 0; dist = 0; tries = TRIES; speed = 130; worldX = 0; newBest = false;
+    multV = 1; multP = 0; zone = 0; zoneT = 0; zoneAge = 1e9; forceNext = "";
+    starT = 0; puffT = 0; charmT = 0; dustT = 0; snoozeT = 0; heartT = 0; shakeT = 0; beyT = 30000;
+    bey = null; saucer = null; abduct = null; aimY = null;
+    stats = newStats();
+    things.length = trail.length = bits.length = popups.length = planets.length = tossed.length = 0;
+    Object.assign(riot, { y: 130, vy: 0, dx: 0, safe: 0, flapT: 0 });
     nextSpawn = 260;
     planets.push({ n: 0, x: 250, y: 60, k: 0.05 });
     menu.hidden = true;
@@ -473,11 +669,19 @@
     song(true);
   }
 
-  function gotHit(why) {
-    if (riot.safe > 0 || starT > 0 || state !== "play") return;
+  // spiky: thistles prick even a Rainbow Riot. A dandelion puff takes the hit instead.
+  function gotHit(why, spiky) {
+    if (riot.safe > 0 || abduct || state !== "play") return;
+    if (starT > 0 && !spiky) return;
+    if (puffT > 0) {
+      puffT = 0; riot.safe = 1000; SFX.poof();
+      popup("POOF! SAVED!", RIOT_X + 30, riot.y - 24, "#ffffff");
+      burst(RIOT_X, riot.y, 22, ["#ffffff", "#dfe6f4", "#c8b070"], 0.16);
+      return;
+    }
     tries--;
     stats.hits++;
-    combo = 0;
+    loseMult();
     SFX.hit();
     if (!reduceMotion) shakeT = 300;
     burst(RIOT_X, riot.y, 22, ["#f9ead0", "#e2c596", "#fbeed6", "#c99a62"], 0.16);
@@ -486,22 +690,72 @@
     if (tries <= 0) { riot.vy = 60; setState("down"); }
   }
 
+  // Pluck a rotten tomato: the one under a tap or click, or (keys) the next one coming
+  function pluck(sx, sy) {
+    let got = null, gd = sx == null ? W + 10 : 24;
+    things.forEach((q) => {
+      if (q.kind !== "tomato") return;
+      const x = q.x - worldX;
+      if (x < RIOT_X - 10 || x > W + 4) return;
+      const d = sx == null ? x : Math.hypot(x - sx, q.y - sy);
+      if (d < gd) { gd = d; got = q; }
+    });
+    if (!got) { if (sx == null) SFX.pluckMiss(); return false; }
+    things.splice(things.indexOf(got), 1);
+    stats.plucked++;
+    const x = got.x - worldX, pts = 75 * mult();
+    score += pts;
+    SFX.pluck();
+    popup(`PLUCKED! +${pts}`, x, got.y - 16, "#ff9a8a");
+    burst(x, got.y, 10, ["#c9352e", "#ff7a6a", "#4f8a3a"], 0.1);
+    tossed.push({ x, y: got.y, vx: 0.09, vy: -0.22, rot: 0 });   // flung far away
+    return true;
+  }
+
+  const SMASH = { rock: 50, clod: 40, tomato: 60, squirrel: 150 };
+  const SMASH_COLS = {
+    rock: ["#7b6da2", "#a597c4", "#5d4f84", "#ffd23f"], clod: ["#7a5030", "#a8774a", "#fff6e0", "#ffd23f"],
+    tomato: ["#c9352e", "#ff7a6a", "#5a4a1a", "#ffd23f"], squirrel: ["#8a809a", "#b4acc4", "#ffd23f", "#ffffff"],
+    thistle: ["#4f9a4a", "#e08af8", "#a8c878"],
+  };
+  const OUCH = { rock: "BONK!", clod: "BONK!", tomato: "SPLAT!", squirrel: "SNACK THIEF!", thistle: "PRICKLY!" };
+
   function updatePlay(dt) {
     const s = dt / 1000;
     speed = Math.min(330, 130 + dist * 0.05) * (starT > 0 ? 1.5 : 1);
     worldX += speed * s;
     dist += (speed * s) / 10;
     score += (speed * s) / 10;
-    if (dist > nextMile) { nextMile += 1000; SFX.mile(); popup(`${Math.round(nextMile - 1000)} LIGHT-YARDS!`, W / 2, 70, "#fff6c2"); }
+    // A new zone
+    if (zone + 1 < ZONES.length && dist >= ZONES[zone + 1].at) { zone++; zoneT = 3400; zoneAge = 0; forceNext = ZONES[zone].adds; SFX.zone(); }
+    zoneAge += dt;
+    if (zoneT > 0) zoneT -= dt;
     if (riot.safe > 0) riot.safe -= dt;
-    if (comboT > 0 && (comboT -= dt) <= 0) combo = 0;
     if (starT > 0 && (starT -= dt) <= 0) SFX.starEnd();
-    // Steering: keys push, a finger pulls her toward it
-    const want = aimY != null ? clamp((aimY - riot.y) * 7, -230, 230) : (keys.down - keys.up) * 190;
-    riot.vy += (want - riot.vy) * Math.min(1, dt / 90);
-    riot.y = clamp(riot.y + riot.vy * s, TOP + 4, BOT - 4);
+    if (puffT > 0) puffT -= dt;
+    if (charmT > 0) charmT -= dt;
+    if (dustT > 0) dustT -= dt;
+    if (snoozeT > 0) snoozeT -= dt;
+    const wx = worldX + RIOT_X;
+    // Steering: keys push, a finger pulls her toward it. Sprinkler mist is slippery; chamomile makes her slow.
+    const wet = things.some((q) => q.kind === "mist" && wx > q.x && wx < q.x + q.w);
+    if (abduct) {
+      // In the saucer's beam: pulled along, then dropped back
+      abduct.t += dt;
+      const pull = abduct.t < 900 ? abduct.t / 900 : Math.max(0, 1 - (abduct.t - 900) / 500);
+      riot.dx = Math.round(pull * 70);
+      if (saucer && abduct.t < 900) riot.y += (saucer.y - riot.y) * Math.min(1, dt / 250);
+      riot.vy = 0;
+      if (abduct.t > 1400) { abduct = null; riot.dx = 0; riot.safe = 900; }
+    } else {
+      const slow = snoozeT > 0 ? 0.5 : 1;
+      const want = (aimY != null ? clamp((aimY - riot.y) * 7, -230, 230) : (keys.down - keys.up) * 190) * slow;
+      riot.vy += (want - riot.vy) * Math.min(1, dt / (wet ? 600 : snoozeT > 0 ? 260 : 90));
+      riot.y += riot.vy * s;
+      if (riot.y < TOP + 4 || riot.y > BOT - 4) { riot.y = clamp(riot.y, TOP + 4, BOT - 4); if (wet) riot.vy *= -0.4; }
+    }
     if ((riot.flapT -= dt) <= 0) { riot.flapT = riot.vy < -40 ? 160 : 300; SFX.flap(); }
-    trail.unshift({ wx: worldX + RIOT_X, y: riot.y });
+    trail.unshift({ wx: wx + riot.dx, y: riot.y });
     if (trail.length > 80) trail.pop();
     if (worldX > nextSpawn) spawn();
     // Planets drift by now and then
@@ -521,37 +775,92 @@
       }
       if (bey && (bey.x < -50 || bey.y < -40)) { bey = null; beyT = rand(lerp(40000, 25000, hard()), lerp(55000, 35000, hard())); }
     }
-    // Snacks, rocks and power-ups
-    const wx = worldX + RIOT_X;
+    // The flowerpot saucer: hovers at the right, follows Riot slowly, and now and then
+    // shoots a tractor beam across the sky (after a flicker that warns you)
+    if (saucer) {
+      saucer.t += dt;
+      const leaving = saucer.t > 9500, ph = saucer.t % 2400, cyc = Math.floor(saucer.t / 2400);
+      saucer.warn = !leaving && saucer.t > 1600 && ph < 700;
+      saucer.beam = !leaving && saucer.t > 1600 && ph >= 700 && ph < 1400;
+      saucer.x += ((leaving ? W + 80 : 262) - saucer.x) * Math.min(1, dt / 700);
+      if (!saucer.warn && !saucer.beam) saucer.y += clamp(riot.y - saucer.y, -1, 1) * Math.min(Math.abs(riot.y - saucer.y) * 3, 38) * s;
+      if (saucer.warn && saucer.last !== cyc) { saucer.last = cyc; SFX.beamWarn(); }
+      if (saucer.beam && !abduct && riot.safe <= 0 && starT <= 0 && Math.abs(riot.y - saucer.y) < 13) {
+        abduct = { t: 0 }; riot.safe = 1600; stats.beamed++; loseMult(); SFX.beam();
+        popup("BEAMED UP!", RIOT_X + 40, riot.y - 22, "#8ae0c0");
+      }
+      if (leaving && saucer.x > W + 60) saucer = null;
+    }
+    // Everything else
     for (let i = things.length - 1; i >= 0; i--) {
       const q = things[i];
-      if (q.vy) { q.y += q.vy * s; if (q.y < TOP + 8 || q.y > BOT - 8) q.vy = -q.vy; }
-      const dx = q.x - wx, dy = q.y - riot.y;
-      if (q.x < worldX - 40) { things.splice(i, 1); continue; }
-      if (q.kind === "rock") {
-        if (Math.hypot(dx, dy) < ROCK_R[q.s] + 8) {
-          if (starT > 0) {
-            things.splice(i, 1); stats.smashed++;
-            const pts = 50 * mult(); score += pts;
-            SFX.smash(); popup(`+${pts}`, q.x - worldX, q.y - 14, "#c9b8f2");
-            burst(q.x - worldX, q.y, 16, ["#7b6da2", "#a597c4", "#5d4f84", "#ffd23f"], 0.16);
-          } else if (riot.safe <= 0) { things.splice(i, 1); burst(q.x - worldX, q.y, 12, ["#7b6da2", "#a597c4"], 0.12); gotHit("BONK!"); if (state !== "play") return; }
-        }
-      } else if (Math.abs(dx) < 15 && Math.abs(dy) < 15) {
+      if (q.vy) { q.y += q.vy * s; if (q.y < TOP + 8 || q.y > BOT - 8) { q.vy = -q.vy; q.y = clamp(q.y, TOP + 8, BOT - 8); } }
+      if (q.vx) q.x += q.vx * s;
+      if ((q.kind === "mist" ? q.x + q.w : q.x) < worldX - 40) { things.splice(i, 1); continue; }
+      const sx = q.x - worldX;
+      if (q.kind === "mist") { if (!q.seen && q.x < wx) { q.seen = 1; popup("SLIPPERY!", RIOT_X + 30, riot.y - 22, "#9fd8f2"); SFX.wet(); } continue; }
+      if (q.kind === "clod" && q.s === 1 && sx < q.at) {
+        // A compost clod crumbles into three
         things.splice(i, 1);
-        const sx = q.x - worldX;
+        [-38, 0, 38].forEach((v) => add("clod", q.x, q.y, { s: 0, vy: v, vx: v ? 0 : -15 }));
+        burst(sx, q.y, 10, SMASH_COLS.clod, 0.1);
+        SFX.crumble();
+        continue;
+      }
+      if (q.kind === "tomato" && sx > RIOT_X + 16) q.y += clamp(riot.y - q.y, -1, 1) * Math.min(Math.abs(riot.y - q.y) * 2, 26 + hard() * 18) * s;
+      if (q.kind === "squirrel") {
+        q.t += dt;
+        q.y = clamp(q.base + Math.sin(q.ph + q.t / 260) * q.amp, TOP + 8, BOT - 8);
+        if (!q.seen && sx < W) { q.seen = 1; SFX.squirrel(); }
+      }
+      let dx = q.x - wx, dy = q.y - riot.y;
+      // The worm charm calls nearby snacks over
+      if (charmT > 0 && SNACKS[q.kind] && Math.hypot(dx, dy) < 90 && sx > RIOT_X - 20) { const k = Math.min(1, dt / 160); q.x -= dx * k; q.y -= dy * k; dx = q.x - wx; dy = q.y - riot.y; }
+      const hr = hazR(q);
+      if (hr) {
+        if (Math.hypot(dx, dy) < hr + 8 && !abduct) {
+          const spiky = q.kind === "thistle";
+          if (starT > 0 && !spiky) {
+            things.splice(i, 1); stats.smashed++;
+            const pts = SMASH[q.kind] * mult(); score += pts;
+            SFX.smash(); popup(`+${pts}`, sx, q.y - 14, "#c9b8f2");
+            burst(sx, q.y, 16, SMASH_COLS[q.kind], 0.16);
+          } else if (riot.safe <= 0) {
+            things.splice(i, 1);
+            burst(sx, q.y, 12, SMASH_COLS[q.kind], 0.12);
+            if (q.kind === "tomato") SFX.splat();
+            gotHit(OUCH[q.kind], spiky);
+            if (state !== "play") return;
+          }
+        }
+        continue;
+      }
+      if (Math.abs(dx) < 15 && Math.abs(dy) < 15) {
+        things.splice(i, 1);
         if (q.kind === "worm" || q.kind === "corn") {
-          combo++; comboT = 1600; stats.bestCombo = Math.max(stats.bestCombo, combo);
           stats[q.kind === "worm" ? "worms" : "corn"]++;
           const pts = (q.kind === "worm" ? 10 : 5) * mult(); score += pts;
-          SFX.munch(combo);
+          SFX.munch(multP + multV * 3);
           burst(sx, q.y, 4, q.kind === "worm" ? ["#e8b46a", "#b07a3c"] : ["#ffd23f", "#fff6c2"], 0.06);
-          if (combo % 6 === 0 && combo <= 24) popup(`x${mult()} SNACKS!`, sx, q.y - 16, "#ffe27c");
+          snack(1, sx, q.y);
         } else if (q.kind === "fruit") {
-          stats.fruit++; const pts = 200 * mult(); score += pts; combo += 3; comboT = 1600;
+          stats.fruit++; const pts = 200 * mult(); score += pts;
           SFX.fruit(); popup(`PASSION FRUIT! +${pts}`, sx, q.y - 18, "#e6a8ff"); burst(sx, q.y, 14, ["#7a3a8f", "#c99ad8", "#ffd23f"], 0.12);
+          snack(3, sx, q.y - 12);
+        } else if (q.kind === "gold") {
+          stats.golds++; multV += 3; stats.topMult = Math.max(stats.topMult, multV);
+          const pts = 100 * mult(); score += pts;
+          SFX.gold(); popup(`GOLDEN PUMPKIN! x${multV}`, sx, q.y - 18, "#ffe27c"); burst(sx, q.y, 18, ["#ffcf3f", "#ffe27c", "#fff6c2", "#6cc04a"], 0.14);
         } else if (q.kind === "star") {
-          starT = 5500; SFX.star(); popup("RAINBOW RIOT!", W / 2, 90, "#fff6c2"); burst(sx, q.y, 20, ["#ff8cc6", "#ffe27c", "#a8e384", "#9fd8f2"], 0.16);
+          starT = STAR_MS; SFX.star(); popup("RAINBOW RIOT!", W / 2, 90, "#fff6c2"); burst(sx, q.y, 20, ["#ff8cc6", "#ffe27c", "#a8e384", "#9fd8f2"], 0.16);
+        } else if (q.kind === "puff") {
+          puffT = PUFF_MS; SFX.puff(); popup("DANDELION SHIELD!", sx, q.y - 18, "#ffffff"); burst(sx, q.y, 12, ["#ffffff", "#dfe6f4"], 0.1);
+        } else if (q.kind === "charm") {
+          charmT = CHARM_MS; SFX.charm(); popup("WORM CHARM!", sx, q.y - 18, "#ff8cc6");
+        } else if (q.kind === "dust") {
+          dustT = DUST_MS; SFX.dust(); popup("DUST BATH! CAN'T SEE!", sx, q.y - 18, "#d0b080"); burst(sx, q.y, 18, ["#a8804e", "#6a4a2a", "#d0b080"], 0.14);
+        } else if (q.kind === "snooze") {
+          snoozeT = SNOOZE_MS; SFX.snooze(); popup("SO SLEEPY...", sx, q.y - 18, "#d8d0e8");
         } else {
           heartT = 900; SFX.heart();
           if (tries < TRIES) { tries++; popup("+1 FEATHER", sx, q.y - 16, "#ff8cc6"); } else { score += 250; popup("+250", sx, q.y - 16, "#ff8cc6"); }
@@ -564,7 +873,10 @@
     score = Math.floor(score);
     if (score > best) { best = score; newBest = score > 0; store.set(BEST_KEY, String(best)); }
     if (stats.beyBonks >= 2) quip = "Beyonce has been bounced. Twice. In space.";
-    else if (stats.bestCombo >= 40) quip = "That was one long, beautiful snack.";
+    else if (zone >= ZONES.length - 1) quip = "Riot found the Cosmic Garden!";
+    else if (stats.plucked >= 12) quip = "Not one rotten tomato got past Riot.";
+    else if (stats.beamed >= 2) quip = "The saucer folks just wanted to say hi.";
+    else if (stats.topMult >= 10) quip = "That was one long, beautiful snack.";
     else if (stats.fruit >= 5) quip = "Passion fruit tastes better in zero gravity.";
     else if (stats.worms + stats.corn < 10) quip = "Riot says: next time, more snacks.";
     else quip = pick(["Riot can't see a thing and she still did that.", "Back to the coop for a space nap.", "One small flap for a hen...", "The pom-pom is aerodynamic, actually."]);
@@ -621,6 +933,7 @@
     planets.forEach((p) => { p.x -= drift * p.k * s; });
     for (let i = planets.length - 1; i >= 0; i--) if (planets[i].x < -80) planets.splice(i, 1);
     if (heartT > 0) heartT -= dt;
+    if (state !== "paused") for (let i = tossed.length - 1; i >= 0; i--) { const p = tossed[i]; p.vy += 0.0008 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.rot += dt * 0.02; if (p.y > H + 20) tossed.splice(i, 1); }
     updateFx(dt);
   }
 
@@ -681,9 +994,11 @@
   const RAINBOW = ["#ff5a8a", "#ffa24a", "#ffe27c", "#7ed957", "#5cc8f2", "#9f7ae6"];
   function drawSpace(now) {
     ctx.fillStyle = "#140c33"; ctx.fillRect(0, 0, W, H);
-    // A soft nebula band
-    ctx.globalAlpha = 0.18;
-    [["#7a3a8f", 70, 60], ["#2a5fb0", 170, 46], ["#c9284e", 120, 30]].forEach(([c, y, rr]) => { ctx.fillStyle = c; ctx.beginPath(); ctx.ellipse(W / 2, y, W * 0.7, rr, -0.15, 0, Math.PI * 2); ctx.fill(); });
+    // A soft nebula band, tinted for each zone (fading from the last one)
+    const neb = (cols, a) => { ctx.globalAlpha = a; [[cols[0], 70, 60], [cols[1], 170, 46], [cols[2], 120, 30]].forEach(([c, y, rr]) => { ctx.fillStyle = c; ctx.beginPath(); ctx.ellipse(W / 2, y, W * 0.7, rr, -0.15, 0, Math.PI * 2); ctx.fill(); }); };
+    const k = state === "title" ? 1 : Math.min(1, zoneAge / 2500);
+    if (k < 1) neb(ZONES[Math.max(0, zone - 1)].neb, 0.18 * (1 - k));
+    neb(ZONES[state === "title" ? 0 : zone].neb, 0.18 * k);
     ctx.globalAlpha = 1;
     stars.forEach((st) => {
       const tw = reduceMotion ? 1 : 0.55 + 0.45 * Math.sin(now / 300 + st.tw);
@@ -696,9 +1011,24 @@
     planets.forEach((p) => { const img = PLANETS[p.n]; ctx.globalAlpha = 0.5; ctx.drawImage(img, Math.round(p.x - img.width / 2), Math.round(p.y - img.height / 2)); });
     ctx.globalAlpha = 1;
   }
+  // Sprinkler mist: a wet band with sprinkler heads along the top and drops falling through it
+  function drawMist(now) {
+    things.forEach((q) => {
+      if (q.kind !== "mist") return;
+      const x0 = Math.round(q.x - worldX), w = Math.round(q.w);
+      if (x0 > W || x0 + w < 0) return;
+      ctx.fillStyle = "rgba(95, 200, 240, .16)"; ctx.fillRect(x0, 22, w, H - 22);
+      ctx.fillStyle = "rgba(191, 230, 255, .35)"; ctx.fillRect(x0, 22, 2, H - 22); ctx.fillRect(x0 + w - 2, 22, 2, H - 22);
+      for (let i = 0; i < w / 8; i++) {
+        const dx = (i * 37) % w, sp = 50 + ((i * 13) % 40), y = 24 + ((reduceMotion ? 0 : now / 1000) * sp + i * 53) % (H - 26);
+        ctx.fillStyle = i % 3 ? "#9fd8f2" : "#ffffff"; ctx.fillRect(x0 + dx, Math.round(y), 1, 3);
+      }
+      for (let hx = x0 + 24; hx < x0 + w - 10; hx += 70) { ctx.fillStyle = "#6a7a90"; ctx.fillRect(hx - 3, 22, 7, 3); ctx.fillStyle = "#c8d0e0"; ctx.fillRect(hx - 1, 25, 3, 2); }
+    });
+  }
   function drawTrail(now) {
     if (trail.length < 2) return;
-    const bright = starT > 0, len = Math.min(trail.length, 34 + Math.min(40, combo * 2));
+    const bright = starT > 0, len = Math.min(trail.length, 34 + Math.min(40, (multV - 1) * 4));
     for (let i = 1; i < len; i++) {
       const a = trail[i], b = trail[i - 1], x0 = Math.round(a.wx - worldX) - 16, x1 = Math.round(b.wx - worldX) - 16;
       if (x1 < -4) break;
@@ -718,29 +1048,70 @@
     ctx.restore();
   }
   function drawRiot(now) {
-    if (riot.safe > 0 && state === "play" && !reduceMotion && Math.floor(now / 80) % 2) return;
-    const tilt = clamp(riot.vy / 900, -0.25, 0.25) + (state === "down" ? stateT / 400 : 0);
-    if (starT > 0) { ctx.fillStyle = `rgba(255, 246, 194, ${0.25 + (reduceMotion ? 0 : Math.sin(now / 60) * 0.1)})`; ctx.beginPath(); ctx.arc(RIOT_X, riot.y, 20, 0, Math.PI * 2); ctx.fill(); }
+    const rx = RIOT_X + riot.dx;
+    if (riot.safe > 0 && state === "play" && !abduct && !reduceMotion && Math.floor(now / 80) % 2) return;
+    const tilt = clamp(riot.vy / 900, -0.25, 0.25) + (state === "down" ? stateT / 400 : 0) + (abduct && !reduceMotion ? Math.sin(abduct.t / 60) * 0.3 : 0);
+    if (starT > 0) { ctx.fillStyle = `rgba(255, 246, 194, ${0.25 + (reduceMotion ? 0 : Math.sin(now / 60) * 0.1)})`; ctx.beginPath(); ctx.arc(rx, riot.y, 20, 0, Math.PI * 2); ctx.fill(); }
     ctx.save();
-    ctx.translate(RIOT_X, riot.y);
+    ctx.translate(rx, riot.y);
     ctx.rotate(tilt);
-    ctx.translate(-RIOT_X, -riot.y);
-    drawHen(RIOT, RIOT_X, riot.y, false, now, state === "down" || riot.safe > 1300);
+    ctx.translate(-rx, -riot.y);
+    drawHen(RIOT, rx, riot.y, false, snoozeT > 0 ? now / 2 : now, state === "down" || (riot.safe > 1300 && !abduct));
     ctx.restore();
-    if (starT > 0) sparkles(RIOT_X, riot.y, 22, now, RAINBOW[Math.floor(now / 100) % 6]);
+    if (starT > 0) sparkles(rx, riot.y, 22, now, RAINBOW[Math.floor(now / 100) % 6]);
+    // Dandelion shield: a ring of seeds around her (blinks when it's about to blow away)
+    if (puffT > 0 && (puffT > 2000 || reduceMotion || Math.floor(now / 120) % 2)) {
+      const spin = reduceMotion ? 0 : now / 900;
+      for (let i = 0; i < 14; i++) { const a = spin + (i * Math.PI) / 7, px = Math.round(rx + Math.cos(a) * 21), py = Math.round(riot.y + Math.sin(a) * 19); ctx.fillStyle = i % 2 ? "#ffffff" : "#dfe6f4"; ctx.fillRect(px, py, 2, 2); ctx.fillStyle = "#c8b070"; ctx.fillRect(Math.round(rx + Math.cos(a) * 18), Math.round(riot.y + Math.sin(a) * 16), 1, 1); }
+    }
+    if (charmT > 0) sparkles(rx, riot.y, 28, now * 1.6, "#ff8cc6");
+    if (snoozeT > 0) for (let i = 0; i < 3; i++) { const p = reduceMotion ? i / 3 : ((now / 900 + i / 3) % 1); ctx.globalAlpha = 1 - p; text("z", rx + 18 + p * 10, riot.y - 22 - p * 14, { size: 5 + i, color: "#e6dcff", outline: INK, ow: 2 }); }
+    ctx.globalAlpha = 1;
   }
   function drawThings(now) {
+    drawMist(now);
     things.forEach((q) => {
+      if (q.kind === "mist") return;
       const x = q.x - worldX;
       if (x < -30 || x > W + 30) return;
-      const bob = reduceMotion ? 0 : Math.round(Math.sin(now / 260 + q.t) * 2);
-      if (q.kind === "rock") centered(IMG.rock[q.s], x, q.y);
-      else if (q.kind === "worm") centered(IMG.worm[reduceMotion ? 0 : Math.floor(now / 200 + q.t) % 2], x, q.y + bob);
-      else if (q.kind === "corn") centered(IMG.corn, x, q.y + bob);
-      else if (q.kind === "fruit") { centered(IMG.fruit, x, q.y + bob); sparkles(x, q.y + bob, 12, now, "#e6a8ff"); }
-      else if (q.kind === "star") { ctx.fillStyle = "rgba(255, 246, 194, .25)"; ctx.beginPath(); ctx.arc(x, q.y + bob, 13, 0, Math.PI * 2); ctx.fill(); centered(IMG.star[reduceMotion ? 0 : Math.floor(now / 150) % 2], x, q.y + bob); }
-      else { centered(IMG.heart, x, q.y + bob); sparkles(x, q.y + bob, 12, now, "#ffd6e6"); }
+      const bob = reduceMotion ? 0 : Math.round(Math.sin(now / 260 + q.t) * 2), f2 = (ms) => (reduceMotion ? 0 : Math.floor(now / ms + q.t) % 2);
+      switch (q.kind) {
+        case "rock": centered(IMG.rock[q.s], x, q.y); break;
+        case "clod": centered(IMG.clod[q.s], x + (q.s && !reduceMotion && x < q.at + 40 ? Math.round(Math.sin(now / 30)) : 0), q.y); break;
+        case "thistle": centered(IMG.thistle[f2(220)], x, q.y); break;
+        case "squirrel": centered(IMG.squirrel[f2(110)], x, q.y); break;
+        case "tomato": {
+          const close = clamp(1 - (x - RIOT_X) / 200, 0, 1);
+          centered(IMG.tomato[reduceMotion ? 0 : Math.floor(now / (260 - close * 180)) % 2], x, q.y);
+          if (!reduceMotion) { ctx.fillStyle = "#9ac040"; for (let k = 0; k < 3; k++) { const p = (now / 700 + k / 3 + q.t) % 1; ctx.globalAlpha = 1 - p; ctx.fillRect(Math.round(x - 4 + k * 4 + Math.sin(p * 6 + k) * 1.5), Math.round(q.y - 9 - p * 9), 1, 2); } ctx.globalAlpha = 1; }
+          // A dashed ring that says "pluck me!"
+          if (x > RIOT_X - 4 && x < W) { ctx.strokeStyle = reduceMotion || Math.floor(now / 200) % 2 ? "#ffffff" : "#ffe27c"; ctx.lineWidth = 1; ctx.setLineDash([2, 2]); ctx.beginPath(); ctx.arc(Math.round(x) + 0.5, Math.round(q.y) + 0.5, 12, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]); }
+          break;
+        }
+        case "worm": centered(IMG.worm[f2(200)], x, q.y + bob); break;
+        case "corn": centered(IMG.corn, x, q.y + bob); break;
+        case "fruit": centered(IMG.fruit, x, q.y + bob); sparkles(x, q.y + bob, 12, now, "#e6a8ff"); break;
+        case "gold": centered(IMG.gold, x, q.y + bob); sparkles(x, q.y + bob, 13, now, "#ffe27c"); break;
+        case "star": ctx.fillStyle = "rgba(255, 246, 194, .25)"; ctx.beginPath(); ctx.arc(x, q.y + bob, 13, 0, Math.PI * 2); ctx.fill(); centered(IMG.star[reduceMotion ? 0 : Math.floor(now / 150) % 2], x, q.y + bob); break;
+        case "puff": centered(IMG.puff, x, q.y + bob); sparkles(x, q.y + bob, 13, now, "#ffffff"); break;
+        case "charm": centered(IMG.charm, x + (reduceMotion ? 0 : Math.round(Math.sin(now / 40))), q.y + bob); sparkles(x, q.y + bob, 13, now, "#ff8cc6"); break;
+        case "dust": centered(IMG.dust, x, q.y + bob); break;
+        case "snooze": centered(IMG.snooze, x, q.y + bob); break;
+        default: centered(IMG.heart, x, q.y + bob); sparkles(x, q.y + bob, 12, now, "#ffd6e6");
+      }
     });
+    tossed.forEach((p) => { ctx.save(); ctx.translate(Math.round(p.x), Math.round(p.y)); ctx.rotate(reduceMotion ? 0 : p.rot); ctx.drawImage(IMG.tomato[0], -9, -9); ctx.restore(); });
+  }
+  function drawSaucer(now) {
+    if (!saucer) return;
+    const x = Math.round(saucer.x), y = Math.round(saucer.y + (reduceMotion ? 0 : Math.sin(now / 300) * 2));
+    if (saucer.warn && (reduceMotion || Math.floor(now / 120) % 2)) { ctx.fillStyle = "rgba(138, 224, 192, .6)"; for (let bx = x - 26; bx > 0; bx -= 6) ctx.fillRect(bx, y + 3, 3, 1); }
+    if (saucer.beam) {
+      ctx.fillStyle = "rgba(138, 224, 192, .3)"; ctx.fillRect(0, y - 10, x - 20, 22);
+      ctx.fillStyle = "rgba(214, 255, 240, .55)";
+      for (let bx = x - 22 - (reduceMotion ? 0 : (now / 6) % 10); bx > 0; bx -= 10) ctx.fillRect(Math.round(bx), y - 10, 2, 22);
+    }
+    centered(IMG.saucer, x, y);
   }
   function drawBey(now) {
     if (!bey) return;
@@ -750,6 +1121,31 @@
     }
     drawHen(BEY, bey.x, bey.y, true, now + 45, bey.bonk > 0);
     if (bey.bonk > 0 && !reduceMotion) sparkles(bey.x, bey.y - 14, 10, now, "#ffd23f");
+  }
+  // A dust bath: Riot is happy, but she can only see a little circle around her
+  function drawDust(now) {
+    if (dustT <= 0) return;
+    const k = Math.min(1, (DUST_MS - dustT) / 300, dustT / 500);
+    ctx.save();
+    ctx.globalAlpha = 0.86 * k;
+    ctx.fillStyle = "#4a3420";
+    ctx.beginPath();
+    ctx.rect(0, 22, W, H - 22);
+    ctx.arc(RIOT_X + riot.dx + 14, riot.y, 50 + (reduceMotion ? 0 : Math.sin(now / 200) * 2), 0, Math.PI * 2);
+    ctx.fill("evenodd");
+    ctx.restore();
+    for (let i = 0; i < 30; i++) { const px = (i * 71 + (reduceMotion ? 0 : now / 20)) % W, py = 24 + ((i * 47) % (H - 26)); ctx.fillStyle = i % 2 ? "#a8804e" : "#6a4a2a"; ctx.globalAlpha = 0.6 * k; ctx.fillRect(Math.round(W - px), py, 2, 2); }
+    ctx.globalAlpha = 1;
+  }
+  function drawZone() {
+    if (zoneT <= 0 || zone === 0) return;
+    const z = ZONES[zone];
+    ctx.globalAlpha = Math.min(1, (3400 - zoneT) / 250, zoneT / 400);
+    ctx.fillStyle = "rgba(43, 26, 82, .85)"; ctx.fillRect(0, 34, W, 38);
+    ctx.fillStyle = "#ff8cc6"; ctx.fillRect(0, 34, W, 1); ctx.fillRect(0, 71, W, 1);
+    text(`ZONE ${zone + 1}: ${z.name.toUpperCase()}`, W / 2, 46, { size: 8, color: "#ffe27c" });
+    text(zoneTip(z), W / 2, 61, { size: 5, color: "#ffffff", outline: false });
+    ctx.globalAlpha = 1;
   }
 
   function drawFx() {
@@ -779,9 +1175,14 @@
     ctx.fillStyle = "#ff8cc6";
     ctx.fillRect(0, 20, W, 2);
     text(String(Math.floor(score)), 6, 10, { align: "left", size: 8, outline: false });
-    text(`${Math.floor(dist)} LY`, 124, 10, { size: 7, outline: false, color: "#bfe6ff" });
-    if (mult() > 1) text(`SNACKS x${mult()}`, 196, 10, { size: 6, outline: false, color: "#ffe27c" });
-    if (starT > 0) bar(232, 8, 30, 4, starT / 5500, RAINBOW[Math.floor(now / 100) % 6], "#4a3a72");
+    text(`${Math.floor(dist)} LY`, 110, 10, { size: 7, outline: false, color: "#bfe6ff" });
+    // The snack multiplier, and how close the next one is
+    text(`x${multV}`, 158, 9, { size: 7, outline: false, color: multV > 1 ? "#ffe27c" : "#a898d8" });
+    bar(146, 16, 24, 2, multP / multNeed(), "#ffe27c", "#4a3a72");
+    // What's working on Riot right now
+    [[starT, STAR_MS, IMG.star[0]], [puffT, PUFF_MS, IMG.puff], [charmT, CHARM_MS, IMG.charm], [dustT, DUST_MS, IMG.dust], [snoozeT, SNOOZE_MS, IMG.snooze]]
+      .filter((p) => p[0] > 0).slice(0, 4)
+      .forEach(([t, max, img], i) => { const x = 188 + i * 20; centered(img, x, 8, 0.5); bar(x - 7, 16, 14, 2, t / max, "#fff6c2", "#4a3a72"); });
     for (let i = 0; i < TRIES; i++) { const hot = heartT > 0 && !reduceMotion && Math.floor(now / 90) % 2; sprite(i < tries ? IMG.feather : IMG.plucked, 272 + i * 14, 4 + (hot ? -1 : 0), 1); }
   }
 
@@ -790,16 +1191,17 @@
     text("Riot's Space Flap", W / 2, 52, { font: "logo", size: 34, color: "#ffe27c", outline: INK, ow: 5 });
     text("Snack your way across the stars!", W / 2, 76, { size: 6, color: "#d4377f", outline: false });
     const rows = [
-      [IMG.worm[0], "MEALWORMS AND CORN: SNACKS!", 1.2],
-      [IMG.rock[0], "DODGE THE SPACE ROCKS", 1],
-      [IMG.star[0], "RAINBOW STAR: SMASH EVERYTHING", 0.9],
+      [IMG.worm[0], "SNACKS BUILD YOUR MULTIPLIER", 1.2],
+      [IMG.tomato[0], touch ? "TAP ROTTEN TOMATOES TO PLUCK!" : "X OR CLICK PLUCKS ROTTEN TOMATOES", 0.9],
+      [IMG.rock[0], "DODGE ROCKS (AND MUCH MORE)", 1],
       [BEY.calmrest, "BEYONCE FOLLOWED YOU. AVOID HER!", 0.28],
     ];
     rows.forEach(([img, label, s], i) => { const y = 96 + i * 17; centered(img, 36, y, s); text(label, 52, y, { size: 6, align: "left", color: INK, outline: false }); });
-    text(touch ? "Drag up and down to steer" : "Steer with UP and DOWN", W / 2, 166, { size: 5, color: "#7d5ad4", outline: false });
+    text("THE FARTHER YOU FLY, THE WILDER THE GARDEN!", W / 2, 164, { size: 5, color: "#d4377f", outline: false });
+    text(touch ? "Drag up and down to steer" : "Steer with UP and DOWN", W / 2, 175, { size: 5, color: "#7d5ad4", outline: false });
     if (best) text(`BEST ${best}`, 296, 40, { size: 5, align: "right", color: "#7d5ad4", outline: false });
     const b = reduceMotion ? 0 : Math.floor(now / 120) % 2;
-    ctx.drawImage(RIOT[b ? "calmup" : "calmdown"], 246, 128 - b, 48, 42.7);
+    ctx.drawImage(RIOT[b ? "calmup" : "calmdown"], 252, 118 - b, 48, 42.7);
   }
   function drawOver(now) {
     panel(26, 34, 268, 198);
@@ -807,10 +1209,11 @@
     text(`SCORE ${score}`, W / 2, 84, { size: 10, color: INK, outline: false });
     if (newBest) { if (reduceMotion || Math.floor(now / 300) % 2 === 0) text("NEW BEST!", W / 2, 99, { size: 7, color: "#ff5a3c", outline: false }); }
     else text(`BEST ${best}`, W / 2, 99, { size: 7, color: "#7d5ad4", outline: false });
-    text(`FLEW ${Math.floor(dist)} LY   SNACKS ${stats.worms + stats.corn}`, W / 2, 117, { size: 7, color: INK, outline: false });
-    text(`FRUIT ${stats.fruit}   ROCKS SMASHED ${stats.smashed}`, W / 2, 130, { size: 7, color: INK, outline: false });
-    text(quip, W / 2, 146, { size: 5, color: "#7d5ad4", outline: false });
-    text(`RANK: ${rankFor(score).toUpperCase()}`, W / 2, 161, { size: 7, color: "#ff5a3c", outline: false });
+    text(`FLEW ${Math.floor(dist)} LY   SNACKS ${stats.worms + stats.corn}`, W / 2, 113, { size: 7, color: INK, outline: false });
+    text(`PLUCKED ${stats.plucked}   TOP MULTIPLIER x${stats.topMult}`, W / 2, 125, { size: 6, color: INK, outline: false });
+    text(`MADE IT TO: ${ZONES[zone].name.toUpperCase()}`, W / 2, 138, { size: 6, color: "#2a8a5a", outline: false });
+    text(quip, W / 2, 151, { size: 5, color: "#7d5ad4", outline: false });
+    text(`RANK: ${rankFor(score).toUpperCase()}`, W / 2, 164, { size: 7, color: "#ff5a3c", outline: false });
     ctx.drawImage(RIOT.calmrest, 40, 168, 48, 42.7);
   }
 
@@ -821,21 +1224,24 @@
     drawSpace(now);
     if (state === "title") { drawTitle(now); return; }
     drawThings(now);
+    drawSaucer(now);
     drawTrail(now);
     drawRiot(now);
     drawBey(now);
+    drawDust(now);
     drawFx();
     drawHud(now);
     if (state === "ready") text(stateT < 1000 ? "Ready?" : "FLAP!", W / 2, 84, { font: "logo", size: 44, color: "#ffd23f", outline: INK, ow: 6 });
     else if (state === "paused") drawPaused();
     else if (state === "over") drawOver(now);
+    else drawZone();
   }
 
   /* ---------- Input ---------- */
   function releaseAll() {
     keys.up = keys.down = 0;
     aimY = null;
-    [padUp, padDown].forEach((b) => b.classList.remove("is-down"));
+    [padUp, padDown, padPluck].forEach((b) => b.classList.remove("is-down"));
   }
   function pause() {
     if (!playing()) return;
@@ -863,12 +1269,14 @@
 
   // Touch or mouse: hold and drag, and Riot flies toward your finger
   const toY = (e) => { const r = canvas.getBoundingClientRect(); return ((e.clientY - r.top) / r.height) * H; };
+  const toX = (e) => { const r = canvas.getBoundingClientRect(); return ((e.clientX - r.left) / r.width) * W; };
   let dragId = null;
   canvas.addEventListener("pointerdown", (e) => {
     e.preventDefault();
     canvas.focus({ preventScroll: true });
     if (e.pointerType === "touch" && !touch) { touch = true; if (playing()) pad.hidden = false; }
     if (!playing()) { primary(); return; }
+    if (state === "play" && pluck(toX(e), toY(e))) return;   // tapped a rotten tomato
     dragId = e.pointerId;
     try { canvas.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
     aimY = toY(e);
@@ -879,6 +1287,8 @@
     el.addEventListener("pointerdown", (e) => { e.preventDefault(); try { el.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ } el.classList.add("is-down"); keys[k] = 1; aimY = null; });
     ["pointerup", "pointercancel"].forEach((t) => el.addEventListener(t, () => { el.classList.remove("is-down"); keys[k] = 0; }));
   });
+  padPluck.addEventListener("pointerdown", (e) => { e.preventDefault(); padPluck.classList.add("is-down"); if (state === "play") pluck(); });
+  ["pointerup", "pointercancel", "pointerleave"].forEach((t) => padPluck.addEventListener(t, () => padPluck.classList.remove("is-down")));
   pad.addEventListener("contextmenu", (e) => e.preventDefault());
 
   const MOVES = { arrowup: "up", w: "up", arrowdown: "down", s: "down" };
@@ -889,6 +1299,7 @@
     const key = e.key.toLowerCase();
     let handled = true;
     if (playing() && MOVES[key]) { keys[MOVES[key]] = 1; aimY = null; }
+    else if (state === "play" && (key === "x" || key === " " || key === "enter")) { if (!e.repeat) pluck(); }
     else if (key === " " || key === "enter") { if (!e.repeat) primary(); }
     else if (key === "m") setMuted(!muted);
     else if (key === "p") (state === "paused" ? resume() : pause());

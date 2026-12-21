@@ -541,7 +541,7 @@ window.YVY = {
     { title: "Snow's Cloud Dash", type: "silly", date: "2027-10-18", play: "arcade/cloud-dash/", icon: "snowdash",
       blurb: "Snow runs across the clouds with a rainbow behind her. Jump, flap and dash right through the crystal marshmallows, and see how far she can go." },
     { title: "Riot's Space Flap", type: "silly", date: "2027-11-18", play: "arcade/space-flap/", icon: "spaceriot",
-      blurb: "Riot flaps through outer space with a rainbow behind her. Gobble mealworms and passion fruit, dodge the space rocks, and watch out: Beyonce followed her up here." },
+      blurb: "Riot flaps through outer space with a rainbow behind her. Gobble mealworms, pluck rotten tomatoes and dodge space squirrels; the farther she flies, the wilder the garden gets. And watch out: Beyonce followed her up here." },
     { title: "??? Mystery Game ???", type: "mystery", date: "2026-10-18", url: "", thumb: "",
       blurb: "Something is sprouting... and it's a secret. Check back soon!" },
   ],
