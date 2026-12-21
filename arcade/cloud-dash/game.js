@@ -92,8 +92,8 @@
       if (a !== null) g.fillRect(a, y, b - a + 1, 1);
     }
   }
-  /* ---------- Snow (facing right): mood (calm, hurt) x wing (rest, up, out) ---------- */
-  const WINGS = ["rest", "up", "out"];
+  /* ---------- Snow (facing right): mood (calm, hurt) x wing (rest, up, out, back, down) ---------- */
+  const WINGS = ["rest", "up", "out", "back", "down"];
   const SNOW = (() => {
     const frames = {}, W2 = "#ffffff", F = "#ece6f7", S = "#d3c9e6";
     ["calm", "hurt"].forEach((m) => WINGS.forEach((w) => {
@@ -112,6 +112,8 @@
         tri([[58, 21], [58, 28], [66, 26]], "#7f7a92"); tri([[58, 21], [58, 25], [65, 25]], "#a8a2ba"); if (m === "hurt") { tri([[58, 27], [58, 31], [63, 31]], "#6c667e"); }
         oval(54, 30, 3, 2.4, "#8f6f9a");
         if (w === "up") { [[26, 30, 8], [24, 22, 7], [22, 15, 5]].forEach(([x, y, n]) => oval(x, y, n, n, S)); [[26, 30, 7], [24, 22, 6], [22, 15, 4]].forEach(([x, y, n]) => oval(x, y, n, n, W2)); }
+        else if (w === "back") { [[31, 40, 8], [22, 41, 7], [13, 42, 5.4]].forEach(([x, y, n]) => oval(x, y, n, n, S)); [[31, 39, 7], [22, 40, 6], [13, 41, 4.4]].forEach(([x, y, n]) => oval(x, y, n, n, W2)); }
+        else if (w === "down") { [[31, 42, 8], [25, 49, 7], [20, 55, 5.4]].forEach(([x, y, n]) => oval(x, y, n, n, S)); [[31, 41, 7], [25, 48, 6], [20, 54, 4.4]].forEach(([x, y, n]) => oval(x, y, n, n, W2)); }
         else if (w === "out") { [[34, 40, 8], [44, 40, 7], [53, 39, 5.4]].forEach(([x, y, n]) => oval(x, y, n, n, S)); [[34, 39, 7], [44, 39, 6], [53, 38, 4.4]].forEach(([x, y, n]) => oval(x, y, n, n, W2)); }
         else { oval(28, 40, 10, 7, S); oval(29, 38.6, 10, 6.6, W2); [[22, 42], [27, 44], [32, 44]].forEach(([x, y]) => line(x, y, x - 1, y + 2, 1, S)); }
       });
@@ -817,7 +819,7 @@
     // Fluffy feet
     const foot = (fx, lift) => { ctx.fillStyle = "#b7b1c9"; ctx.fillRect(fx - 1, y - 7 - lift, 3, 6); ctx.fillRect(fx - 3, y - 2 - lift, 7, 2); ctx.fillStyle = "#ffffff"; ctx.beginPath(); ctx.ellipse(fx, y - 7 - lift, 4, 3, 0, 0, Math.PI * 2); ctx.fill(); };
     if (snow.on) { foot(x - 6, step ? 3 : 0); foot(x + 2, step ? 0 : 3); } else { foot(x - 5, 4); foot(x + 1, 6); }
-    const wing = state === "poof" ? "up" : snow.dash > 0 ? "out" : !snow.on ? (snow.vy < 0 && !reduceMotion && Math.floor(now / 70) % 2 ? "up" : "out") : "rest";
+    const wing = state === "poof" ? "up" : snow.dash > 0 ? "back" : !snow.on ? (snow.vy < 0 && !reduceMotion ? ["up", "back", "down", "back"][Math.floor(now / 70) % 4] : "back") : "rest";
     const img = SNOW[(state === "poof" ? "hurt" : "calm") + wing], k = 2 / 3, bob = snow.on && step ? 1 : 0;
     ctx.save();
     ctx.translate(x, y - 3 - bob);
@@ -897,7 +899,7 @@
     text("No dash? Don't touch a marshmallow!", 140, 168, { size: 5, color: "#7d5ad4", outline: false });
     if (best) text(`BEST ${best}`, 296, 40, { size: 5, align: "right", color: "#7d5ad4", outline: false });
     const b = reduceMotion ? 0 : Math.floor(now / 160) % 2;
-    ctx.drawImage(SNOW[b ? "calmup" : "calmout"], 244, 136, 48, 42.7);
+    ctx.drawImage(SNOW[b ? "calmup" : "calmdown"], 244, 136, 48, 42.7);
   }
   function drawOver(now) {
     panel(26, 34, 268, 198);
