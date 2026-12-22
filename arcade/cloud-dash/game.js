@@ -1371,7 +1371,7 @@
     if (!window.YvyScores || total <= 0 || submitted) return;
     submitted = true;
     syncMenus();
-    const asked = YvyScores.show({ game: "cloud-dash", score: total, onPlayAgain: startGame, onClose: () => { syncMenus(); document.getElementById("again").focus({ preventScroll: true }); } });
+    const asked = YvyScores.show({ game: "cloud-dash", score: total, always: true, onPlayAgain: startGame, onClose: () => { syncMenus(); document.getElementById("again").focus({ preventScroll: true }); } });
     // If the high scores can't be reached, bring the button back and say so
     Promise.resolve(asked).then(() => { if (!scoresOpen() && state === "final") { submitted = false; offlineT = 3500; } });
   });

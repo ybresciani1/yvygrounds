@@ -3,7 +3,8 @@
  * After a round, a game calls:
  *   YvyScores.show({ game: "tomato-tussle", score: 1234, onPlayAgain, onClose })
  * The box appears over the game screen: if the score makes the top 10 it asks for
- * 3-letter initials, then shows the board. If the API can't be reached, nothing shows.
+ * 3-letter initials, then shows the board (pass always: true to ask for initials even
+ * when it doesn't). If the API can't be reached, nothing shows.
  * Games list their scoring in society-api/src/index.js → GAMES ("high" = most points
  * wins, "low" = fastest time in ms wins; then pass format to show it nicely).
  * While the box is open, games should ignore their own keys: check YvyScores.isOpen().
@@ -89,9 +90,9 @@ window.YvyScores = (function () {
     row.querySelector("button").focus({ preventScroll: true });
   }
 
-  function enter(opts) {
+  function enter(opts, top) {
     const fmt = opts.format || String;
-    const panel = frame(opts, "NEW HIGH SCORE!");
+    const panel = frame(opts, top === false ? "YOUR SCORE!" : "NEW HIGH SCORE!");
     panel.appendChild(el("p", "scores-big", fmt(opts.score)));
     const form = el("form", "scores-form");
     const label = el("label", "scores-label", "ENTER YOUR INITIALS");
@@ -145,7 +146,7 @@ window.YvyScores = (function () {
     const low = opts.better === "low";
     const last = scores[scores.length - 1];
     const makesIt = scores.length < 10 || (low ? opts.score < last.score : opts.score > last.score);
-    if (makesIt) enter(opts); else board(opts, scores, 0);
+    if (makesIt || opts.always) enter(opts, makesIt); else board(opts, scores, 0);
   }
 
   return { show, isOpen: () => Boolean(box) };
