@@ -31,6 +31,12 @@
   const padUp = document.getElementById("padUp");
   const padDown = document.getElementById("padDown");
   const padPluck = document.getElementById("padPluck");
+  const startBtn = document.getElementById("start");
+  const sideMenu = document.getElementById("sideMenu");
+  const achBtn = document.getElementById("achBtn");
+  const wardBtn = document.getElementById("wardBtn");
+  const overWard = document.getElementById("overWard");
+  const stage = canvas.parentElement;
   const embedded = window.self !== window.top;
   if (embedded) document.body.classList.add("embedded");
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -137,6 +143,197 @@
   }
   const RIOT = bird("riot", { base: "#f2dcb8", light: "#f9ead0", mid: "#e2c596", dark: "#c99a62", lace: "#cda16a", pom: "#fbeed6", pomD: "#e2c596", pomL: "#e8cfa4" });
   const BEY = bird("bey", { base: "#c98a3e", light: "#e0a552", mid: "#a8662a", dark: "#40281c", lace: "#40281c", pom: "#40281c", pomD: "#26150f", pomL: "#c9862e", eye: true });
+  /* ---------- Riot's wardrobe: outfits she earns with achievements ---------- */
+  const HEAD_UP = 16;   // room above her 72 x 64 sprite for hats and antennae
+  // Paint on Riot's own sprite grid (y can go up to -16 for hats)
+  function gear(paint) {
+    return pix(72, 64 + HEAD_UP, (p) => {
+      const g = p.g;
+      g.translate(0, HEAD_UP);
+      p.poly = (pts, color) => {
+        const xs = pts.map((q) => q[0]), ys = pts.map((q) => q[1]);
+        g.fillStyle = color;
+        for (let y = Math.floor(Math.min(...ys)); y <= Math.max(...ys); y++) for (let x = Math.floor(Math.min(...xs)); x <= Math.max(...xs); x++) {
+          let inside = false;
+          for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+            const [xi, yi] = pts[i], [xj, yj] = pts[j];
+            if ((yi > y + 0.5) !== (yj > y + 0.5) && x + 0.5 < ((xj - xi) * (y + 0.5 - yi)) / (yj - yi) + xi) inside = !inside;
+          }
+          if (inside) g.fillRect(x, y, 1, 1);
+        }
+      };
+      p.star = (cx, cy, R, color) => p.poly([...Array(10)].map((_, i) => { const a = -Math.PI / 2 + (i * Math.PI) / 5, rr = i % 2 ? R * 0.45 : R; return [cx + Math.cos(a) * rr, cy + Math.sin(a) * rr]; }), color);
+      p.dome = (cx, cy, rx, ry, color) => {
+        g.fillStyle = color;
+        for (let y = Math.floor(cy - ry); y <= cy; y++) for (let x = Math.floor(cx - rx); x <= cx + rx; x++) { const dx = (x + 0.5 - cx) / rx, dy = (y + 0.5 - cy) / ry; if (dx * dx + dy * dy <= 1) g.fillRect(x, y, 1, 1); }
+      };
+      paint(p);
+    });
+  }
+  const RB = ["#ff5a8a", "#ffa24a", "#ffe27c", "#7ed957", "#5cc8f2", "#9f7ae6"];
+  // Each piece sits on Riot's head, face (over the pom-pom, where her eyes are), neck or back.
+  // "under" is painted behind her, "over" in front.
+  const GEAR = {
+    starclip: { slot: "head", name: "Star Clip", over: ({ star, r }) => { star(58, 9, 7, "#c98a1a"); star(58, 9, 5.4, "#ffd23f"); r(56, 6, 2, 2, "#fff6c2"); } },
+    beanie: { slot: "head", name: "Tomato Beanie", over: ({ dome, oval, r, tri, line }) => {
+      dome(50, 6, 13.5, 11.5, "#9a1e26"); dome(50, 6, 12.5, 10.5, "#e0383e"); oval(44, -1, 3.4, 2, "#ff7a6a");
+      r(36, 4, 29, 4, "#b8262c"); r(36, 4, 29, 1, "#ff6a5a");
+      line(50, -4, 51, -9, 2, "#3f7a2a"); tri([[50, -5], [41, -8], [45, -2]], "#6cc04a"); tri([[51, -5], [60, -8], [56, -2]], "#6cc04a"); tri([[50, -5], [47, -11], [53, -10]], "#4f9a3a");
+    } },
+    flowers: { slot: "head", name: "Flower Crown", over: ({ oval, r }) => {
+      const F = [[38, 12, "#ff8cc6"], [42, 4, "#fff6c2"], [49, 0, "#c9b8f2"], [56, 1, "#ff8cc6"], [61, 8, "#9fd8f2"]];
+      F.forEach(([x, y], i) => { if (i) { const [px, py] = F[i - 1]; oval((x + px) / 2, (y + py) / 2 + 1, 2.6, 1.6, "#4f9a3a"); } });
+      F.forEach(([x, y, c]) => { [[-2.2, 0], [2.2, 0], [0, -2.2], [0, 2.2]].forEach(([dx, dy]) => oval(x + dx, y + dy, 2.2, 2.2, c)); oval(x, y, 1.6, 1.6, "#ffb627"); r(x - 1, y - 1, 1, 1, "#fff6c2"); });
+    } },
+    antennae: { slot: "head", name: "Alien Antennae", over: ({ line, oval, r }) => {
+      r(38, 4, 25, 3, "#2f7a2a"); r(38, 4, 25, 1, "#8ee04a");
+      line(44, 4, 39, -9, 1, "#2f7a2a"); line(56, 4, 61, -9, 1, "#2f7a2a");
+      [[39, -10], [61, -10]].forEach(([x, y]) => { oval(x, y, 3.6, 3.6, "#2f7a2a"); oval(x, y, 2.9, 2.9, "#8ee04a"); r(x - 2, y - 2, 2, 1, "#e8ffd0"); });
+    } },
+    helmet: { slot: "head", name: "Space Helmet", over: ({ g, oval, r }) => {
+      oval(52, 15, 19.5, 19.5, "rgba(190, 228, 255, .26)");
+      for (let a = 0; a < Math.PI * 2; a += 0.03) { g.fillStyle = "rgba(240, 250, 255, .9)"; g.fillRect(Math.round(52 + Math.cos(a) * 19), Math.round(15 + Math.sin(a) * 19), 1, 1); }
+      for (let a = 3.5; a < 4.7; a += 0.03) { g.fillStyle = "#ffffff"; g.fillRect(Math.round(52 + Math.cos(a) * 15), Math.round(15 + Math.sin(a) * 15), 2, 1); }
+      g.fillStyle = "rgba(255, 255, 255, .8)"; g.fillRect(62, 2, 2, 2);
+      oval(48, 35, 11, 3.6, "#8a94aa"); oval(48, 34.5, 10, 2.8, "#dfe6f2"); r(39, 34, 2, 2, "#ff5a8a"); r(55, 34, 2, 2, "#5cc8f2");
+    } },
+    crown: { slot: "head", name: "Golden Crown", over: ({ poly, r, oval }) => {
+      poly([[39, 5], [40, -7], [45, -1], [50, -10], [55, -1], [60, -7], [61, 5]], "#9a6a10");
+      poly([[40, 4], [41, -5], [45, 1], [50, -8], [55, 1], [59, -5], [60, 4]], "#ffd23f");
+      r(39, 1, 23, 4, "#e0a020"); r(39, 1, 23, 1, "#fff0a0");
+      oval(44.5, 3, 1.5, 1.5, "#e8352e"); oval(50.5, 3, 1.7, 1.7, "#5cc8f2"); oval(56.5, 3, 1.5, 1.5, "#7ed957");
+      [[40.5, -7], [50.5, -10], [60, -7]].forEach(([x, y]) => oval(x, y, 1.6, 1.6, "#fff6c2"));
+    } },
+    shades: { slot: "face", name: "Heart Shades", over: ({ oval, tri, line, r }) => {
+      const heart = (x, y, s, c) => { oval(x - s * 0.5, y - s * 0.35, s * 0.62, s * 0.62, c); oval(x + s * 0.5, y - s * 0.35, s * 0.62, s * 0.62, c); tri([[x - s * 1.1, y - 0.15 * s], [x + s * 1.1, y - 0.15 * s], [x, y + s * 1.05]], c); };
+      line(39, 20, 51, 21, 1, "#5a1a3a");
+      heart(55, 21, 4.6, "#5a1a3a"); heart(55, 21, 3.4, "#ff4f9a"); r(53, 19, 2, 1, "#ffd6ec");
+      line(59, 21, 61, 21, 1, "#5a1a3a"); heart(63.5, 21, 2.8, "#5a1a3a"); heart(63.5, 21, 1.8, "#ff4f9a");
+    } },
+    goggles: { slot: "face", name: "Star Goggles", over: ({ oval, line, r, star }) => {
+      line(37, 17, 50, 20, 3, "#6a3a1a"); line(37, 17, 50, 20, 1, "#a8703a");
+      oval(55, 21, 5.4, 5.4, "#9a6a10"); oval(55, 21, 4.2, 4.2, "#ffd23f"); oval(55, 21, 3.2, 3.2, "#5cc8f2"); star(55, 21, 2.4, "#e8f8ff");
+      oval(62.5, 21, 2.8, 3.4, "#9a6a10"); oval(62.5, 21, 1.8, 2.4, "#5cc8f2");
+    } },
+    corn: { slot: "neck", name: "Corn Necklace", over: ({ oval, line }) => {
+      const P = [[42, 31], [43.5, 34.5], [46, 37], [49, 38.5], [52.5, 38], [55.5, 36]];
+      P.forEach(([x, y], i) => { if (i) line(P[i - 1][0], P[i - 1][1], x, y, 1, "#7a4a1a"); });
+      P.forEach(([x, y]) => { oval(x, y, 2, 2.4, "#c98a1a"); oval(x, y - 0.4, 1.4, 1.7, "#ffd23f"); });
+    } },
+    scarf: { slot: "neck", name: "Rainbow Scarf", over: ({ line, r }) => {
+      RB.forEach((c, i) => line(44, 31 + i, 22, 25 + i, 1, c));      // a tail, blowing back over her shoulders
+      [22, 24, 26, 28, 30].forEach((y) => r(19, y, 3, 1, "#fff6c2"));
+      RB.forEach((c, i) => line(40, 28 + i, 56, 31 + i, 1, c));      // the wrap
+      RB.forEach((c, i) => line(46, 33 + i, 42, 41 + i, 1, c));      // the short end
+    } },
+    bowtie: { slot: "neck", name: "Bow Tie", over: ({ tri, oval, r }) => {
+      tri([[52, 38], [45, 33], [45, 43]], "#a0206a"); tri([[52, 38], [59, 33], [59, 43]], "#a0206a");
+      tri([[52, 38], [46, 34.5], [46, 41.5]], "#ff6ab8"); tri([[52, 38], [58, 34.5], [58, 41.5]], "#ff6ab8");
+      oval(52, 38, 2.4, 2.4, "#a0206a"); oval(52, 38, 1.6, 1.6, "#ff9ad0");
+      r(47, 36, 1, 1, "#ffd6ec"); r(56, 36, 1, 1, "#ffd6ec"); r(48, 40, 1, 1, "#ffd6ec"); r(56, 40, 1, 1, "#ffd6ec");
+    } },
+    cape: { slot: "back", name: "Star Cape",
+      under: ({ poly, star }) => {
+        poly([[48, 25], [36, 21], [12, 22], [0, 34], [0, 63], [22, 62], [40, 55]], "#2e1466");
+        poly([[46, 26], [36, 23], [13, 24], [2, 35], [2, 61], [21, 60], [38, 54]], "#6a3ab8");
+        star(8, 50, 3.4, "#ffe27c"); star(18, 57, 2.6, "#fff6c2"); star(5, 40, 2.4, "#fff6c2"); star(30, 56, 2.4, "#ffe27c");
+      },
+      over: ({ oval }) => { oval(46, 30, 2.6, 2.6, "#9a6a10"); oval(46, 30, 1.8, 1.8, "#ffd23f"); } },
+    jetpack: { slot: "back", name: "Jetpack", flame: true, over: ({ oval, r, line }) => {
+      oval(29, 15, 5.6, 3.6, "#5a6480"); r(23, 15, 12, 16, "#5a6480");
+      oval(29, 15, 4.6, 2.8, "#e4eaf4"); r(24, 15, 10, 15, "#e4eaf4"); r(24, 20, 10, 3, "#ff5a8a"); r(25, 15, 2, 14, "#ffffff");
+      r(19, 22, 5, 6, "#5a6480"); r(20, 23, 4, 4, "#aab4cc");
+      line(34, 18, 42, 30, 1, "#5a6480");   // a strap
+    } },
+  };
+  const SLOT_ORDER = ["back", "neck", "face", "head"];
+  Object.values(GEAR).forEach((G) => { if (G.under) G.underC = gear(G.under); if (G.over) G.overC = gear(G.over); });
+  // The achievements, and the outfit each one unlocks
+  const ACH = [
+    { id: "first", name: "First Flight", desc: "Finish your first flight", gear: "starclip", test: (t) => t.over },
+    { id: "snacks", name: "Snack Attack", desc: "Eat 50 mealworms and corn in one flight", gear: "corn", test: (t) => t.worms + t.corn >= 50 },
+    { id: "pluck", name: "Tomato Plucker", desc: "Pluck 10 rotten tomatoes in one flight", gear: "beanie", test: (t) => t.plucked >= 10 },
+    { id: "mult", name: "Snack Streak", desc: "Reach a x10 snack multiplier", gear: "shades", test: (t) => t.topMult >= 10 },
+    { id: "fruit", name: "Passion Picker", desc: "Eat 5 passion fruits in one flight", gear: "flowers", test: (t) => t.fruit >= 5 },
+    { id: "smash", name: "Rainbow Wrecker", desc: "Smash 12 things as Rainbow Riot in one flight", gear: "scarf", test: (t) => t.smashed >= 12 },
+    { id: "bey", name: "Bye, Beyonce!", desc: "Bounce Beyonce away as Rainbow Riot", gear: "cape", test: (t) => t.beyBonks >= 1 },
+    { id: "beam", name: "Close Encounter", desc: "Get beamed up by a flowerpot saucer", gear: "antennae", test: (t) => t.beamed >= 1 },
+    { id: "gold", name: "Golden Touch", desc: "Grab 3 golden pumpkins in one flight", gear: "jetpack", test: (t) => t.golds >= 3 },
+    { id: "clean", name: "Untouchable", desc: "Fly 1,000 LY without losing a feather", gear: "goggles", test: (t) => t.clean >= 1000 },
+    { id: "bow", name: "Big Score", desc: "Score 10,000 in one flight", gear: "bowtie", test: (t) => t.score >= 10000 },
+    { id: "far", name: "Deep Space", desc: "Fly 2,000 LY in one flight", gear: "helmet", test: (t) => t.dist >= 2000 },
+    { id: "cosmic", name: "Cosmic Gardener", desc: "Reach the Cosmic Garden", gear: "crown", test: (t) => t.zone >= ZONES.length - 1 },
+  ];
+  const BADGE_KEY = "yvy-spaceflap-badges", OUTFIT_KEY = "yvy-spaceflap-outfit", SEEN_KEY = "yvy-spaceflap-seen";
+  const readJSON = (k, d) => { try { const v = JSON.parse(store.get(k)); return v && typeof v === "object" ? v : d; } catch (e) { return d; } };
+  const SHOW_ALL = /[?&]outfits=all\b/.test(location.search);   // preview every outfit (nothing gets saved)
+  const badges = new Set(readJSON(BADGE_KEY, []));
+  const seen = new Set(readJSON(SEEN_KEY, []));
+  let outfit = readJSON(OUTFIT_KEY, {});
+  const unlocked = (id) => Boolean(GEAR[id]) && (SHOW_ALL || ACH.some((a) => a.gear === id && badges.has(a.id)));
+  const wearing = () => SLOT_ORDER.filter((sl) => GEAR[outfit[sl]] && GEAR[outfit[sl]].slot === sl && unlocked(outfit[sl])).map((sl) => outfit[sl]);
+  const hasNew = () => Object.keys(GEAR).some((id) => unlocked(id) && !seen.has(id));
+  // Riot dressed up: one picture per wing pose and outfit, made the first time it's needed
+  const dressed = new Map();
+  function shade(c) {
+    const o = document.createElement("canvas");
+    o.width = c.width; o.height = c.height;
+    const g = o.getContext("2d");
+    g.drawImage(c, 0, 0);
+    g.globalCompositeOperation = "source-in";
+    g.fillStyle = "#3c2c74"; g.fillRect(0, 0, o.width, o.height);
+    return o;
+  }
+  function outfitImg(key, ids, dark) {
+    const sig = key + "|" + ids.join(",") + (dark ? "|dark" : "");
+    let c = dressed.get(sig);
+    if (c) return c;
+    c = document.createElement("canvas");
+    c.width = 72; c.height = 64 + HEAD_UP;
+    const g = c.getContext("2d");
+    const lay = (id, side) => { const G = GEAR[id], L = G[side + "C"]; if (!L) return; if (dark && !G[side + "D"]) G[side + "D"] = shade(L); g.drawImage(dark ? G[side + "D"] : L, 0, 0); };
+    ids.forEach((id) => lay(id, "under"));
+    g.drawImage(RIOT[key], 0, HEAD_UP);
+    ids.forEach((id) => lay(id, "over"));
+    dressed.set(sig, c);
+    return c;
+  }
+  // The jetpack's flame, on Riot's sprite grid
+  function jetFlame(g, x, y, s, now) {
+    const f = reduceMotion ? 1 : Math.floor(now / 50) % 3, n = 6 + f * 2;
+    [[n, 5, "#ff5a8a"], [n - 2, 3, "#ffa24a"], [n - 4, 1, "#fff6c2"]].forEach(([len, h, c]) => { g.fillStyle = c; g.fillRect(x + (19 - len) * s, y + (25 - h / 2) * s, len * s, h * s); });
+  }
+  // Draw Riot (in her outfit) with the top left of her 72 x 64 sprite at x, y
+  function riotAt(key, x, y, s, now, g) {
+    g = g || ctx;
+    const ids = wearing();
+    if (!ids.length) { g.drawImage(RIOT[key], x, y, 72 * s, 64 * s); return; }
+    g.drawImage(outfitImg(key, ids), x, y - HEAD_UP * s, 72 * s, (64 + HEAD_UP) * s);
+    if (ids.some((id) => GEAR[id].flame)) jetFlame(g, x, y, s, now);
+  }
+  const CROP = { head: [28, 0, 44, 44], face: [38, 24, 32, 32], neck: [26, 34, 38, 38], back: [0, 12, 68, 68] };
+  function thumbFor(id, dark, slot) {
+    const [sx, sy, sw, sh] = CROP[id ? GEAR[id].slot : slot || "back"];
+    const c = document.createElement("canvas");
+    c.width = sw; c.height = sh;
+    c.getContext("2d").drawImage(outfitImg("calmrest", id ? [id] : [], dark), sx, sy, sw, sh, 0, 0, sw, sh);
+    return c;
+  }
+  const TROPHY = pix(14, 14, ({ r }) => {
+    r(1, 2, 3, 4, "#9a6a10"); r(10, 2, 3, 4, "#9a6a10"); r(2, 3, 1, 2, "#ffd23f"); r(11, 3, 1, 2, "#ffd23f");
+    r(3, 1, 8, 7, "#9a6a10"); r(4, 1, 6, 6, "#ffd23f"); r(5, 2, 1, 4, "#fff6c2"); r(5, 8, 4, 2, "#9a6a10"); r(6, 8, 2, 2, "#e0a020"); r(3, 10, 8, 3, "#9a6a10"); r(4, 10, 6, 2, "#ffd23f");
+  });
+  // Riot's rocket, nose to the right
+  const ROCKET = pix(70, 28, ({ r, oval, tri }) => {
+    tri([[13, 8], [24, 8], [5, 0]], "#5a2aa8"); tri([[13, 20], [24, 20], [5, 28]], "#5a2aa8");
+    tri([[14, 9], [22, 9], [8, 2]], "#9f7ae6"); tri([[14, 19], [22, 19], [8, 26]], "#9f7ae6");
+    r(3, 9, 8, 10, "#5a6480"); r(4, 10, 7, 8, "#aab4cc");
+    oval(34, 14, 26, 9, "#8a7ab8"); oval(34, 14, 25, 8, "#f6f2ff"); r(12, 9, 2, 10, "#8a7ab8");
+    tri([[52, 6], [52, 22], [69, 14]], "#c0123e"); tri([[52, 7.5], [52, 20.5], [66.5, 14]], "#ff5a8a"); r(54, 9, 6, 2, "#ffb8d0");
+    r(26, 6, 4, 16, "#ff8cc6"); r(31, 6, 2, 16, "#ffe27c");
+    oval(43, 14, 4.6, 4.6, "#8a7ab8"); oval(43, 14, 3.4, 3.4, "#5cc8f2"); r(41, 12, 2, 2, "#e8f8ff");
+    r(16, 8, 34, 1, "#ffffff");
+  });
   /* ---------- Snacks, rocks and power-ups ---------- */
   const IMG = {
     worm: [0, 1].map((n) => pix(14, 8, ({ oval, r }) => {
@@ -368,6 +565,10 @@
     crumble: () => { hiss(0.2, 0.15, 600); tone(140, 70, 0.12, "sine", 0.15); },
     wet: () => [0, 0.06, 0.12].forEach((d, i) => tone(1400 - i * 200, 700, 0.05, "sine", 0.05, d)),
     zone: () => [784, 988, 1175, 1568].forEach((f, i) => tone(f, 0, 0.16, "triangle", 0.045, i * 0.1)),
+    badge: () => { [784, 988, 1175, 1568, 2093].forEach((f, i) => tone(f, 0, 0.18, "triangle", 0.06, i * 0.08)); tone(2093, 0, 0.4, "sine", 0.04, 0.42); },
+    dress: () => { tone(880, 1320, 0.08, "triangle", 0.06); tone(1320, 0, 0.1, "sine", 0.05, 0.08); },
+    rumble: () => { hiss(1.5, 0.12, 260); tone(60, 90, 1.4, "sawtooth", 0.05); },
+    blast: () => { hiss(1.1, 0.3, 1800); tone(180, 1500, 0.8, "square", 0.045); cry(800, 1250, 0.1, 0.25, 0.25); cry(1100, 1500, 0.2, 0.35, 0.25); },   // whoosh! BAWK!
   };
   function setMuted(on) {
     muted = on;
@@ -494,13 +695,15 @@
     { at: 4200, name: "The Cosmic Garden", adds: "", tip: "Everything at once. Go, Riot, go!", neb: ["#ff5a8a", "#5cc8f2", "#7ed957"] },
   ];
   const STAR_MS = 5500, PUFF_MS = 12000, CHARM_MS = 8000, DUST_MS = 6000, SNOOZE_MS = 5000;
-  let state = "title";          // title, ready, play, down, paused, over
+  let state = "title";          // title, launch, ready, play, down, paused, over
+  let titleStep = 0, boomed = false, toasts = [], newGear = [], lastHitAt = 0;
+  const LAUNCH_MS = 2700;
   let pausedFrom = "play", pausedT = 0, stateT = 0;
   let score = 0, dist = 0, tries = TRIES, speed = 130, worldX = 0, nextSpawn = 0;
   let multV = 1, multP = 0, zone = 0, zoneT = 0, zoneAge = 1e9, forceNext = "";
   let starT = 0, puffT = 0, charmT = 0, dustT = 0, snoozeT = 0, heartT = 0, shakeT = 0, beyT = 0;
   let best = parseInt(store.get(BEST_KEY), 10) || 0, newBest = false, quip = "";
-  const newStats = () => ({ worms: 0, corn: 0, fruit: 0, smashed: 0, topMult: 1, beyBonks: 0, hits: 0, plucked: 0, golds: 0, beamed: 0 });
+  const newStats = () => ({ worms: 0, corn: 0, fruit: 0, smashed: 0, topMult: 1, beyBonks: 0, hits: 0, plucked: 0, golds: 0, beamed: 0, clean: 0 });
   let stats = newStats();
   const riot = { y: 130, vy: 0, dx: 0, safe: 0, flapT: 0 };
   const things = [], trail = [], bits = [], popups = [], planets = [], stars = [], tossed = [];
@@ -517,6 +720,28 @@
     pad.hidden = !(on && touch);
     pauseBtn.hidden = !on;
     if (!on) releaseAll();
+    syncMenus();
+  }
+  function syncMenus() {
+    const t = state === "title";
+    menu.hidden = !t;
+    sideMenu.hidden = !t || titleStep !== 0;
+    startBtn.textContent = titleStep ? "🚀 Blast off!" : "✨ Click to play! ✨";
+    achBtn.textContent = `🏆 Achievements ${ACH.filter((a) => badges.has(a.id)).length}/${ACH.length}`;
+    wardBtn.textContent = hasNew() ? "👗 Wardrobe ✨NEW" : "👗 Wardrobe";
+    overWard.textContent = hasNew() ? "👗 NEW outfit!" : "👗 Wardrobe";
+  }
+  // Achievements: checked as Riot flies, and once more when she lands
+  function checkAch(over) {
+    const t = Object.assign({}, stats, { dist, score, zone, over });
+    ACH.forEach((a) => {
+      if (badges.has(a.id) || !a.test(t)) return;
+      badges.add(a.id);
+      if (!SHOW_ALL) store.set(BADGE_KEY, JSON.stringify([...badges]));
+      newGear.push(a.gear);
+      toasts.push({ a, t: 0 });
+      SFX.badge();
+    });
   }
   const rankFor = (s) => RANKS.filter((r) => s >= r[0]).pop()[1];
   const hard = () => clamp(dist / 4000, 0, 1);
@@ -660,10 +885,12 @@
     Object.assign(riot, { y: 130, vy: 0, dx: 0, safe: 0, flapT: 0 });
     nextSpawn = 260;
     planets.push({ n: 0, x: 250, y: 60, k: 0.05 });
+    titleStep = 0; boomed = false; toasts = []; newGear = []; lastHitAt = 0;
     menu.hidden = true;
     overMenu.hidden = true;
     canvas.focus({ preventScroll: true });
-    setState("ready");
+    setState("launch");
+    SFX.rumble();
     heard = true;
     songStep = 0; songAt = 0;
     song(true);
@@ -681,6 +908,7 @@
     }
     tries--;
     stats.hits++;
+    lastHitAt = dist;
     loseMult();
     SFX.hit();
     if (!reduceMotion) shakeT = 300;
@@ -726,6 +954,7 @@
     worldX += speed * s;
     dist += (speed * s) / 10;
     score += (speed * s) / 10;
+    stats.clean = Math.max(stats.clean, dist - lastHitAt);
     // A new zone
     if (zone + 1 < ZONES.length && dist >= ZONES[zone + 1].at) { zone++; zoneT = 3400; zoneAge = 0; forceNext = ZONES[zone].adds; SFX.zone(); }
     zoneAge += dt;
@@ -871,6 +1100,7 @@
 
   function endGame() {
     score = Math.floor(score);
+    checkAch(true);
     if (score > best) { best = score; newBest = score > 0; store.set(BEST_KEY, String(best)); }
     if (stats.beyBonks >= 2) quip = "Beyonce has been bounced. Twice. In space.";
     else if (zone >= ZONES.length - 1) quip = "Riot found the Cosmic Garden!";
@@ -913,11 +1143,16 @@
     stateT += dt;
     songTick();
     const s = dt / 1000;
-    if (state === "ready") {
+    if (state === "launch") {
+      if (!boomed && stateT > LAUNCH_MS * 0.58) { boomed = true; SFX.blast(); }
+      if (stateT >= LAUNCH_MS) { setState("ready"); riot.dx = -120; }
+    } else if (state === "ready") {
+      // Riot flaps in from the left after the rocket zooms off
       worldX += 60 * s;
-      trail.unshift({ wx: worldX + RIOT_X, y: riot.y }); if (trail.length > 80) trail.pop();
+      riot.dx = Math.round(-120 * Math.pow(Math.max(0, 1 - stateT / 700), 2));
+      trail.unshift({ wx: worldX + RIOT_X + riot.dx, y: riot.y }); if (trail.length > 80) trail.pop();
       if (stateT > 1500) { setState("play"); SFX.go(); }
-    } else if (state === "play") updatePlay(dt);
+    } else if (state === "play") { updatePlay(dt); if (state === "play") checkAch(false); }
     else if (state === "down") {
       // Out of feathers: Riot tumbles gently down and away
       worldX += 60 * s; riot.vy += 120 * s; riot.y += riot.vy * s;
@@ -928,11 +1163,12 @@
       document.getElementById("again").focus({ preventScroll: true });
     }
     // Stars and planets drift even on the title screen
-    const drift = state === "title" || state === "over" ? 40 : state === "paused" ? 0 : speed;
+    const drift = state === "title" || state === "over" ? 40 : state === "paused" ? 0 : state === "launch" ? (stateT > LAUNCH_MS * 0.58 ? 900 : 60) : speed;
     stars.forEach((st) => { st.x -= drift * st.z * s; if (st.x < -2) { st.x = W + 2; st.y = rand(22, H); } });
     planets.forEach((p) => { p.x -= drift * p.k * s; });
     for (let i = planets.length - 1; i >= 0; i--) if (planets[i].x < -80) planets.splice(i, 1);
     if (heartT > 0) heartT -= dt;
+    if (toasts.length && (toasts[0].t += dt) > 2800) toasts.shift();
     if (state !== "paused") for (let i = tossed.length - 1; i >= 0; i--) { const p = tossed[i]; p.vy += 0.0008 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.rot += dt * 0.02; if (p.y > H + 20) tossed.splice(i, 1); }
     updateFx(dt);
   }
@@ -1040,11 +1276,12 @@
   }
   function drawHen(set, x, y, flip, now, hurt) {
     const wing = reduceMotion ? "back" : ["up", "back", "down", "back"][Math.floor(now / 90) % 4];
-    const img = set[(hurt ? "hurt" : "calm") + wing], k = 2 / 3;
+    const key = (hurt ? "hurt" : "calm") + wing, k = 2 / 3;
     ctx.save();
     ctx.translate(Math.round(x), Math.round(y));
     if (flip) ctx.scale(-1, 1);
-    ctx.drawImage(img, -38 * k, -38 * k, 72 * k, 64 * k);
+    if (set === RIOT) riotAt(key, -38 * k, -38 * k, k, now);
+    else ctx.drawImage(set[key], -38 * k, -38 * k, 72 * k, 64 * k);
     ctx.restore();
   }
   function drawRiot(now) {
@@ -1186,22 +1423,193 @@
     for (let i = 0; i < TRIES; i++) { const hot = heartT > 0 && !reduceMotion && Math.floor(now / 90) % 2; sprite(i < tries ? IMG.feather : IMG.plucked, 272 + i * 14, 4 + (hot ? -1 : 0), 1); }
   }
 
+  /* ---------- Title screen: Riot in front of a ringed planet, way out in space ---------- */
+  const PASTELS = [["#ffc4d4", "#ff7c9e"], ["#ffdcb4", "#ffa060"], ["#fff2b0", "#f2c440"], ["#c8f4c4", "#6cc878"], ["#c0f2ee", "#52c4c0"], ["#c8e0ff", "#74a4f0"], ["#e0d0ff", "#a482ea"], ["#ffd0f0", "#f070cc"]];
+  function rainbowWord(str, cx, y, size, start) {
+    ctx.font = `${size}px "Chewy", "Comic Sans MS", cursive`;
+    ctx.textAlign = "left";
+    ctx.textBaseline = "middle";
+    ctx.lineJoin = "round";
+    const chars = [...str], gap = size * 0.03, widths = chars.map((ch) => ctx.measureText(ch).width);
+    let x = cx - widths.reduce((p, q) => p + q + gap, -gap) / 2, n = start || 0;
+    chars.forEach((ch, i) => {
+      if (ch !== " ") {
+        const [lite, dark] = PASTELS[n++ % PASTELS.length];
+        const g = ctx.createLinearGradient(0, y - size * 0.42, 0, y + size * 0.38);
+        g.addColorStop(0, "#ffffff"); g.addColorStop(0.32, lite); g.addColorStop(1, dark);
+        ctx.shadowColor = "#ffb8f0"; ctx.shadowBlur = 12;
+        ctx.lineWidth = size * 0.17; ctx.strokeStyle = "#3a2080"; ctx.strokeText(ch, x, y);
+        ctx.shadowBlur = 0;
+        ctx.fillStyle = g; ctx.fillText(ch, x, y);
+      }
+      x += widths[i] + gap;
+    });
+  }
+  function pill(x, y, w, h, fill, edge) {
+    ctx.beginPath();
+    ctx.roundRect ? ctx.roundRect(x, y, w, h, h / 2) : ctx.rect(x, y, w, h);
+    ctx.fillStyle = fill; ctx.fill();
+    if (edge) { ctx.strokeStyle = edge; ctx.lineWidth = 1; ctx.stroke(); }
+  }
+  // A wavy pastel rainbow ribbon from x0 to x1 (it fades out toward x0)
+  const RB6 = ["#ff8cc6", "#ffb27c", "#ffe27c", "#a8e384", "#9fd8f2", "#c9b8f2"];
+  function ribbon(x0, x1, yAt, band, fade) {
+    for (let x = Math.floor(x0); x < x1; x += 2) {
+      ctx.globalAlpha = clamp((x - x0) / (fade || 60), 0, 1);
+      const y = Math.round(yAt(x));
+      RB6.forEach((c, i) => { ctx.fillStyle = c; ctx.fillRect(x, y + i * band, 2, band); });
+    }
+    ctx.globalAlpha = 1;
+  }
+  // The sky behind the title, painted once: deep space fading to a pink glow, and a pastel planet underfoot
+  const TITLE_BG = (() => {
+    const c = document.createElement("canvas");
+    c.width = W; c.height = H;
+    const g = c.getContext("2d");
+    const sky = g.createLinearGradient(0, 0, 0, H);
+    sky.addColorStop(0, "#160e40"); sky.addColorStop(0.42, "#3a2486"); sky.addColorStop(0.7, "#8e54c4"); sky.addColorStop(0.86, "#e8a2dc"); sky.addColorStop(1, "#ffd6ee");
+    g.fillStyle = sky; g.fillRect(0, 0, W, H);
+    [["#ff8cc6", 52, 58, 96, 24, -0.25], ["#7ad8ff", 262, 44, 84, 20, 0.3], ["#c9a8ff", 170, 116, 150, 22, -0.06]].forEach(([col, x, y, rx, ry, a]) => {
+      g.fillStyle = col;
+      g.globalAlpha = 0.14; g.beginPath(); g.ellipse(x, y, rx, ry, a, 0, Math.PI * 2); g.fill();
+      g.globalAlpha = 0.12; g.beginPath(); g.ellipse(x + 8, y + 3, rx * 0.55, ry * 0.55, a, 0, Math.PI * 2); g.fill();
+    });
+    let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    for (let i = 0; i < 120; i++) { g.fillStyle = i % 4 ? "#d8c8ff" : "#ffffff"; g.globalAlpha = 0.3 + rnd() * 0.7; g.fillRect(Math.floor(rnd() * W), Math.floor(rnd() * 176), 1, 1); }
+    g.globalAlpha = 1;
+    // The planet: a huge curve along the bottom, with craters and a glowing rim
+    const pr = 440, pcx = 160, pcy = 182 + pr;
+    const glow = g.createRadialGradient(pcx, pcy, pr, pcx, pcy, pr + 18);
+    glow.addColorStop(0, "rgba(255, 240, 252, .9)"); glow.addColorStop(1, "rgba(255, 214, 246, 0)");
+    g.fillStyle = glow; g.beginPath(); g.arc(pcx, pcy, pr + 18, 0, Math.PI * 2); g.fill();
+    const land = g.createLinearGradient(0, 182, 0, H);
+    land.addColorStop(0, "#f6e2ff"); land.addColorStop(0.3, "#d8c0f4"); land.addColorStop(1, "#a690e0");
+    g.fillStyle = land; g.beginPath(); g.arc(pcx, pcy, pr, 0, Math.PI * 2); g.fill();
+    g.save(); g.beginPath(); g.arc(pcx, pcy, pr, 0, Math.PI * 2); g.clip();
+    [[40, 214, 16, 4], [118, 196, 10, 2.6], [212, 204, 18, 4.4], [286, 226, 14, 4], [170, 228, 22, 5], [74, 234, 12, 3]].forEach(([x, y, rx, ry]) => {
+      g.fillStyle = "#b8a0e8"; g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2); g.fill();
+      g.fillStyle = "#c9b4f0"; g.beginPath(); g.ellipse(x, y + ry * 0.35, rx * 0.8, ry * 0.6, 0, 0, Math.PI * 2); g.fill();
+    });
+    g.restore();
+    g.strokeStyle = "#ffffff"; g.lineWidth = 1.5; g.beginPath(); g.arc(pcx, pcy, pr, Math.PI * 1.2, Math.PI * 1.8); g.stroke();
+    return c;
+  })();
+  const TWINKLES = [[22, 18, 0], [66, 36, 1], [104, 10, 2], [236, 16, 3], [300, 60, 4], [276, 98, 5], [34, 92, 6], [196, 26, 7], [124, 46, 8], [10, 140, 9], [306, 150, 10], [88, 120, 11]];
+  function twinkles(now) {
+    TWINKLES.forEach(([x, y, n]) => {
+      const p = reduceMotion ? 0.6 : (Math.sin(now / 320 + n * 1.7) + 1) / 2, sz = Math.round(1 + p * 4);
+      ctx.globalAlpha = 0.35 + p * 0.65;
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(x - sz, y, sz * 2 + 1, 1); ctx.fillRect(x, y - sz, 1, sz * 2 + 1);
+      if (sz > 2) { ctx.fillStyle = "#fff6ff"; ctx.fillRect(x - 1, y - 1, 3, 3); }
+    });
+    ctx.globalAlpha = 1;
+  }
+  function ringedPlanet(cx, cy, r) {
+    const glow = ctx.createRadialGradient(cx, cy, r * 0.7, cx, cy, r * 2);
+    glow.addColorStop(0, "rgba(255, 200, 240, .5)"); glow.addColorStop(1, "rgba(255, 200, 240, 0)");
+    ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(cx, cy, r * 2, 0, Math.PI * 2); ctx.fill();
+    const ring = (front) => {
+      ctx.save(); ctx.translate(cx, cy); ctx.rotate(-0.26);
+      [[r * 1.78, r * 0.36, "rgba(159, 216, 242, .9)", 3], [r * 1.57, r * 0.31, "rgba(255, 246, 194, .9)", 2], [r * 1.4, r * 0.27, "rgba(255, 140, 198, .75)", 2]].forEach(([rx, ry, c, w]) => {
+        ctx.strokeStyle = c; ctx.lineWidth = w; ctx.beginPath(); ctx.ellipse(0, 0, rx, ry, 0, front ? 0 : Math.PI, front ? Math.PI : Math.PI * 2); ctx.stroke();
+      });
+      ctx.restore();
+    };
+    ring(false);
+    const body = ctx.createRadialGradient(cx - r * 0.35, cy - r * 0.4, r * 0.1, cx, cy, r);
+    body.addColorStop(0, "#fff4fa"); body.addColorStop(0.5, "#ffc6e4"); body.addColorStop(1, "#c88ce0");
+    ctx.fillStyle = body; ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill();
+    ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.clip();
+    ctx.globalAlpha = 0.3; ctx.fillStyle = "#ffffff"; ctx.fillRect(cx - r, cy - r * 0.3, r * 2, r * 0.12);
+    ctx.fillStyle = "#b060c8"; ctx.fillRect(cx - r, cy + r * 0.28, r * 2, r * 0.16); ctx.fillRect(cx - r, cy + r * 0.6, r * 2, r * 0.08);
+    ctx.restore();
+    ring(true);
+  }
+  // Snacks floating around the title, like little moons
+  const FLOATERS = [[() => IMG.corn, 40, 44, 1.5, "#fff6c2"], [() => IMG.worm[0], 270, 56, 1.3, "#ffd6a0"], [() => IMG.fruit, 52, 118, 1, "#e6a8ff"], [() => IMG.gold, 262, 124, 0.9, "#ffe27c"], [() => IMG.heart, 92, 18, 0.8, "#ffd6e6"], [() => IMG.puff, 226, 18, 0.8, "#ffffff"]];
   function drawTitle(now) {
-    panel(14, 28, 292, 206);
-    text("Riot's Space Flap", W / 2, 52, { font: "logo", size: 34, color: "#ffe27c", outline: INK, ow: 5 });
-    text("Snack your way across the stars!", W / 2, 76, { size: 6, color: "#d4377f", outline: false });
-    const rows = [
-      [IMG.worm[0], "SNACKS BUILD YOUR MULTIPLIER", 1.2],
-      [IMG.tomato[0], touch ? "TAP ROTTEN TOMATOES TO PLUCK!" : "X OR CLICK PLUCKS ROTTEN TOMATOES", 0.9],
-      [IMG.rock[0], "DODGE ROCKS (AND MUCH MORE)", 1],
-      [BEY.calmrest, "BEYONCE FOLLOWED YOU. AVOID HER!", 0.28],
-    ];
-    rows.forEach(([img, label, s], i) => { const y = 96 + i * 17; centered(img, 36, y, s); text(label, 52, y, { size: 6, align: "left", color: INK, outline: false }); });
-    text("THE FARTHER YOU FLY, THE WILDER THE GARDEN!", W / 2, 164, { size: 5, color: "#d4377f", outline: false });
-    text(touch ? "Drag up and down to steer" : "Steer with UP and DOWN", W / 2, 175, { size: 5, color: "#7d5ad4", outline: false });
-    if (best) text(`BEST ${best}`, 296, 40, { size: 5, align: "right", color: "#7d5ad4", outline: false });
-    const b = reduceMotion ? 0 : Math.floor(now / 120) % 2;
-    ctx.drawImage(RIOT[b ? "calmup" : "calmdown"], 252, 118 - b, 48, 42.7);
+    ctx.drawImage(TITLE_BG, 0, 0);
+    twinkles(now);
+    // Now and then a shooting star
+    const sh = (now % 5200) / 5200;
+    if (!reduceMotion && sh < 0.14) { const k = sh / 0.14, x = 300 - k * 150, y = 10 + k * 50; for (let i = 0; i < 18; i++) { ctx.globalAlpha = (1 - i / 18) * (1 - k * 0.6); ctx.fillStyle = i < 3 ? "#ffffff" : "#ffd6f4"; ctx.fillRect(Math.round(x + i * 3), Math.round(y - i), 2, 1); } ctx.globalAlpha = 1; }
+    ringedPlanet(160, 66, 36);
+    // Riot, flying in front of it with her rainbow behind her
+    const S = 1.3, bob = reduceMotion ? 0 : Math.sin(now / 420) * 3, rx = 160 - 36 * S, ry = 18 + bob;
+    const tx = rx + 9 * S, ty = ry + 26 * S, wv = reduceMotion ? 0 : now / 240;
+    ribbon(-10, tx + 4, (x) => ty - 6 + (tx - x) * 0.16 + Math.sin(x / 14 + wv) * 3 * ((tx - x) / 170), 3, 90);
+    const wing = reduceMotion ? "back" : ["up", "back", "down", "back"][Math.floor(now / 120) % 4];
+    ctx.save();
+    ctx.translate(160, ry + 40 * S); ctx.rotate(reduceMotion ? 0 : Math.sin(now / 900) * 0.04); ctx.translate(-160, -(ry + 40 * S));
+    riotAt("calm" + wing, rx, ry, S, now);
+    ctx.restore();
+    FLOATERS.forEach(([img, x, y, sc, col], i) => { const yy = y + (reduceMotion ? 0 : Math.sin(now / 560 + i * 1.3) * 3); centered(img(), x, yy, sc); sparkles(x, yy, 11 + sc * 3, now + i * 300, col); });
+    rainbowWord("Riot's", 160, 126, 22, 6);
+    rainbowWord("SPACE FLAP", 160, 155, 40, 0);
+    if (best) text(`BEST ${best}`, 8, 10, { size: 5, align: "left", color: "#ffffff", outline: "#3a2080", ow: 2 });
+    if (titleStep === 1) {
+      text(touch ? "Drag up and down to steer.  Tap tomatoes to pluck!" : "UP / DOWN (or W / S): steer      X or click: pluck tomatoes", 160, 184, { font: "logo", size: 12, color: "#ffffff", outline: "#3a2080", ow: 3 });
+      text("SNACKS BUILD YOUR MULTIPLIER. DODGE ROCKS (AND BEYONCE)!", 160, 197, { size: 5, color: "#fff2b0", outline: "#3a2080", ow: 2 });
+    }
+  }
+  // The blast-off: Riot rides her rocket in, revs up, and zooms across the stars
+  function rocketAt(ms) {
+    const t = clamp(ms / LAUNCH_MS, 0, 1);
+    if (t < 0.36) { const k = 1 - Math.pow(1 - t / 0.36, 2); return { x: -70 + k * 180, y: 215 - k * 87, a: -0.4 * (1 - k) }; }
+    if (t < 0.58) return { x: 110, y: 128, a: 0 };
+    const k = (t - 0.58) / 0.42;
+    return { x: 110 + k * k * 420, y: 128 - k * 8, a: 0 };
+  }
+  function drawLaunch(now) {
+    const ms = reduceMotion ? LAUNCH_MS * 0.5 : stateT, t = ms / LAUNCH_MS, blast = t > 0.58, v = blast ? (t - 0.58) / 0.42 : 0;
+    drawSpace(now);
+    // Warp speed: the stars stretch into streaks
+    if (blast) { stars.forEach((st) => { if (st.z < 0.1) return; ctx.globalAlpha = 0.3 + v * 0.6; ctx.fillStyle = st.z > 0.3 ? "#ffffff" : "#c9b8f2"; ctx.fillRect(Math.round(st.x), Math.round(st.y), Math.round(3 + v * 90 * st.z), 1); }); ctx.globalAlpha = 1; }
+    const p = rocketAt(ms), rev = t > 0.3 && t < 0.62 && !reduceMotion, sx = rev ? Math.round(Math.sin(now / 18) * 1.5) : 0;
+    // A rainbow out the back once she's going, and puffs of smoke
+    if (blast) for (let x = -10; x < p.x - 50; x += 2) { ctx.globalAlpha = clamp((x + 10) / 120, 0, 1); RAINBOW.forEach((c, i) => { ctx.fillStyle = c; ctx.fillRect(x, Math.round(p.y - 12 + i * 4 + Math.sin(x / 12 + now / 70) * 1.5), 2, 4); }); }
+    ctx.globalAlpha = 1;
+    for (let i = 16; i >= 1; i--) {
+      const q = ms - i * 60;
+      if (q < 0) continue;
+      const pp = rocketAt(q), age = i / 16;
+      ctx.globalAlpha = (1 - age) * 0.75;
+      ctx.fillStyle = i % 2 ? "#ffffff" : "#e6dcff";
+      ctx.beginPath(); ctx.arc(pp.x - 54 - age * 14, pp.y + 2 + age * 8 + Math.sin(i * 2.3) * 4, 4 + age * 13, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    ctx.save();
+    ctx.translate(Math.round(p.x) + sx, Math.round(p.y));
+    ctx.rotate(p.a);
+    ctx.scale(1.6, 1.6);
+    // The flame: little while she revs, huge when she goes
+    const f = reduceMotion ? 1 : Math.floor(now / 45) % 3, n = blast ? 22 + f * 5 : rev ? 10 + f * 3 : 6 + f * 2;
+    [[n, 12, "#ff5a8a"], [n * 0.75, 8, "#ffa24a"], [n * 0.5, 4, "#fff6c2"]].forEach(([len, h, c]) => { ctx.fillStyle = c; ctx.fillRect(Math.round(-32 - len), Math.round(-h / 2), Math.round(len), h); });
+    // Riot rides on top, holding on tight
+    const wing = reduceMotion ? "back" : blast ? "back" : ["up", "back", "down", "back"][Math.floor(now / 110) % 4];
+    riotAt("calm" + wing, -30, -38, 0.5, now);
+    ctx.drawImage(ROCKET, -35, -14);
+    ctx.restore();
+    if (t > 0.26 && t < 0.58) text("Hold on, Riot!", 160, 196, { font: "logo", size: 16, color: "#ffffff", outline: "#3a2080", ow: 3 });
+    if (blast && t < 0.92) { const pop = Math.min(1, v * 6); ctx.save(); ctx.translate(160, 64); ctx.scale(pop, pop); rainbowWord("BLAST OFF!", 0, 0, 38, 2); ctx.restore(); }
+    if (t > 0.84 && !reduceMotion) { ctx.fillStyle = `rgba(255, 250, 255, ${Math.min(1, (t - 0.84) / 0.16)})`; ctx.fillRect(0, 0, W, H); }
+    if (stateT > 500) text(touch ? "TAP TO SKIP" : "SPACE TO SKIP", 314, 8, { size: 4, align: "right", color: "#c9b8f2", outline: false });
+  }
+  // An achievement pops up while Riot flies
+  function drawToast() {
+    const q = toasts[0];
+    if (!q) return;
+    const y = state === "over" ? 1 : zoneT > 0 ? 76 : 25, k = clamp(Math.min(q.t / 200, (2800 - q.t) / 300), 0, 1);
+    ctx.globalAlpha = k;
+    pill(52, y, 216, 24, "rgba(43, 26, 82, .95)", "#ffe27c");
+    centered(TROPHY, 68, y + 12);
+    text("ACHIEVEMENT!", 80, y + 7, { size: 5, align: "left", color: "#ffe27c", outline: false });
+    text(q.a.name.toUpperCase(), 80, y + 17, { size: 6, align: "left", color: "#ffffff", outline: false });
+    const th = GEAR[q.a.gear].toast || (GEAR[q.a.gear].toast = thumbFor(q.a.gear));
+    text("NEW!", 240, y + 6, { size: 4, color: "#ff8cc6", outline: false });
+    ctx.drawImage(th, 244, y + 3, 18, 18);
+    ctx.globalAlpha = 1;
   }
   function drawOver(now) {
     panel(26, 34, 268, 198);
@@ -1212,17 +1620,22 @@
     text(`FLEW ${Math.floor(dist)} LY   SNACKS ${stats.worms + stats.corn}`, W / 2, 113, { size: 7, color: INK, outline: false });
     text(`PLUCKED ${stats.plucked}   TOP MULTIPLIER x${stats.topMult}`, W / 2, 125, { size: 6, color: INK, outline: false });
     text(`MADE IT TO: ${ZONES[zone].name.toUpperCase()}`, W / 2, 138, { size: 6, color: "#2a8a5a", outline: false });
-    text(quip, W / 2, 151, { size: 5, color: "#7d5ad4", outline: false });
+    if (newGear.length) {
+      const names = newGear.map((id) => GEAR[id].name.toUpperCase());
+      if (reduceMotion || Math.floor(now / 400) % 2 === 0) text(`NEW OUTFIT: ${names[0]}${names.length > 1 ? ` + ${names.length - 1} MORE` : ""}!`, W / 2, 151, { size: 5, color: "#d4377f", outline: false });
+    } else text(quip, W / 2, 151, { size: 5, color: "#7d5ad4", outline: false });
     text(`RANK: ${rankFor(score).toUpperCase()}`, W / 2, 164, { size: 7, color: "#ff5a3c", outline: false });
-    ctx.drawImage(RIOT.calmrest, 40, 168, 48, 42.7);
+    riotAt("calmrest", 40, 168, 2 / 3, now);
   }
 
   function draw(now) {
+    if (dlg && dlg.paint) dlg.paint(now);
     ctx.setTransform(K, 0, 0, K, 0, 0);
     ctx.imageSmoothingEnabled = false;
+    if (state === "title") { drawTitle(now); return; }
+    if (state === "launch") { drawLaunch(now); return; }
     if (shakeT > 0) ctx.translate(Math.round(rand(-2, 2)), Math.round(rand(-2, 2)));
     drawSpace(now);
-    if (state === "title") { drawTitle(now); return; }
     drawThings(now);
     drawSaucer(now);
     drawTrail(now);
@@ -1235,6 +1648,8 @@
     else if (state === "paused") drawPaused();
     else if (state === "over") drawOver(now);
     else drawZone();
+    if (state === "ready" && stateT < 450 && !reduceMotion) { ctx.fillStyle = `rgba(255, 250, 255, ${1 - stateT / 450})`; ctx.fillRect(0, 0, W, H); }
+    drawToast();
   }
 
   /* ---------- Input ---------- */
@@ -1260,12 +1675,145 @@
   resume = () => { resumeOnly(); if (state !== "paused") song(true); };
   window.addEventListener("blur", () => { if (state === "paused") song(false); });
   function primary() {
-    if (scoresOpen()) return;
-    if (state === "paused") resume();
+    if (scoresOpen() || dialogOpen()) return;
+    if (state === "title") titleNext();
+    else if (state === "launch") { if (stateT < LAUNCH_MS - 250) stateT = LAUNCH_MS - 250; }
+    else if (state === "paused") resume();
     else if (state === "over" && stateT > 900) startGame();
   }
-  document.getElementById("start").addEventListener("click", startGame);
+  // The title: click to play, then the controls, then blast off
+  function titleNext() {
+    if (titleStep === 0) { titleStep = 1; SFX.go(); syncMenus(); startBtn.focus({ preventScroll: true }); }
+    else startGame();
+  }
+  startBtn.addEventListener("click", titleNext);
   document.getElementById("again").addEventListener("click", startGame);
+
+  /* ---------- Achievements and the wardrobe: real buttons over the game ---------- */
+  let dlg = null;
+  const dialogOpen = () => Boolean(dlg);
+  const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+  const btn = (label, cls, onClick) => { const b = el("button", cls, label); b.type = "button"; b.addEventListener("click", onClick); return b; };
+  function closeDialog() {
+    if (!dlg) return;
+    const back = dlg.back;
+    dlg.box.remove();
+    dlg = null;
+    syncMenus();
+    if (back && !back.hidden && back.offsetParent) back.focus({ preventScroll: true }); else canvas.focus({ preventScroll: true });
+  }
+  function openDialog(title, back, cls) {
+    if (dlg) dlg.box.remove();
+    const box = el("div", "sf-dlg " + cls);
+    box.setAttribute("role", "dialog");
+    box.setAttribute("aria-modal", "true");
+    box.setAttribute("aria-label", title);
+    // Keys here belong to the buttons, not the game; Esc closes
+    box.addEventListener("keydown", (e) => { e.stopPropagation(); if (e.key === "Escape") { e.preventDefault(); closeDialog(); } });
+    box.addEventListener("pointerdown", (e) => e.stopPropagation());
+    box.addEventListener("click", (e) => { if (e.target === box) closeDialog(); });
+    const panel = el("div", "sf-panel");
+    const head = el("div", "sf-head");
+    head.appendChild(el("h2", "", title));
+    const x = btn("✕", "sf-x", closeDialog);
+    x.setAttribute("aria-label", "Close");
+    head.appendChild(x);
+    panel.appendChild(head);
+    box.appendChild(panel);
+    stage.appendChild(box);
+    dlg = { box, back, panel };
+    return panel;
+  }
+  function openAchievements(back) {
+    const got = ACH.filter((a) => badges.has(a.id)).length;
+    const panel = openDialog("🏆 Achievements", back, "sf-ach");
+    panel.appendChild(el("p", "sf-sub", `${got} of ${ACH.length} done. Each one unlocks something new for Riot to wear!`));
+    const list = el("ul", "sf-list");
+    ACH.forEach((a) => {
+      const done = badges.has(a.id), li = el("li", done ? "is-done" : "");
+      const pic = thumbFor(a.gear, !done);
+      pic.className = "sf-thumb";
+      li.appendChild(pic);
+      const words = el("div", "sf-words");
+      words.appendChild(el("b", "", a.name));
+      words.appendChild(el("span", "", a.desc + "."));
+      words.appendChild(el("small", "", (done ? "Unlocked: " : "Unlocks: ") + GEAR[a.gear].name));
+      li.appendChild(words);
+      li.appendChild(el("span", "sf-mark", done ? "✓" : "🔒"));
+      list.appendChild(li);
+    });
+    panel.appendChild(list);
+    const row = el("div", "sf-buttons");
+    const w = btn("👗 Wardrobe", "", () => openWardrobe(back));
+    row.appendChild(w);
+    row.appendChild(btn("Close", "alt", closeDialog));
+    panel.appendChild(row);
+    w.focus({ preventScroll: true });
+  }
+  const SHELVES = [["head", "Hats"], ["face", "Glasses"], ["neck", "Neck"], ["back", "Back"]];
+  function openWardrobe(back) {
+    const panel = openDialog("👗 Riot's Wardrobe", back, "sf-ward");
+    const fresh = new Set(Object.keys(GEAR).filter((id) => unlocked(id) && !seen.has(id)));
+    Object.keys(GEAR).forEach((id) => { if (unlocked(id)) seen.add(id); });
+    if (!SHOW_ALL) store.set(SEEN_KEY, JSON.stringify([...seen]));
+    const body = el("div", "sf-ward-body");
+    const view = el("canvas", "sf-preview");
+    view.width = 72; view.height = 64 + HEAD_UP;
+    body.appendChild(view);
+    const shelves = el("div", "sf-shelves");
+    const note = el("p", "sf-note", "Pick something for Riot to wear! Locked ones unlock with achievements.");
+    let first = null;
+    SHELVES.forEach(([slot, label]) => {
+      const sec = el("div", "sf-shelf");
+      sec.appendChild(el("h3", "", label));
+      const row = el("div", "sf-items");
+      [null].concat(Object.keys(GEAR).filter((id) => GEAR[id].slot === slot)).forEach((id) => {
+        const open = !id || unlocked(id), ach = id && ACH.find((a) => a.gear === id);
+        const b = el("button", "sf-item" + (open ? "" : " is-locked"));
+        b.type = "button";
+        b.appendChild(thumbFor(id, !open, slot));
+        b.appendChild(el("span", "", id ? (open ? GEAR[id].name : "???") : "None"));
+        if (fresh.has(id)) b.appendChild(el("i", "sf-new", "NEW"));
+        if (!open) { b.setAttribute("aria-disabled", "true"); b.setAttribute("aria-label", `Locked. ${ach.desc} to unlock it.`); }
+        const on = () => (outfit[slot] || null) === id || (!id && !wearing().some((w) => GEAR[w].slot === slot));
+        b.setAttribute("aria-pressed", String(open && on()));
+        const tip = () => { note.textContent = open ? (id ? `${GEAR[id].name}: from "${ach.name}"` : `Nothing on her ${slot === "face" ? "face" : slot}.`) : `🔒 Unlock it: ${ach.desc}.`; };
+        b.addEventListener("focus", tip);
+        b.addEventListener("mouseenter", tip);
+        b.addEventListener("click", () => {
+          tip();
+          if (!open) { SFX.pluckMiss(); return; }
+          if (id) outfit[slot] = id; else delete outfit[slot];
+          if (!SHOW_ALL) store.set(OUTFIT_KEY, JSON.stringify(outfit));
+          SFX.dress();
+          row.querySelectorAll("button").forEach((o) => { if (o.getAttribute("aria-disabled") !== "true") o.setAttribute("aria-pressed", String(o === b)); });
+        });
+        if (!first && open && id) first = b;
+        row.appendChild(b);
+      });
+      sec.appendChild(row);
+      shelves.appendChild(sec);
+    });
+    body.appendChild(shelves);
+    panel.appendChild(body);
+    panel.appendChild(note);
+    const row = el("div", "sf-buttons");
+    row.appendChild(btn("🏆 Achievements", "alt2", () => openAchievements(back)));
+    const done = btn("Done!", "", closeDialog);
+    row.appendChild(done);
+    panel.appendChild(row);
+    dlg.paint = (now) => {
+      const g = view.getContext("2d");
+      g.clearRect(0, 0, view.width, view.height);
+      g.imageSmoothingEnabled = false;
+      riotAt("calm" + (reduceMotion ? "back" : ["up", "back", "down", "back"][Math.floor(now / 140) % 4]), 0, HEAD_UP, 1, now, g);
+    };
+    dlg.paint(performance.now());
+    (first || done).focus({ preventScroll: true });
+  }
+  achBtn.addEventListener("click", () => openAchievements(achBtn));
+  wardBtn.addEventListener("click", () => openWardrobe(wardBtn));
+  overWard.addEventListener("click", () => openWardrobe(overWard));
 
   // Touch or mouse: hold and drag, and Riot flies toward your finger
   const toY = (e) => { const r = canvas.getBoundingClientRect(); return ((e.clientY - r.top) / r.height) * H; };
@@ -1294,7 +1842,7 @@
   const MOVES = { arrowup: "up", w: "up", arrowdown: "down", s: "down" };
   window.addEventListener("keydown", (e) => {
     if (e.ctrlKey || e.metaKey || e.altKey || e.key === "Tab") return;
-    if (scoresOpen()) return; // typing initials
+    if (scoresOpen() || dialogOpen()) return; // typing initials, or picking an outfit
     if (e.target.tagName === "BUTTON" && (e.key === " " || e.key === "Enter")) return; // let buttons work
     const key = e.key.toLowerCase();
     let handled = true;
@@ -1305,12 +1853,14 @@
     else if (key === "p") (state === "paused" ? resume() : pause());
     else if (key === "escape") {
       if (playing()) pause();
+      else if (state === "title" && titleStep) { titleStep = 0; syncMenus(); startBtn.focus({ preventScroll: true }); }
       else if (embedded) { try { window.parent.postMessage({ yvyArcade: "close" }, location.origin); } catch (err) { /* ignore */ } }
     } else handled = false;
     if (handled) e.preventDefault();
   });
   window.addEventListener("keyup", (e) => { const m = MOVES[e.key.toLowerCase()]; if (m) keys[m] = 0; });
 
+  syncMenus();
   /* ---------- Go! ---------- */
   let last = performance.now();
   function frame(now) {
