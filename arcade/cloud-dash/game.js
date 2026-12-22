@@ -648,7 +648,7 @@
     canvas.focus({ preventScroll: true });
     setState("cut");
     heard = true;
-    music("run", true);
+    music("run", song !== "run");
   }
   function endCut() { if (state === "cut") setState("ready"); }
   // A try is over: show the scores so far and ask to continue (or the total after the last one)
@@ -658,7 +658,6 @@
     if (tries <= 0) { endGame(); return; }
     outT = 0;
     SFX.end();
-    music("title", true);
     setState("out");
   }
   function nextTry() { if (state === "out") { SFX.go(); beginTry(); } }
@@ -789,7 +788,6 @@
       store.set(TOP_KEY, JSON.stringify(top));
     }
     SFX.sky();
-    if (song !== "title") music("title", true);
     setState("final");
   }
 
@@ -827,10 +825,13 @@
     else if (state === "cut") { if (stateT > CUT_MS) endCut(); }
     else if (state === "out") {
       // The countdown only runs while the game has focus, so stepping away doesn't lose the tries
-      const was = Math.ceil(OUT_SECS - outT / 1000);
+      const was = Math.ceil(OUT_SECS - outT / 1000), started = outT > 0;
       if (document.hasFocus() && stateT > 700) outT += dt;
       const left = Math.ceil(OUT_SECS - outT / 1000);
-      if (left < was && left > 0) tone(left <= 3 ? 990 : 740, 0, 0.06, "square", 0.025);
+      if ((left < was || (!started && outT > 0)) && left > 0) {
+        const f = left <= 3 ? 1175 : 880;
+        tone(f, 0, 0.16, "triangle", 0.11); tone(f * 1.5, 0, 0.12, "triangle", 0.06, 0.07);
+      }
       if (outT >= OUT_SECS * 1000) endGame();
     }
     if (offlineT > 0) offlineT -= dt;
@@ -1012,11 +1013,19 @@
     const cols = ["#ff8cc6", "#ffb27c", "#ffe27c", "#a8e384", "#9fd8f2", "#c9b8f2"];
     const bright = snow.dash > 0;
     for (let i = 1; i < trail.length; i++) {
-      const a = trail[i], b = trail[i - 1], x0 = Math.round(a.wx - worldX) - 14, x1 = Math.round(b.wx - worldX) - 14;
+      const a = trail[i], b = trail[i - 1], tuck = bright ? 2 : 14, x0 = Math.round(a.wx - worldX) - tuck, x1 = Math.round(b.wx - worldX) - tuck;
       if (x1 < -4) break;
       const fade = 1 - i / trail.length, wob = reduceMotion ? 0 : Math.round(Math.sin(now / 90 + a.wx / 20) * 1.2 * fade);
-      ctx.globalAlpha = bright ? Math.min(1, fade * 1.4) : fade * 0.85;
-      cols.forEach((c, k) => { ctx.fillStyle = c; ctx.fillRect(x0, Math.round(a.y) - 7 + k * 2 + wob, Math.max(1, x1 - x0 + 1), 2); });
+      const w = Math.max(1, x1 - x0 + 1);
+      if (bright) {
+        ctx.globalAlpha = Math.min(1, fade * 1.6) * 0.55; ctx.fillStyle = "#ffffff"; ctx.fillRect(x0, Math.round(a.y) - 12 + wob, w, 24);
+        ctx.globalAlpha = Math.min(1, fade * 1.6);
+        cols.forEach((c, k) => { ctx.fillStyle = c; ctx.fillRect(x0, Math.round(a.y) - 9 + k * 3 + wob, w, 3); });
+        ctx.fillStyle = "#ffffff"; ctx.globalAlpha *= 0.7; ctx.fillRect(x0, Math.round(a.y) - 1 + wob, w, 2);
+      } else {
+        ctx.globalAlpha = fade * 0.85;
+        cols.forEach((c, k) => { ctx.fillStyle = c; ctx.fillRect(x0, Math.round(a.y) - 7 + k * 2 + wob, w, 2); });
+      }
     }
     ctx.globalAlpha = 1;
   }
@@ -1040,6 +1049,56 @@
     ctx.restore();
     if (p.y < H - 4) sparkles(p.x, p.y - 4, 22, now, "#ffd6ec");
   }
+  // Snow's sheen: a rainbow that slides across her feathers while she runs, and white light when she dashes
+  const SHEEN = document.createElement("canvas");
+  SHEEN.width = 72; SHEEN.height = 64;
+  const sg = SHEEN.getContext("2d");
+  const SHEEN_COLORS = ["#ff8cc6", "#ffb27c", "#ffe27c", "#a8e384", "#9fd8f2", "#c9b8f2"];
+  // Where her crest and tail feathers are on the sprite, soft at the edges
+  const FX = document.createElement("canvas"), TUFTS = document.createElement("canvas");
+  FX.width = TUFTS.width = 72; FX.height = TUFTS.height = 64;
+  const fg = FX.getContext("2d");
+  (() => {
+    const tg = TUFTS.getContext("2d");
+    [[51, 10, 15, 11], [13, 27, 12, 9]].forEach(([cx, cy, rx, ry]) => {
+      tg.save(); tg.translate(cx, cy); tg.scale(1, ry / rx);
+      const r = tg.createRadialGradient(0, 0, 0, 0, 0, rx);
+      r.addColorStop(0, "rgba(255, 255, 255, 1)"); r.addColorStop(0.6, "rgba(255, 255, 255, .85)"); r.addColorStop(1, "rgba(255, 255, 255, 0)");
+      tg.fillStyle = r; tg.beginPath(); tg.arc(0, 0, rx, 0, Math.PI * 2); tg.fill();
+      tg.restore();
+    });
+  })();
+  function sheen(img, now, dashing) {
+    sg.globalCompositeOperation = "source-over";
+    sg.clearRect(0, 0, 72, 64);
+    sg.drawImage(img, 0, 0);
+    sg.globalCompositeOperation = "source-atop";
+    if (!dashing) {
+      // Running: a rainbow shimmer on just her crest and tail feathers
+      fg.globalCompositeOperation = "source-over";
+      fg.clearRect(0, 0, 72, 64);
+      const off = reduceMotion ? 0 : (now / 14) % 48;
+      const rg = fg.createLinearGradient(-48 + off, 0, 96 + off, 72);
+      for (let i = 0; i <= 36; i++) rg.addColorStop(i / 36, SHEEN_COLORS[i % 6]);
+      fg.fillStyle = rg; fg.fillRect(0, 0, 72, 64);
+      fg.globalCompositeOperation = "destination-in";
+      fg.drawImage(TUFTS, 0, 0);
+      sg.globalAlpha = 0.7; sg.drawImage(FX, 0, 0);
+      sg.globalAlpha = 1;
+      return SHEEN;
+    }
+    sg.globalAlpha = 0.6; sg.fillStyle = "#ffffff"; sg.fillRect(0, 0, 72, 64);
+    // Dashing: a slanted band of rainbow that sweeps across her, again and again
+    const bx = reduceMotion ? 24 : ((now / 4) % 150) - 40;
+    const gr = sg.createLinearGradient(bx, 0, bx + 34, 18);
+    gr.addColorStop(0, "rgba(255, 255, 255, 0)");
+    SHEEN_COLORS.forEach((c, i) => gr.addColorStop(0.12 + i * 0.152, c));
+    gr.addColorStop(1, "rgba(255, 255, 255, 0)");
+    sg.globalAlpha = 0.75;
+    sg.fillStyle = gr; sg.fillRect(0, 0, 72, 64);
+    sg.globalAlpha = 1;
+    return SHEEN;
+  }
   function drawSnow(now) {
     if (state === "poof" && !reduceMotion && Math.floor(now / 80) % 2) return;
     if (snow.safe > 0 && state === "play" && !reduceMotion && Math.floor(now / 80) % 2) return;
@@ -1050,11 +1109,19 @@
     if (snow.on) { foot(x - 6, step ? 3 : 0); foot(x + 2, step ? 0 : 3); } else { foot(x - 5, 4); foot(x + 1, 6); }
     const wing = state === "poof" ? "up" : snow.dash > 0 ? "back" : !snow.on ? (snow.vy < 0 && !reduceMotion ? ["up", "back", "down", "back"][Math.floor(now / 70) % 4] : "back") : "rest";
     const img = SNOW[(state === "poof" ? "hurt" : "calm") + wing], k = 2 / 3, bob = snow.on && step ? 1 : 0;
+    const dashing = snow.dash > 0 && state === "play";
     ctx.save();
     ctx.translate(x, y - 3 - bob);
     if (snow.dash > 0 && !reduceMotion) ctx.rotate(0.08);
     if (state === "poof") ctx.rotate(Math.min(1, stateT / 300) * -0.6);
-    ctx.drawImage(img, -36 * k, -53 * k, 72 * k, 64 * k);
+    if (dashing) {
+      // A soft white halo around her, so she glows into her rainbow
+      const halo = ctx.createRadialGradient(-4, -18, 4, -4, -18, 34);
+      halo.addColorStop(0, "rgba(255, 255, 255, .95)"); halo.addColorStop(0.55, "rgba(255, 255, 255, .55)"); halo.addColorStop(1, "rgba(255, 255, 255, 0)");
+      ctx.fillStyle = halo; ctx.beginPath(); ctx.ellipse(-4, -18, 40, 30, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.shadowColor = "#ffffff"; ctx.shadowBlur = 18;
+    }
+    ctx.drawImage(state === "poof" ? img : sheen(img, now, dashing), -36 * k, -53 * k, 72 * k, 64 * k);
     ctx.restore();
     if (snow.dash > 0) { ctx.globalAlpha = 0.5; sparkles(x + 4, y - 18, 24, now, "#fff6c2"); ctx.globalAlpha = 1; }
   }
