@@ -3,7 +3,8 @@
  * Snow, our fluffy Silkie, runs across the clouds with a rainbow behind her.
  * Jump (and flap for a second jump), and dash to burst right through the crystal
  * marshmallows. Every one you burst keeps the dash going. Dandelion puffs are
- * points, and a heart gives back a try.
+ * points, and a heart is a hug that saves Snow from one bump.
+ * Three tries (feathers), each its own run from the start; they add up to the final score.
  *
  * Plain canvas, no libraries. Everything is drawn on a 320x240 "pixel" grid
  * and scaled up K times so it stays crisp.
@@ -22,6 +23,9 @@
   const pauseBtn = document.getElementById("pause");
   const menu = document.getElementById("menu");
   const overMenu = document.getElementById("overMenu");
+  const outMenu = document.getElementById("outMenu");
+  const submitMenu = document.getElementById("submitMenu");
+  const startBtn = document.getElementById("start");
   const pad = document.getElementById("pad");
   const padJump = document.getElementById("padJump");
   const padDash = document.getElementById("padDash");
@@ -43,6 +47,7 @@
     document.fonts.load('40px "Chewy"');
   }
   const INK = "#2b1a52";
+  if (document.fonts) document.fonts.load('16px "Princess Sofia"');
 
   /* ---------- Pixel painter: crisp little sprites built from pixel ovals and lines ---------- */
   function pix(w, h, paint) {
@@ -171,6 +176,189 @@
     // Pink collar and red heart tag
     r(29, 12, 3, 6, "#ff8cc6"); oval(31, 19.4, 1.5, 1.6, "#e8352e");
   }));
+
+  /* ---------- Floating daisies: their two leaves flap like little wings ---------- */
+  const DAISY = [["#ffffff", "#d8d0ec"], ["#ffc4e4", "#ff8cc6"], ["#e6d6ff", "#b89ae6"]].map(([pet, edge]) => [0, 1].map((f) => pix(24, 24, ({ r, oval, line, tri }) => {
+    // Stem and leaves (up, then down)
+    line(12, 11, 12, 23, 1, "#3f9a4a");
+    [-1, 1].forEach((d) => {
+      const tip = f ? [12 + d * 9, 20] : [12 + d * 9, 11];
+      tri([[12, 16], [12 + d * 3, f ? 15 : 18], tip], "#3f9a4a");
+      tri([[12 + d, 16], [12 + d * 3, f ? 16 : 17], [tip[0] - d, tip[1] + (f ? -1 : 1)]], "#7fd36a");
+    });
+    // Petals all the way around, a sunny middle with a little face
+    for (let i = 0; i < 10; i++) { const a = (i / 10) * Math.PI * 2 + 0.3; line(12, 9, 12 + Math.cos(a) * 7, 9 + Math.sin(a) * 6.4, 3, edge); }
+    for (let i = 0; i < 10; i++) { const a = (i / 10) * Math.PI * 2 + 0.3; line(12, 9, 12 + Math.cos(a) * 6, 9 + Math.sin(a) * 5.4, 2, pet); }
+    oval(12, 9, 3.4, 3.2, "#f0a020"); oval(12, 8.6, 3, 2.8, "#ffd23f");
+    r(10, 8, 1, 2, INK); r(14, 8, 1, 2, INK); r(9, 10, 1, 1, "#ff8c6a"); r(15, 10, 1, 1, "#ff8c6a"); r(12, 11, 1, 1, "#c0582a");
+  })));
+  // Snow as a shadow (title and cut scenes): fluffy body, pompom crest, open beak, a big fluffy wing and chicken legs.
+  // Drawn once per pose, 160 x 160 with her feet at (80, 140)
+  const HERO = {};
+  ["rear", "run0", "run1"].forEach((pose) => {
+    const c = document.createElement("canvas");
+    c.width = c.height = 160 * K;
+    const g = c.getContext("2d");
+    g.scale(K, K); g.translate(80, 140);
+    g.fillStyle = g.strokeStyle = "#1e0b45"; g.lineCap = g.lineJoin = "round";
+    const O = (x, y, rx, ry, a) => { g.beginPath(); g.ellipse(x, y, rx, ry, a || 0, 0, Math.PI * 2); g.fill(); };
+    const P = (pts) => { g.beginPath(); pts.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.closePath(); g.fill(); };
+    const L = (pts, w) => { g.lineWidth = w; g.beginPath(); pts.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.stroke(); };
+    const leg = (pts, a) => { L(pts, 4.5); const [x, y] = pts[pts.length - 1]; [-0.65, 0, 0.65].forEach((d) => L([[x, y], [x + Math.cos(a + d) * 7, y + Math.sin(a + d) * 7]], 2.2)); O(pts[1][0], pts[1][1], 4, 3); };
+    if (pose === "rear") { leg([[-4, -24], [-6, -11], [-4, -2]], 0.1); leg([[10, -26], [22, -24], [27, -15]], 0.7); }
+    else if (pose === "run0") { leg([[-6, -24], [-14, -11], [-22, -5]], 2.7); leg([[8, -24], [16, -12], [14, -1]], 0); }
+    else { leg([[-4, -24], [-2, -11], [-6, -1]], 0); leg([[8, -24], [21, -17], [28, -9]], 0.5); }
+    // Fluffy tail, then the round puffy body with fluff all along its edge
+    O(-36, -58, 13, 11, -0.6); O(-44, -70, 10, 9, -0.6); O(-49, -81, 7, 6); O(-52, -90, 4, 4);
+    O(-4, -42, 34, 24);
+    for (let i = 0; i <= 16; i++) { const a = Math.PI * (0.05 + i / 16 * 1.9); O(-4 + Math.cos(a) * 33, -42 + Math.sin(a) * 23, i % 2 ? 6 : 7.5, i % 2 ? 6 : 7.5); }
+    // Puffed-up chest and neck, head, and her big pompom crest
+    O(18, -58, 17, 21, 0.3); O(28, -84, 13, 12);
+    [[16, -96, 9], [26, -103, 11], [37, -98, 8], [12, -88, 7], [33, -108, 6], [20, -109, 6]].forEach(([x, y, r]) => O(x, y, r, r));
+    // Beak (open and calling on the title)
+    if (pose === "rear") { P([[38, -91], [53, -87], [39, -84]]); P([[38, -81], [49, -78], [38, -77]]); } else P([[38, -89], [52, -84], [38, -80]]);
+    // A big fluffy wing, raised high or swept back: a soft core with round puffs all along its edge
+    const puffs = (pts, r0, r1) => pts.forEach(([x, y], i) => { const r = r0 + (r1 - r0) * (i / (pts.length - 1)); O(x, y, r, r); });
+    if (pose === "run0") {
+      P([[8, -58], [-20, -66], [-50, -62], [-50, -48], [-20, -38]]);
+      puffs([[0, -62], [-10, -66], [-20, -67], [-30, -66], [-40, -64], [-50, -60], [-56, -53], [-52, -45], [-42, -42], [-30, -40]], 7, 5);
+    } else {
+      // One big puffy wing raised up and back: a soft rounded shape with fluff all around its edge (no separate tips)
+      const cx = -18, cy = -88, rx = 13, ry = 27, tilt = -0.42;
+      g.beginPath(); g.ellipse(cx, cy, rx, ry, tilt, 0, Math.PI * 2); g.fill();
+      O(-6, -62, 10, 9);
+      for (let i = 0; i < 18; i++) {
+        const a = (i / 18) * Math.PI * 2, ex = Math.cos(a) * rx, ey = Math.sin(a) * ry;
+        const x = cx + ex * Math.cos(tilt) - ey * Math.sin(tilt), y = cy + ex * Math.sin(tilt) + ey * Math.cos(tilt);
+        if (y < -66) O(x, y, i % 2 ? 4 : 5, i % 2 ? 4 : 5);
+      }
+    }
+    HERO[pose] = c;
+  });
+  function heroSnow(pose, x, y, size, ang, glow) {
+    ctx.save();
+    ctx.translate(x, y);
+    if (ang) ctx.rotate(ang);
+    ctx.shadowColor = "#ffc8f6"; ctx.shadowBlur = glow;
+    ctx.drawImage(HERO[pose], -80 * size, -140 * size, 160 * size, 160 * size);
+    ctx.restore();
+  }
+  // The dreamy sky behind the title, cut scenes and score screens: painted once
+  const HZ = 146;   // the horizon
+  function paintDream(P) {
+    const c = document.createElement("canvas");
+    c.width = W; c.height = H;
+    const g = c.getContext("2d");
+    const sky = g.createLinearGradient(0, 0, 0, HZ);
+    P.sky.forEach((col, i) => sky.addColorStop([0, 0.45, 0.8, 1][i], col));
+    g.fillStyle = sky; g.fillRect(0, 0, W, HZ);
+    const floor = g.createLinearGradient(0, HZ, 0, H);
+    P.floor.forEach((col, i) => floor.addColorStop([0, 0.08, 0.5, 1][i], col));
+    g.fillStyle = floor; g.fillRect(0, HZ, W, H - HZ);
+    // Soft beams of light across the sky, and a faint rainbow in the corner
+    g.globalAlpha = P.beams; g.fillStyle = "#ffffff";
+    [[-40, 30], [60, 22], [150, 34]].forEach(([x, w]) => { g.beginPath(); g.moveTo(x, 0); g.lineTo(x + w, 0); g.lineTo(x + w + 190, HZ); g.lineTo(x + 190, HZ); g.fill(); });
+    g.globalAlpha = P.bow;
+    ["#ff5a8a", "#ffa24a", "#ffe27c", "#7fe08a", "#6fd0ff", "#9f7ae6"].forEach((col, i) => { g.fillStyle = col; g.beginPath(); g.moveTo(200 + i * 9, 0); g.lineTo(209 + i * 9, 0); g.lineTo(329 + i * 9, 70); g.lineTo(320 + i * 9, 70); g.fill(); });
+    g.globalAlpha = 1;
+    let seed = 11; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    for (let i = 0; i < 90; i++) { g.fillStyle = i % 5 ? P.star : "#ffffff"; g.globalAlpha = 0.4 + rnd() * 0.6; g.fillRect(Math.floor(rnd() * W), Math.floor(rnd() * (HZ - 10)), 1, 1); }
+    g.globalAlpha = 1;
+    g.fillStyle = "#ffe6fa"; g.fillRect(0, HZ - 1, W, 2);
+    return c;
+  }
+  const PASTEL = paintDream({ sky: ["#9a90e0", "#b8a8f0", "#e8c0f4", "#fff0fa"], floor: ["#fff4fc", "#f4c8ee", "#d4b8f4", "#b8a8ec"], beams: 0.18, bow: 0.4, star: "#ffffff" });
+  const TWINKLES = [[22, 18, 0], [66, 40, 1], [104, 12, 2], [248, 24, 3], [300, 52, 4], [278, 96, 5], [36, 96, 6], [190, 30, 7], [140, 52, 8], [10, 60, 9], [226, 70, 10], [300, 130, 11]];
+  function twinkles(now) {
+    TWINKLES.forEach(([x, y, n]) => {
+      const p = reduceMotion ? 0.6 : (Math.sin(now / 320 + n * 1.7) + 1) / 2, s = Math.round(1 + p * 4);
+      ctx.globalAlpha = 0.35 + p * 0.65;
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(x - s, y, s * 2 + 1, 1); ctx.fillRect(x, y - s, 1, s * 2 + 1);
+      if (s > 2) { ctx.fillStyle = "#fff6ff"; ctx.fillRect(x - 1, y - 1, 3, 3); }
+    });
+    ctx.globalAlpha = 1;
+  }
+  // The glowing grid floor, drifting toward you
+  function grid(drift, alpha, color) {
+    ctx.save();
+    ctx.globalAlpha = alpha || 0.75;
+    ctx.strokeStyle = color || "#ff7ae0";
+    ctx.lineWidth = 0.8;
+    ctx.beginPath();
+    for (let i = -14; i <= 14; i++) { ctx.moveTo(160 + i * 7, HZ + 1); ctx.lineTo(160 + i * 64, H); }
+    for (let j = 0; j < 8; j++) { const t = ((j + (drift % 1)) / 8), y = HZ + 1 + (H - HZ) * t * t; ctx.moveTo(0, y); ctx.lineTo(W, y); }
+    ctx.stroke();
+    ctx.restore();
+  }
+  // A wavy rainbow ribbon from x0 to x1 (it fades out toward x0)
+  const RB6 = ["#ff8cc6", "#ffb27c", "#ffe27c", "#a8e384", "#9fd8f2", "#c9b8f2"];
+  function ribbon(x0, x1, yAt, band, fade) {
+    for (let x = Math.floor(x0); x < x1; x += 2) {
+      ctx.globalAlpha = clamp((x - x0) / (fade || 60), 0, 1);
+      const y = Math.round(yAt(x));
+      RB6.forEach((c, i) => { ctx.fillStyle = c; ctx.fillRect(x, y + i * band, 2, band); });
+    }
+    ctx.globalAlpha = 1;
+  }
+  // Big glossy rainbow letters, one color each
+  const RAINBOW = [["#ff6a86", "#c0123e"], ["#ffa84a", "#c8500a"], ["#ffe14a", "#d08400"], ["#78e07e", "#1f8a3a"], ["#52dcd2", "#0f7f8a"], ["#62aaff", "#1a4fc0"], ["#b084ff", "#5a2aa8"], ["#ff6ad8", "#b01a8a"]];
+  const PASTELS = [["#ffc4d4", "#ff7c9e"], ["#ffdcb4", "#ffa060"], ["#fff2b0", "#f2c440"], ["#c8f4c4", "#6cc878"], ["#c0f2ee", "#52c4c0"], ["#c8e0ff", "#74a4f0"], ["#e0d0ff", "#a482ea"], ["#ffd0f0", "#f070cc"]];
+  function rainbowWord(str, cx, y, size, start, soft) {
+    ctx.font = `${size}px "Chewy", "Comic Sans MS", cursive`;
+    ctx.textAlign = "left";
+    ctx.textBaseline = "middle";
+    ctx.lineJoin = "round";
+    const chars = [...str], gap = size * 0.03, widths = chars.map((ch) => ctx.measureText(ch).width);
+    let x = cx - widths.reduce((a, b) => a + b + gap, -gap) / 2, n = start || 0;
+    chars.forEach((ch, i) => {
+      if (ch !== " ") {
+        const [lite, dark] = (soft ? PASTELS : RAINBOW)[n++ % RAINBOW.length];
+        const g = ctx.createLinearGradient(0, y - size * 0.42, 0, y + size * 0.38);
+        g.addColorStop(0, "#ffffff"); g.addColorStop(0.32, lite); g.addColorStop(1, dark);
+        ctx.shadowColor = soft ? "#ffffff" : "#ff6ad8"; ctx.shadowBlur = 12;
+        ctx.lineWidth = size * 0.17; ctx.strokeStyle = soft ? "#6a4cb0" : "#2a0a5c"; ctx.strokeText(ch, x, y);
+        ctx.shadowBlur = 0;
+        ctx.fillStyle = g; ctx.fillText(ch, x, y);
+      }
+      x += widths[i] + gap;
+    });
+  }
+  // Swirly glowing words (labels and quotes)
+  function fancy(str, x, y, size, color, align, glow) {
+    ctx.font = `${size}px "Princess Sofia", "Chewy", cursive`;
+    ctx.textAlign = align || "center";
+    ctx.textBaseline = "middle";
+    ctx.shadowColor = glow || "#a46ee8"; ctx.shadowBlur = 9;
+    ctx.fillStyle = color || "#ffffff";
+    ctx.fillText(str, x, y);
+    ctx.shadowBlur = 0;
+  }
+  function wrapFancy(str, maxW, size) {
+    ctx.font = `${size}px "Princess Sofia", "Chewy", cursive`;
+    const lines = [""];
+    str.split(" ").forEach((w) => { const t = lines[lines.length - 1] ? lines[lines.length - 1] + " " + w : w; if (ctx.measureText(t).width > maxW && lines[lines.length - 1]) lines.push(w); else lines[lines.length - 1] = t; });
+    return lines;
+  }
+  function pill(x, y, w, h, fill, edge) {
+    ctx.beginPath();
+    ctx.roundRect ? ctx.roundRect(x, y, w, h, h / 2) : ctx.rect(x, y, w, h);
+    ctx.fillStyle = fill; ctx.fill();
+    if (edge) { ctx.strokeStyle = edge; ctx.lineWidth = 1; ctx.stroke(); }
+  }
+  const QUOTES = [
+    "Every dandelion puff is a tiny wish. Catch them all!",
+    "Fluffy on the outside. Unstoppable on the inside.",
+    "A Silkie never gives up. She just fluffs up.",
+    "Follow the rainbow. It knows the way.",
+    "Somewhere past the clouds, a nap is waiting.",
+    "Be brave, little cloud. The marshmallows fear you.",
+    "Dream big. Flap bigger.",
+    "Run until the stars come out.",
+    "The sky is soft. Run like you mean it.",
+    "Every cloud has a fluffy lining.",
+  ];
+  const ORD = ["1st", "2nd", "3rd"];
 
   /* ---------- The run ---------- */
   const SNOW_X = 76;                 // where Snow sits on the screen
@@ -336,13 +524,19 @@
     [0, "Little Puff"], [1000, "Cloud Hopper"], [2500, "Rainbow Runner"], [5000, "Star Smasher"],
     [9000, "Sky Sprinter"], [15000, "Marshmallow Meteor"], [25000, "Queen of the Clouds"],
   ];
-  let state = "title";          // title, ready, play, poof, paused, over
+  let state = "title";          // title, cut, ready, play, poof, paused, out (continue?), final
   let pausedFrom = "play", pausedT = 0, stateT = 0;
   let score = 0, dist = 0, tries = TRIES, speed = 170, worldX = 0, chain = 0, chainT = 0, puffs = 0, puffT = 0, nextSky = 1000;
-  let best = parseInt(store.get(BEST_KEY), 10) || 0, newBest = false, quip = "";
+  let best = parseInt(store.get(BEST_KEY), 10) || 0, newBest = false;
   let stats = { smashed: 0, puffs: 0, best: 0, hearts: 0 };
   let shakeT = 0, flashT = 0, heartT = 0, genX = 0, lastY = 170;
   let penny = null;   // Penny comes to cheer at every 1,000 m
+  // Three tries, each its own run; their scores add up
+  const TOP_KEY = "yvy-clouddash-top";
+  const CUT_MS = 4200, OUT_SECS = 10;
+  let offlineT = 0, titleStep = 0, runs = [], total = 0, quote = "", outT = 0, hug = false, submitted = false, mine = -1;
+  let top = (() => { try { const t = JSON.parse(store.get(TOP_KEY) || "[]"); return Array.isArray(t) ? t.filter((n) => typeof n === "number").slice(0, 5) : []; } catch (e) { return []; } })();
+  if (!top.length && best > 0) top = [best];
   const snow = { y: 170, vy: 0, on: true, flaps: 1, dash: 0, cool: 0, hold: 0, run: 0, safe: 0 };
   const plats = [], things = [], trail = [], bits = [], popups = [];
   const keys = { jump: 0, dash: 0 };
@@ -356,6 +550,17 @@
     pad.hidden = !(on && touch);
     pauseBtn.hidden = !on;
     if (!on) releaseAll();
+    syncMenus();
+  }
+  // The buttons over the canvas for each screen (they show once the screen has settled)
+  function syncMenus() {
+    const show = (el, on, first) => { if (el.hidden === on) { el.hidden = !on; if (on && first && !first.hidden) first.focus({ preventScroll: true }); } };
+    show(menu, state === "title");
+    if (state !== "final") offlineT = 0;
+    show(outMenu, state === "out" && stateT > 700, document.getElementById("nextTry"));
+    document.getElementById("submit").hidden = submitted || !window.YvyScores || total <= 0;
+    show(submitMenu, state === "final" && stateT > 700 && !document.getElementById("submit").hidden);
+    show(overMenu, state === "final" && stateT > 700, submitted || total <= 0 || !window.YvyScores ? document.getElementById("again") : document.getElementById("submit"));
   }
   const rankFor = (s) => RANKS.filter((r) => s >= r[0]).pop()[1];
   const hard = () => clamp(dist / 3000, 0, 1);
@@ -426,21 +631,37 @@
   }
   function startGame() {
     audio();
-    penny = null;
-    score = 0; dist = 0; tries = TRIES; speed = 170; worldX = 0; chain = 0; chainT = 0; puffs = 0; puffT = 0; nextSky = 1000; newBest = false;
+    runs = []; total = 0; tries = TRIES; hug = false; newBest = false; submitted = false; mine = -1;
     stats = { smashed: 0, puffs: 0, best: 0, hearts: 0 };
+    beginTry();
+  }
+  // Each try starts fresh from the beginning, after a little cut scene
+  function beginTry() {
+    penny = null;
+    score = 0; dist = 0; speed = 170; worldX = 0; chain = 0; chainT = 0; puffs = 0; puffT = 0; nextSky = 1000;
     plats.length = things.length = trail.length = bits.length = popups.length = 0;
     plats.push({ x: -40, y: 170, w: 520, kind: "cloud", h: 26 });
     genX = 480; lastY = 170;
-    Object.assign(snow, { y: 170, vy: 0, on: true, flaps: 1, dash: 0, cool: 0, hold: 0, run: 0, safe: 0 });
+    Object.assign(snow, { y: 170, vy: 0, on: true, flaps: 1, dash: 0, cool: 0, hold: 0, run: 0, safe: 0, saved: false });
     grow();
-    menu.hidden = true;
-    overMenu.hidden = true;
+    quote = pick(QUOTES.filter((q) => q !== quote));
     canvas.focus({ preventScroll: true });
-    setState("ready");
+    setState("cut");
     heard = true;
     music("run", true);
   }
+  function endCut() { if (state === "cut") setState("ready"); }
+  // A try is over: show the scores so far and ask to continue (or the total after the last one)
+  function finishTry() {
+    runs.push(Math.floor(score));
+    tries--;
+    if (tries <= 0) { endGame(); return; }
+    outT = 0;
+    SFX.end();
+    music("title", true);
+    setState("out");
+  }
+  function nextTry() { if (state === "out") { SFX.go(); beginTry(); } }
 
   /* ---------- Moves ---------- */
   function jump() {
@@ -456,8 +677,10 @@
   }
   function crash(why) {
     if (state !== "play") return;
-    tries--;
     chain = 0;
+    // A hug from a heart saves her once: she pops back up and keeps going
+    snow.saved = hug;
+    if (hug) { hug = false; why = "A HUG SAVED YOU!"; }
     (why === "OUCH!" ? SFX.crystalCrash : why === "BONK!" ? SFX.cloudBonk : SFX.fall)();
     SFX.poof();
     if (!reduceMotion) shakeT = 260;
@@ -474,7 +697,7 @@
     plats.push({ x, y: 170, w: 340, kind: "cloud", h: 26 });
     genX = x + 340; lastY = 170;
     grow();
-    Object.assign(snow, { y: 170, vy: 0, on: true, flaps: 1, dash: 0, cool: 0, hold: 0, safe: 1400 });
+    Object.assign(snow, { y: 170, vy: 0, on: true, flaps: 1, dash: 0, cool: 0, hold: 0, safe: 1400, saved: false });
     trail.length = 0;
     setState("play");
   }
@@ -547,27 +770,27 @@
       } else if (Math.abs(dx) < 14 && Math.abs(dy) < 24) {
         things.splice(i, 1);
         if (q.kind === "puff") { puffs++; puffT = 900; stats.puffs++; score += 10 + puffs * 2; SFX.puff(puffs); burst(q.x - worldX, q.y, 5, ["#ffffff", "#e6def8"], 0.06); }
-        else { stats.hearts++; heartT = 900; SFX.heart(); if (tries < TRIES) { tries++; popup("A HUG! +1 TRY", SNOW_X + 20, snow.y - 50, "#ff8cc6"); } else { score += 250; popup("A HUG! +250", SNOW_X + 20, snow.y - 50, "#ff8cc6"); } burst(q.x - worldX, q.y, 12, ["#ff5a8a", "#ffd6e6", "#ffffff"], 0.1); }
+        else { stats.hearts++; heartT = 900; SFX.heart(); if (!hug) { hug = true; popup("A HUG! SAVES ONE BUMP", SNOW_X + 60, snow.y - 50, "#ff8cc6"); } else { score += 250; popup("A HUG! +250", SNOW_X + 20, snow.y - 50, "#ff8cc6"); } burst(q.x - worldX, q.y, 12, ["#ff5a8a", "#ffd6e6", "#ffffff"], 0.1); }
       }
     }
     grow();
   }
 
+  // The final screen: every try's score and the total, with a button to send it to the high scores
   function endGame() {
-    score = Math.floor(score);
-    if (score > best) { best = score; newBest = score > 0; store.set(BEST_KEY, String(best)); }
-    if (stats.best >= 5) quip = "Five marshmallows in one dash. Snow is unstoppable.";
-    else if (stats.smashed === 0) quip = "Not one marshmallow burst. Snow prefers hugs.";
-    else if (stats.puffs >= 80) quip = "That's a lot of wishes on dandelions.";
-    else quip = pick(["Snow says: everyone gets a hug.", "Fluffy, fast, and fabulous.", "Back to the cloud for a nap.", "The clouds will be here tomorrow."]);
-    SFX.end();
-    music(null);
-    setState("over");
-    if (score > 0 && window.YvyScores) {
-      setTimeout(() => {
-        if (state === "over") YvyScores.show({ game: "cloud-dash", score, onPlayAgain: startGame, onClose: () => canvas.focus({ preventScroll: true }) });
-      }, 1500);
+    total = runs.reduce((a, b) => a + b, 0);
+    if (total > best) { best = total; newBest = total > 0; store.set(BEST_KEY, String(best)); }
+    mine = -1;
+    if (total > 0) {
+      top.push(total);
+      top.sort((a, b) => b - a);
+      top = top.slice(0, 5);
+      mine = top.indexOf(total);
+      store.set(TOP_KEY, JSON.stringify(top));
     }
+    SFX.sky();
+    if (song !== "title") music("title", true);
+    setState("final");
   }
 
   function popup(text, x, y, color) { popups.push({ text, x, y, t: 0, color: color || "#fff" }); }
@@ -599,13 +822,19 @@
     else if (state === "play") updatePlay(dt);
     else if (state === "poof") {
       snow.vy += GRAV * 0.6 * (dt / 1000); snow.y += snow.vy * (dt / 1000);
-      if (stateT > 1400) { if (tries <= 0) endGame(); else respawn(); }
+      if (stateT > (snow.saved ? 1000 : 1400)) { if (snow.saved) respawn(); else finishTry(); }
     }
-    if (state === "over" && stateT > 700 && overMenu.hidden) {
-      overMenu.hidden = false;
-      music("title", true);
-      document.getElementById("again").focus({ preventScroll: true });
+    else if (state === "cut") { if (stateT > CUT_MS) endCut(); }
+    else if (state === "out") {
+      // The countdown only runs while the game has focus, so stepping away doesn't lose the tries
+      const was = Math.ceil(OUT_SECS - outT / 1000);
+      if (document.hasFocus() && stateT > 700) outT += dt;
+      const left = Math.ceil(OUT_SECS - outT / 1000);
+      if (left < was && left > 0) tone(left <= 3 ? 990 : 740, 0, 0.06, "square", 0.025);
+      if (outT >= OUT_SECS * 1000) endGame();
     }
+    if (offlineT > 0) offlineT -= dt;
+    syncMenus();
     if (penny && state !== "paused") {
       penny.t += dt;
       const p = pennyPos(), k0 = ((penny.t - dt) / PENNY_MS) * 3 % 1, k1 = (penny.t / PENNY_MS) * 3 % 1;
@@ -882,50 +1111,155 @@
     if (chain > 1) text(`BURST x${chain}`, 190, 10, { size: 6, outline: false, color: "#c9b8f2" });
     bar(222, 8, 26, 4, snow.cool > 0 ? 1 - snow.cool / (DASH_MS + DASH_COOL) : 1, snow.cool > 0 ? "#a98fe6" : "#fff6c2", "#4a3a72");
     text("DASH", 235, 16, { size: 4, outline: false, color: "#c9b8f2" });
+    if (hug) sprite(IMG.heart, 253, 3, 1);
     for (let i = 0; i < TRIES; i++) { const hot = heartT > 0 && !reduceMotion && Math.floor(now / 90) % 2; sprite(i < tries ? IMG.feather : IMG.plucked, 272 + i * 14, 4 + (hot ? -1 : 0), 1); }
   }
 
-  function drawTitle(now) {
-    panel(14, 28, 292, 206);
-    text("Snow's Cloud Dash", W / 2, 52, { font: "logo", size: 34, color: "#c9b8f2", outline: INK, ow: 5 });
-    text("Run, puff and burst through the stars!", W / 2, 76, { size: 6, color: "#d4377f", outline: false });
-    const rows = [
-      [IMG.puff[0], "JUMP, THEN JUMP AGAIN TO FLAP", 1],
-      [IMG.mallow[0][0], "DASH TO BURST CRYSTAL MARSHMALLOWS", 0.7],
-      [IMG.mallow[1][1], "EACH BURST KEEPS THE DASH GOING", 0.7],
-      [IMG.heart, "HEARTS GIVE BACK A TRY", 1],
-    ];
-    rows.forEach(([img, label, s], i) => { const y = 96 + i * 17; centered(img, 38, y, s); text(label, 54, y, { size: 6, align: "left", color: INK, outline: false }); });
-    text("No dash? Don't touch a marshmallow!", 140, 168, { size: 5, color: "#7d5ad4", outline: false });
-    if (best) text(`BEST ${best}`, 296, 40, { size: 5, align: "right", color: "#7d5ad4", outline: false });
-    const b = reduceMotion ? 0 : Math.floor(now / 160) % 2;
-    ctx.drawImage(SNOW[b ? "calmup" : "calmdown"], 244, 136, 48, 42.7);
+  // Title: Snow's shadow in a glowing moon, floating daisies, big rainbow letters
+  const DAISY_SPOTS = [[36, 34, 0, 1], [262, 30, 1, 1], [24, 112, 2, 1], [298, 108, 0, 1], [76, 86, 1, 1], [250, 84, 2, 1], [120, 22, 2, 1], [212, 18, 0, 1]];
+  function daisies(now) {
+    DAISY_SPOTS.forEach(([x, y, c], i) => {
+      const t = reduceMotion ? 0 : now / 1000 + i * 1.3;
+      centered(DAISY[c][reduceMotion ? 0 : Math.floor(now / 140 + i) % 2], x + Math.sin(t * 0.9) * 6, y + Math.sin(t * 1.7) * 4, 1);
+    });
   }
-  function drawOver(now) {
-    panel(26, 34, 268, 198);
-    text("What a run!", W / 2, 58, { font: "logo", size: 34, color: "#c9b8f2", outline: INK, ow: 5 });
-    text(`SCORE ${score}`, W / 2, 84, { size: 10, color: INK, outline: false });
-    if (newBest) { if (reduceMotion || Math.floor(now / 300) % 2 === 0) text("NEW BEST!", W / 2, 99, { size: 7, color: "#ff5a3c", outline: false }); }
-    else text(`BEST ${best}`, W / 2, 99, { size: 7, color: "#7d5ad4", outline: false });
-    text(`RAN ${Math.floor(dist)}m   PUFFS ${stats.puffs}`, W / 2, 117, { size: 7, color: INK, outline: false });
-    text(`MALLOWS ${stats.smashed}   BEST BURST x${Math.max(1, stats.best)}`, W / 2, 130, { size: 7, color: INK, outline: false });
-    text(quip, W / 2, 146, { size: 5, color: "#7d5ad4", outline: false });
-    text(`RANK: ${rankFor(score).toUpperCase()}`, W / 2, 161, { size: 7, color: "#ff5a3c", outline: false });
-    ctx.drawImage(SNOW.calmrest, 40, 168, 48, 42.7);
+  function drawTitle(now) {
+    ctx.drawImage(PASTEL, 0, 0);
+    grid(reduceMotion ? 0 : now / 2600, 0.7, "#ffffff");
+    twinkles(now);
+    const mx = 160, my = 72, mr = 58;
+    const glow = ctx.createRadialGradient(mx - 12, my - 14, 4, mx, my, mr + 10);
+    glow.addColorStop(0, "#fffcff"); glow.addColorStop(0.45, "#ffe0f6"); glow.addColorStop(0.85, "#f0b8f0"); glow.addColorStop(1, "rgba(240, 184, 240, 0)");
+    ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(mx, my, mr + 10, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = "rgba(255, 226, 250, .75)"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(mx, my, mr, Math.PI * 0.95, Math.PI * 2.05); ctx.stroke();
+    // Snow rearing up, a rainbow streaming from her topknot
+    const w = reduceMotion ? 0 : now / 260;
+    ribbon(12, mx + 10, (x) => 22 + (mx + 10 - x) * 0.32 + Math.sin(x / 12 + w) * 4 * ((mx + 10 - x) / 140), 3, 70);
+    heroSnow("rear", mx + 6, 124, 0.9, -0.12 + (reduceMotion ? 0 : Math.sin(now / 900) * 0.02), 14);
+    // Clouds of mist along the bottom of the moon
+    [[96, 124, 20, 8], [124, 127, 22, 9], [160, 126, 26, 9], [198, 127, 22, 9], [226, 124, 18, 7], [110, 134, 26, 8], [210, 134, 26, 8], [160, 136, 34, 9]].forEach(([x, y, rx, ry], i) => {
+      ctx.fillStyle = i < 5 ? "rgba(255, 214, 246, .85)" : "rgba(255, 240, 252, .9)";
+      ctx.beginPath(); ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2); ctx.fill();
+    });
+    daisies(now);
+    rainbowWord("Snow's", mx, 129, 24, 6, true);
+    rainbowWord("CLOUD DASH", mx, 158, 41, 0, true);
+    if (best) text(`BEST ${best}`, 8, 10, { size: 5, align: "left", color: "#ffffff", outline: "#6a4cb0", ow: 2 });
+    if (titleStep === 1) {
+      text(touch ? "Tap left: jump, flap     Tap right: dash" : "Z or Space: jump, flap     X or Shift: dash", mx, 185, { font: "logo", size: 13, color: "#ffffff", outline: "#6a4cb0", ow: 3 });
+      text("DASH TO BURST THE CRYSTAL MARSHMALLOWS!", mx, 197, { size: 5, color: "#fff2b0", outline: "#6a4cb0", ow: 2 });
+    }
+  }
+  // Before each try: Snow's shadow runs across the grid while a daisy flies by, with a little saying
+  function cutDaisy(t) { const k = t / CUT_MS; return { x: 160 + Math.sin(k * Math.PI * 2) * 84, y: 66 + Math.sin(k * Math.PI * 4) * 16 }; }
+  function drawCut(now) {
+    const t = reduceMotion ? CUT_MS * 0.4 : stateT, k = t / CUT_MS;
+    ctx.drawImage(PASTEL, 0, 0);
+    grid(reduceMotion ? 0 : now / 500, 0.75, "#ffffff");
+    twinkles(now);
+    // A band of clouds on the horizon
+    for (let x = -10; x < W + 20; x += 22) { ctx.fillStyle = "rgba(255, 255, 255, .7)"; ctx.beginPath(); ctx.ellipse(x - ((now / 40) % 22) * (reduceMotion ? 0 : 1), HZ - 3, 16, 7, 0, 0, Math.PI * 2); ctx.fill(); }
+    // Snow's shadow, running with her rainbow behind her
+    const sx = -50 + k * 430, gy = 192, run = reduceMotion ? 0 : Math.floor(t / 80) % 2;
+    ribbon(sx - 330, sx - 22, (x) => gy - 30 + Math.sin(x / 16 + now / 120) * 1.5, 2, 120);
+    heroSnow(run ? "run1" : "run0", sx, gy, 0.55, 0, 8);
+    // The daisy, with a trail of sparkles
+    for (let i = 8; i >= 1; i--) { const p = cutDaisy(t - i * 70); ctx.globalAlpha = (1 - i / 9) * 0.8; ctx.fillStyle = i % 2 ? "#ffffff" : "#ffb8e4"; ctx.fillRect(Math.round(p.x) - 1, Math.round(p.y) + 2, 2, 2); }
+    ctx.globalAlpha = 1;
+    const f = cutDaisy(t);
+    centered(DAISY[runs.length % 3][reduceMotion ? 0 : Math.floor(now / 110) % 2], f.x, f.y, 2);
+    sparkles(f.x, f.y, 20, now, "#ffffff");
+    fancy(`~ ${ORD[runs.length]} Feather ~`, 160, 20, 17, "#ffffff", "center", "#8a5ad8");
+    const lines = wrapFancy(quote, 290, 15);
+    lines.forEach((l, i) => fancy(l, 160, 222 - (lines.length - 1 - i) * 15, 15, "#6a4cb0", "center", "#ffffff"));
+    if (stateT > 600) text(touch ? "TAP TO SKIP" : "Z TO SKIP", 314, 8, { size: 4, align: "right", color: "#ffffff", outline: false });
+    // Fade in, and out to white
+    if (!reduceMotion) {
+      if (stateT < 350) { ctx.fillStyle = `rgba(255, 246, 255, ${1 - stateT / 350})`; ctx.fillRect(0, 0, W, H); }
+      if (stateT > CUT_MS - 300) { ctx.fillStyle = `rgba(255, 246, 255, ${(stateT - CUT_MS + 300) / 300})`; ctx.fillRect(0, 0, W, H); }
+    }
+  }
+  // A soft rainbow across the sky for the score screens
+  function rainbowBand() {
+    ctx.globalAlpha = 0.8;
+    ["#ffc4d4", "#ffdcb4", "#fff2b0", "#c8f4c4", "#c0f2ee", "#c8e0ff", "#e0d0ff"].forEach((c, i) => { ctx.fillStyle = c; ctx.fillRect(0, 84 + i * 8, W, 8); });
+    ctx.globalAlpha = 1;
+  }
+  function scoreRows(now, done) {
+    ORD.forEach((o, i) => {
+      const y = 10 + i * 22, has = i < runs.length;
+      pill(22, y, 254, 18, i % 2 ? "rgba(246, 168, 222, .9)" : "rgba(176, 150, 238, .9)", "rgba(255, 255, 255, .9)");
+      fancy(`${o} Feather:`, 128, y + 9, 14, "#ffffff", "right", "#7a54c8");
+      if (has) text(String(runs[i]), 148, y + 10, { size: 9, align: "left", color: "#ffffff", outline: "#6a4cb0", ow: 2 });
+      else if (done) text("-", 148, y + 10, { size: 9, align: "left", color: "#ffffff", outline: false });
+      if (has && i === runs.length - 1 && state === "out") sparkles(244, y + 9, 8, now, "#ffffff");
+    });
+  }
+  function drawOut(now) {
+    ctx.drawImage(PASTEL, 0, 0);
+    rainbowBand();
+    grid(0, 0.75, "#ffffff");
+    twinkles(now);
+    scoreRows(now, false);
+    // Snow sitting on a cloud, knocked silly: X eyes, wings drooping, a dizzy wobble and stars going around her head
+    [[160, 222, 64, 14], [118, 214, 30, 12], [204, 214, 32, 13], [160, 210, 38, 12]].forEach(([x, y, rx, ry], i) => { ctx.fillStyle = i ? "#ffffff" : "#e4d8f8"; ctx.beginPath(); ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2); ctx.fill(); });
+    const ang = -0.1 + (reduceMotion ? 0 : Math.sin(now / 520) * 0.07), kk = 1.6, ox = 160, oy = 214;
+    ctx.save();
+    ctx.translate(ox, oy);
+    ctx.rotate(ang);
+    ctx.drawImage(SNOW.hurtdown, -36 * kk, -60 * kk, 72 * kk, 64 * kk);
+    ctx.restore();
+    const hx = ox + Math.cos(ang) * 14 * kk - Math.sin(ang) * -46 * kk, hy = oy + Math.sin(ang) * 14 * kk + Math.cos(ang) * -46 * kk;
+    for (let i = 0; i < 4; i++) {
+      const a = (reduceMotion ? 0 : now / 340) + (i * Math.PI * 2) / 4, x = Math.round(hx + Math.cos(a) * 22), y = Math.round(hy - 8 + Math.sin(a) * 6);
+      ctx.fillStyle = "#8a6ad0"; ctx.fillRect(x - 4, y - 1, 9, 3); ctx.fillRect(x - 1, y - 4, 3, 9);
+      ctx.fillStyle = Math.sin(a) > 0 ? "#ffe27c" : "#fff6c2"; ctx.fillRect(x - 3, y, 7, 1); ctx.fillRect(x, y - 3, 1, 7); ctx.fillRect(x - 1, y - 1, 3, 3);
+    }
+    const left = Math.max(1, Math.ceil(OUT_SECS - outT / 1000));
+    fancy("Continue?", 150, 100, 24, "#6a4cb0", "right", "#ffffff");
+    text(String(left), 172, 100, { font: "logo", size: 34, color: "#fff2b0", outline: "#6a4cb0", ow: 5 });
+    if (stateT < 400 && !reduceMotion) { ctx.fillStyle = `rgba(255, 246, 255, ${1 - stateT / 400})`; ctx.fillRect(0, 0, W, H); }
+  }
+  function drawFinal(now) {
+    ctx.drawImage(PASTEL, 0, 0);
+    rainbowBand();
+    grid(0, 0.75, "#ffffff");
+    twinkles(now);
+    scoreRows(now, true);
+    // The total
+    pill(12, 78, 296, 32, "rgba(160, 128, 232, .95)", "#ffffff");
+    text("FINAL:", 22, 95, { font: "logo", size: 20, align: "left", color: "#ffffff", outline: "#6a4cb0", ow: 3 });
+    text(String(total), 148, 95, { font: "logo", size: 30, color: "#ffffff", outline: "#e060b8", ow: 4 });
+    sparkles(148, 94, 34, now, "#ffffff");
+    if (newBest) { if (reduceMotion || Math.floor(now / 300) % 2 === 0) text("NEW BEST!", 160, 119, { size: 7, color: "#fff2b0", outline: "#6a4cb0", ow: 2 }); }
+    else text(`RANK: ${rankFor(total).toUpperCase()}`, 160, 119, { size: 6, color: "#fff2b0", outline: "#6a4cb0", ow: 2 });
+    if (offlineT > 0) { pill(40, 113, 240, 12, "rgba(106, 76, 176, .95)", "#ffffff"); text("COULDN'T REACH THE HIGH SCORES. TRY AGAIN!", 160, 119.5, { size: 4, color: "#ffffff", outline: false }); }
+    // This browser's own top five
+    pill(104, 126, 112, 13, "rgba(246, 168, 222, .95)", "#ffffff");
+    fancy("Your high scores", 160, 133, 12, "#ffffff", "center", "#7a54c8");
+    ctx.fillStyle = "rgba(160, 128, 232, .55)"; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(70, 141, 180, 64, 8) : ctx.rect(70, 141, 180, 64); ctx.fill();
+    for (let i = 0; i < 5; i++) {
+      const y = 144 + i * 12, me = i === mine;
+      pill(78, y, 164, 10, me ? "rgba(246, 130, 210, .95)" : "rgba(176, 150, 238, .9)");
+      text(top[i] != null ? String(top[i]) : "---", 160, y + 5.5, { size: 6, color: "#ffffff", outline: "#6a4cb0", ow: 1.5 });
+    }
   }
 
   function draw(now) {
     ctx.setTransform(K, 0, 0, K, 0, 0);
     ctx.imageSmoothingEnabled = false;
+    if (state === "title") { drawTitle(now); return; }
+    if (state === "cut") { drawCut(now); return; }
+    if (state === "out") { drawOut(now); return; }
+    if (state === "final") { drawFinal(now); return; }
     if (shakeT > 0) ctx.translate(Math.round(rand(-2, 2)), Math.round(rand(-2, 2)));
     drawScene(now);
-    if (state === "title") { drawTitle(now); return; }
     drawFx();
     drawHud(now);
     if (state === "ready") text(stateT < 1000 ? "Ready?" : "GO!", W / 2, 84, { font: "logo", size: 44, color: "#ffd23f", outline: INK, ow: 6 });
-    else if (state === "poof" && tries > 0) text(`${tries} ${tries > 1 ? "TRIES" : "TRY"} LEFT`, W / 2, 100, { size: 8, color: "#fff6c2" });
     else if (state === "paused") drawPaused();
-    else if (state === "over") drawOver(now);
+    // Fade to white before the score screen
+    if (state === "poof" && !snow.saved && stateT > 1000 && !reduceMotion) { ctx.setTransform(K, 0, 0, K, 0, 0); ctx.fillStyle = `rgba(255, 246, 255, ${Math.min(1, (stateT - 1000) / 400)})`; ctx.fillRect(0, 0, W, H); }
   }
 
   /* ---------- Input ---------- */
@@ -949,13 +1283,31 @@
   pause = () => { pauseOnly(); if (state === "paused") hush(); };
   resume = () => { resumeOnly(); if (state !== "paused") music(song); };
   window.addEventListener("blur", () => { if (state === "paused") hush(); });
+  // Click, tap, Space or Z on the screens between runs
   function primary() {
     if (scoresOpen()) return;
     if (state === "paused") resume();
-    else if (state === "over" && stateT > 900) startGame();
+    else if (state === "title") titleNext();
+    else if (state === "cut" && stateT > 500) endCut();
+    else if (state === "out" && stateT > 900) nextTry();
+    else if (state === "final" && stateT > 900) startGame();
   }
-  document.getElementById("start").addEventListener("click", startGame);
+  function titleNext() {
+    if (titleStep === 0) { titleStep = 1; startBtn.textContent = "\u2728 Start dashing! \u2728"; SFX.sky(); }
+    else startGame();
+  }
+  startBtn.addEventListener("click", titleNext);
+  document.getElementById("nextTry").addEventListener("click", nextTry);
+  document.getElementById("stopTry").addEventListener("click", () => { if (state === "out") endGame(); });
   document.getElementById("again").addEventListener("click", startGame);
+  document.getElementById("submit").addEventListener("click", () => {
+    if (!window.YvyScores || total <= 0 || submitted) return;
+    submitted = true;
+    syncMenus();
+    const asked = YvyScores.show({ game: "cloud-dash", score: total, onPlayAgain: startGame, onClose: () => { syncMenus(); document.getElementById("again").focus({ preventScroll: true }); } });
+    // If the high scores can't be reached, bring the button back and say so
+    Promise.resolve(asked).then(() => { if (!scoresOpen() && state === "final") { submitted = false; offlineT = 3500; } });
+  });
 
   // Touch: left side of the screen jumps (hold for higher), right side dashes
   const held = new Map();
@@ -983,7 +1335,7 @@
     const key = e.key.toLowerCase();
     let handled = true;
     if (playing() && MOVES[key]) keys[MOVES[key]] = 1;
-    else if (key === " " || key === "enter") { if (!e.repeat) primary(); }
+    else if (key === " " || key === "enter" || MOVES[key] === "jump") { if (!e.repeat) primary(); }
     else if (key === "m") setMuted(!muted);
     else if (key === "p") (state === "paused" ? resume() : pause());
     else if (key === "escape") {

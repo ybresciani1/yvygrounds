@@ -7,7 +7,7 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☁️</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Chewy&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Chewy&family=Press+Start+2P&family=Princess+Sofia&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../arcade.css?v=2026-12-20d">
   <style>
     /* The bottom corners belong to the touch buttons, so sound and pause live up top */
@@ -39,6 +39,20 @@
     .mute, .pause, .arcade-menu button { touch-action: manipulation; }
     .arcade-menu button { font-size: max(2.2cqw, 8px); padding: max(2cqw, 9px) max(2.6cqw, 8px); }
     .stage { user-select: none; -webkit-user-select: none; }
+
+    /* Dreamy pill buttons for the title, "Continue?" and final screens */
+    .arcade-menu.dream { gap: 3cqw; }
+    .arcade-menu.dream button {
+      padding: max(1cqw, 3px) max(3.4cqw, 12px) max(1.3cqw, 4px);
+      border: max(.3cqw, 2px) solid rgba(255, 228, 250, .8); border-radius: 99px;
+      background: linear-gradient(#e2c8fc, #b090ee); color: #fff; border-color: #fff;
+      font: max(3.6cqw, 13px)/1.1 "Princess Sofia", "Chewy", cursive;
+      text-shadow: 0 0 .9cqw #a050d0, 0 0 .3cqw #a050d0;
+      box-shadow: 0 0 1.8cqw rgba(255, 255, 255, .8);
+    }
+    .arcade-menu.dream button:active { transform: translateY(.3cqw); box-shadow: 0 0 1cqw rgba(255, 255, 255, .8); }
+    .arcade-menu.dream button.hot { background: linear-gradient(#ffb8e8, #f07acc); font-family: "Chewy", cursive; font-size: max(3.2cqw, 12px); letter-spacing: .05em; }
+    .arcade-menu.dream button.quiet { background: linear-gradient(#c8b8ee, #9c88d8); }
     .scores-input { user-select: text; -webkit-user-select: text; }
 
     /* Phone held sideways: fit the whole game on the screen, buttons and all */
@@ -56,13 +70,20 @@
 
   <div class="stage">
     <canvas id="game" width="960" height="720" tabindex="0"
-      aria-label="Snow's Cloud Dash. Snow the fluffy Silkie runs across the clouds with a rainbow behind her. Jump, and jump again in the air to flap. Dash to burst through crystal marshmallows, which have a hard rock-candy crust; touching one without a dash costs a try. Collect dandelion puffs, and hearts give back a try."></canvas>
-    <!-- Menus sit at the bottom of the title and results panels (positions match the canvas layout) -->
-    <div class="arcade-menu" id="menu" style="top: 84%; bottom: auto;">
-      <button type="button" id="start">☁️ Start!</button>
+      aria-label="Snow's Cloud Dash. Snow the fluffy Silkie runs across the clouds with a rainbow behind her. Jump, and jump again in the air to flap. Dash to burst through crystal marshmallows, which have a hard rock-candy crust; touching one without a dash ends the try. Collect dandelion puffs, and a heart saves Snow from one bump. Three tries add up to the final score."></canvas>
+    <!-- Buttons for the title, "Continue?" and final screens (positions match the canvas layout) -->
+    <div class="arcade-menu dream" id="menu" style="bottom: 1.6%;">
+      <button type="button" id="start">✨ Click to play! ✨</button>
     </div>
-    <div class="arcade-menu" id="overMenu" style="top: 82%; bottom: auto;" hidden>
-      <button type="button" id="again">☁️ Play again!</button>
+    <div class="arcade-menu dream" id="outMenu" style="bottom: 1.6%; justify-content: space-between; padding: 0 6cqw;" hidden>
+      <button type="button" id="stopTry" class="quiet">Stop here</button>
+      <button type="button" id="nextTry">✨ Next try!</button>
+    </div>
+    <div class="arcade-menu dream" id="submitMenu" style="top: 35.4%; bottom: auto; left: auto; right: 13.5%; padding: 0;" hidden>
+      <button type="button" id="submit" class="hot">SUBMIT!</button>
+    </div>
+    <div class="arcade-menu dream" id="overMenu" style="bottom: 1.6%;" hidden>
+      <button type="button" id="again">✨ Dash again! ✨</button>
     </div>
     <div class="pad" id="pad" hidden>
             <button type="button" class="pour" id="padJump">JUMP</button>
@@ -72,10 +93,10 @@
     <button class="mute" id="mute" type="button" aria-pressed="false" aria-label="Mute sound">🔊</button>
   </div>
 
-  <p class="arcade-help">Snow is off across the clouds! <kbd>Space</kbd>, <kbd>↑</kbd> or <kbd>Z</kbd> jumps (hold for higher), and pressing it again in the air flaps for a second jump. <kbd>X</kbd>, <kbd>Shift</kbd> or <kbd>→</kbd> dashes. A dash bursts right through the crystal marshmallows (giant marshmallows with a hard rock-candy crust), and every one you burst keeps the dash going and gives back the flap. Some clouds have a second cloud floating above them that Snow can run under or hop onto, and some have heavy clouds hanging low from the sky. Touch a marshmallow without dashing, run into the front of any cloud, or fall, and it costs a try. Dandelion puffs are points, and hearts give a try back. On a phone, tap the left side to jump and the right side to dash, or use the buttons. <kbd>P</kbd> pauses, <kbd>M</kbd> mutes.</p>
+  <p class="arcade-help">Snow is off across the clouds! <kbd>Space</kbd>, <kbd>↑</kbd> or <kbd>Z</kbd> jumps (hold for higher), and pressing it again in the air flaps for a second jump. <kbd>X</kbd>, <kbd>Shift</kbd> or <kbd>→</kbd> dashes. A dash bursts right through the crystal marshmallows (giant marshmallows with a hard rock-candy crust), and every one you burst keeps the dash going and gives back the flap. Some clouds have a second cloud floating above them that Snow can run under or hop onto, and some have heavy clouds hanging low from the sky. Touch a marshmallow without dashing, run into the front of any cloud, or fall, and that try is over. Snow gets three tries (her three feathers), each a fresh run from the start, and their scores add up to your final score; after each one you can keep going or stop there. Dandelion puffs are points, and a heart is a hug that saves Snow from one bump. On a phone, tap the left side to jump and the right side to dash, or use the buttons. <kbd>P</kbd> pauses, <kbd>M</kbd> mutes.</p>
 
   <script src="../scores.js"></script>
   <script src="../fullscreen.js?v=2026-12-20e"></script>
-  <script src="game.js?v=2026-12-20c"></script>
+  <script src="game.js?v=2026-12-21k"></script>
 </body>
 </html>
