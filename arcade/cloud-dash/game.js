@@ -566,6 +566,15 @@
   const hard = () => clamp(dist / 3000, 0, 1);
 
   /* ---------- Building the sky ahead ---------- */
+  // After bursting one, the dash keeps going ~0.33s and comes back ~0.12s later; this leaves
+  // about a third of a second more to press it again, at any speed
+  const mallowGap = () => Math.max(230, speed * 1.05 + 40);
+  function addMallow(x, y) {
+    const gap = mallowGap();
+    if (things.some((q) => q.kind === "mallow" && Math.abs(q.x - x) < gap)) return false;
+    things.push({ kind: "mallow", x, y, t: rand(0, 1000), v: Math.random() < 0.5 ? 1 : 0 });
+    return true;
+  }
   function addPlatform(x, y, w) {
     const kind = Math.random() < 0.25 + hard() * 0.25 ? "rainbow" : "cloud";
     plats.push({ x, y, w, kind, h: kind === "rainbow" ? 20 : 26 });
@@ -573,8 +582,9 @@
     // Marshmallows stay clear of where Snow lands, and far enough apart for the dash to come back
     if (w > 150 && Math.random() < 0.35 + hard() * 0.45) {
       const c1 = x + rand(100, Math.min(w - 40, 170));
-      things.push({ kind: "mallow", x: c1, y: y - 13, t: rand(0, 1000), v: Math.random() < 0.5 ? 1 : 0 });
-      if (c1 + 220 < x + w - 40 && hard() > 0.25 && Math.random() < 0.6) things.push({ kind: "mallow", x: c1 + rand(Math.max(220, speed * 0.75), Math.max(230, x + w - 40 - c1)), y: y - 13 - (Math.random() < 0.5 ? 0 : 34), t: rand(0, 1000), v: Math.random() < 0.5 ? 1 : 0 });
+      addMallow(c1, y - 13);
+      const gap = mallowGap();
+      if (c1 + gap < x + w - 40 && hard() > 0.25 && Math.random() < 0.6) addMallow(c1 + rand(gap, x + w - 40 - c1), y - 13 - (Math.random() < 0.5 ? 0 : 34));
     }
     if (Math.random() < 0.55) {
       const n = 7, T = (2 * JUMP) / GRAV;
@@ -605,7 +615,7 @@
       clearThings(ux, ux + uw, uy, uy + 18);
       plats.push({ x: ux, y: uy, w: uw, kind: "high", h: 18 });
       if (Math.random() < 0.6) { const n = Math.floor(uw / 24); for (let i = 0; i < n; i++) things.push({ kind: "puff", x: ux + 12 + i * 22, y: uy - 18, t: i * 90 }); }
-      if (uw > 200 && Math.random() < 0.4 + hard() * 0.3) { clearThings(ux + uw * 0.6 - 30, ux + uw * 0.6 + 30, uy - 40, uy); things.push({ kind: "mallow", x: ux + uw * 0.6, y: uy - 13, t: rand(0, 1000), v: Math.random() < 0.5 ? 1 : 0 }); }
+      if (uw > 200 && Math.random() < 0.4 + hard() * 0.3) { clearThings(ux + uw * 0.6 - 30, ux + uw * 0.6 + 30, uy - 40, uy); addMallow(ux + uw * 0.6, uy - 13); }
     } else if (dist > 250 && r < 0.55 + hard() * 0.25) {
       const hw = rand(60, Math.min(160, room)), hx = start + rand(0, room - hw), bottom = y - rand(34, 42);
       clearThings(hx, hx + hw, 0, bottom);
