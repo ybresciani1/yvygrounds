@@ -37,6 +37,7 @@
   const wardBtn = document.getElementById("wardBtn");
   const overWard = document.getElementById("overWard");
   const stage = canvas.parentElement;
+  const skipBtn = document.getElementById("skipIntro");
   const embedded = window.self !== window.top;
   if (embedded) document.body.classList.add("embedded");
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -670,9 +671,9 @@
     }
   }
   const muteOnly = setMuted;
-  setMuted = (on) => { muteOnly(on); song(!on && (state === "title" || playing()) && heard); };
+  setMuted = (on) => { muteOnly(on); song(!on && (state === "title" || state === "intro" || playing()) && heard); };
   let heard = false;   // browsers only allow sound after the first tap or key
-  const firstTouch = () => { if (heard) return; heard = true; audio(); if (state === "title") song(true); };
+  const firstTouch = () => { if (heard) return; heard = true; audio(); if (state === "title" || state === "intro") song(true); };
   window.addEventListener("pointerdown", firstTouch, true);
   window.addEventListener("keydown", firstTouch, true);
   document.addEventListener("visibilitychange", () => { if (document.hidden) song(false); else if (state !== "paused" && state !== "over") song(heard); });
@@ -695,7 +696,8 @@
     { at: 4200, name: "The Cosmic Garden", adds: "", tip: "Everything at once. Go, Riot, go!", neb: ["#ff5a8a", "#5cc8f2", "#7ed957"] },
   ];
   const STAR_MS = 5500, PUFF_MS = 12000, CHARM_MS = 8000, DUST_MS = 6000, SNOOZE_MS = 5000;
-  let state = "title";          // title, launch, ready, play, down, paused, over
+  let state = /[?&]intro=0\b/.test(location.search) ? "title" : "intro";   // intro, title, launch, ready, play, down, paused, over
+  let scene = 0, sceneT = 0, titleFlash = 0;
   let titleStep = 0, boomed = false, toasts = [], newGear = [], lastHitAt = 0;
   const LAUNCH_MS = 2700;
   let pausedFrom = "play", pausedT = 0, stateT = 0;
@@ -724,6 +726,7 @@
   }
   function syncMenus() {
     const t = state === "title";
+    skipBtn.hidden = state !== "intro";
     menu.hidden = !t;
     sideMenu.hidden = !t || titleStep !== 0;
     startBtn.textContent = titleStep ? "🚀 Blast off!" : "✨ Click to play! ✨";
@@ -1143,7 +1146,10 @@
     stateT += dt;
     songTick();
     const s = dt / 1000;
-    if (state === "launch") {
+    if (titleFlash > 0) titleFlash -= dt;
+    if (state === "intro") updateIntro(dt);
+    if (state === "title") updatePeek(dt);
+    else if (state === "launch") {
       if (!boomed && stateT > LAUNCH_MS * 0.58) { boomed = true; SFX.blast(); }
       if (stateT >= LAUNCH_MS) { setState("ready"); riot.dx = -120; }
     } else if (state === "ready") {
@@ -1528,6 +1534,71 @@
   }
   // Snacks floating around the title, like little moons
   const FLOATERS = [[() => IMG.corn, 40, 44, 1.5, "#fff6c2"], [() => IMG.worm[0], 270, 56, 1.3, "#ffd6a0"], [() => IMG.fruit, 52, 118, 1, "#e6a8ff"], [() => IMG.gold, 262, 124, 0.9, "#ffe27c"], [() => IMG.heart, 92, 18, 0.8, "#ffd6e6"], [() => IMG.puff, 226, 18, 0.8, "#ffffff"]];
+  // Beyonce sneaks a peek at the title now and then, just her head, from a side or from below the planet
+  const PEEK = { sx: 32, sw: 34, sh: 40, s: 1.2 };
+  let peek = { phase: "wait", t: 0, wait: 2500 }, shooed = [];
+  function newPeek(wait) {
+    const side = pick(["left", "right", "bottom"]);
+    peek = { phase: "wait", t: 0, wait, side, flip: side === "right" || (side === "bottom" && Math.random() < 0.5),
+      x: side === "bottom" ? pick([rand(10, 30), rand(254, 270)]) : 0, y: side === "left" ? rand(44, 120) : rand(96, 132), stay: rand(1600, 2600), k: 0 };
+  }
+  newPeek(2500);
+  // Where her head is, with k of it showing (0 hidden, 1 all the way in)
+  function peekBox(k) {
+    const w = PEEK.sw * PEEK.s, h = PEEK.sh * PEEK.s;
+    if (peek.side === "left") return { x: -w + k * w * 0.86, y: peek.y, w, h };
+    if (peek.side === "right") return { x: W - k * w * 0.86, y: peek.y, w, h };
+    return { x: peek.x, y: H - k * h * 0.8, w, h };
+  }
+  function updatePeek(dt) {
+    for (let i = shooed.length - 1; i >= 0; i--) { const q = shooed[i]; q.t += dt; q.x += q.vx * dt; q.y += q.vy * dt; if (q.kind === "feather") q.vy = Math.min(q.vy + 0.00004 * dt, 0.03); if (q.t > q.life) shooed.splice(i, 1); }
+    peek.t += dt;
+    const p = peek;
+    if (p.phase === "wait") { p.k = 0; if (p.t > p.wait) { p.phase = "in"; p.t = 0; } }
+    else if (p.phase === "in") { p.k = reduceMotion ? 1 : 1 - Math.pow(1 - Math.min(1, p.t / 700), 2); if (p.t > 700) { p.phase = "stay"; p.t = 0; } }
+    else if (p.phase === "stay") { p.k = 1; if (p.t > p.stay) { p.phase = "out"; p.t = 0; } }
+    else if (p.phase === "out") { p.k = reduceMotion ? 0 : 1 - Math.min(1, p.t / 500); if (p.t > 500) newPeek(rand(3000, 7000)); }
+    else if (p.phase === "run") { p.k = reduceMotion ? 0 : Math.max(0, p.from * (1 - p.t / 160)); if (p.t > 160) newPeek(rand(5000, 9000)); }
+  }
+  // Tapped! BAWK, a puff of dust, a couple of feathers, and she's gone
+  function shooPeek(x, y) {
+    const p = peek;
+    if (p.phase !== "in" && p.phase !== "stay" && p.phase !== "out") return false;
+    const b = peekBox(p.k);
+    if (p.k < 0.25 || x < b.x - 6 || x > b.x + b.w + 6 || y < b.y - 6 || y > b.y + b.h + 6) return false;
+    const cx = b.x + b.w / 2, cy = b.y + b.h / 2;
+    for (let i = 0; i < 10; i++) { const a = rand(0, Math.PI * 2), v = rand(0.02, 0.06); shooed.push({ kind: "dust", x: cx + Math.cos(a) * 8, y: cy + Math.sin(a) * 8, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 0.01, r: rand(3, 7), t: 0, life: rand(400, 700) }); }
+    for (let i = 0; i < 3; i++) shooed.push({ kind: "feather", x: cx + rand(-8, 8), y: cy + rand(-10, 4), vx: rand(-0.02, 0.02), vy: rand(-0.03, -0.01), t: 0, life: 1400, n: i });
+    shooed.push({ kind: "bawk", x: clamp(cx, 30, W - 30), y: clamp(cy - 18, 20, 180), vx: 0, vy: -0.015, t: 0, life: 900 });
+    p.from = p.k; p.phase = "run"; p.t = 0;
+    if (heard) SFX.bey();
+    return true;
+  }
+  function drawPeek(now) {
+    const p = peek;
+    if (p.k > 0) {
+      const b = peekBox(p.k), run = p.phase === "run";
+      ctx.save();
+      ctx.translate(Math.round(b.x + b.w / 2 + (run && !reduceMotion ? rand(-1, 1) : 0)), Math.round(b.y + b.h / 2));
+      if (p.flip) ctx.scale(-1, 1);
+      // A little head tilt while she watches
+      const tilt = p.phase === "stay" && !reduceMotion ? Math.sin(p.t / 260) * 0.08 : 0;
+      ctx.rotate((p.side === "bottom" ? 0 : 0.12) + tilt);
+      ctx.drawImage(BEY[run ? "hurtrest" : "calmrest"], PEEK.sx, 0, PEEK.sw, PEEK.sh, -b.w / 2, -b.h / 2, b.w, b.h);
+      ctx.restore();
+    }
+    shooed.forEach((q) => {
+      const f = 1 - q.t / q.life;
+      ctx.globalAlpha = Math.max(0, f);
+      if (q.kind === "dust") { ctx.fillStyle = "#e6d6c0"; ctx.beginPath(); ctx.arc(q.x, q.y, q.r * (1.3 - f * 0.5), 0, Math.PI * 2); ctx.fill(); }
+      else if (q.kind === "feather") {
+        ctx.save(); ctx.translate(Math.round(q.x + Math.sin(q.t / 200 + q.n) * 5), Math.round(q.y)); ctx.rotate(Math.sin(q.t / 200 + q.n) * 0.6);
+        ctx.fillStyle = q.n % 2 ? "#3a2418" : "#8a5428"; ctx.beginPath(); ctx.ellipse(0, 0, 2.2, 4.5, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#c88a48"; ctx.fillRect(0, -4, 1, 8); ctx.restore();
+      } else text("BAWK!", q.x, q.y, { font: "logo", size: 14, color: "#ff5a6a", outline: "#3a2080", ow: 3 });
+    });
+    ctx.globalAlpha = 1;
+  }
   function drawTitle(now) {
     ctx.drawImage(TITLE_BG, 0, 0);
     twinkles(now);
@@ -1545,6 +1616,7 @@
     riotAt("calm" + wing, rx, ry, S, now);
     ctx.restore();
     FLOATERS.forEach(([img, x, y, sc, col], i) => { const yy = y + (reduceMotion ? 0 : Math.sin(now / 560 + i * 1.3) * 3); centered(img(), x, yy, sc); sparkles(x, yy, 11 + sc * 3, now + i * 300, col); });
+    drawPeek(now);
     rainbowWord("Riot's", 160, 126, 22, 6);
     rainbowWord("SPACE FLAP", 160, 155, 40, 0);
     if (best) text(`BEST ${best}`, 8, 10, { size: 5, align: "left", color: "#ffffff", outline: "#3a2080", ow: 2 });
@@ -1552,7 +1624,297 @@
       text(touch ? "Drag up and down to steer.  Tap tomatoes to pluck!" : "UP / DOWN (or W / S): steer      X or click: pluck tomatoes", 160, 184, { font: "logo", size: 12, color: "#ffffff", outline: "#3a2080", ow: 3 });
       text("SNACKS BUILD YOUR MULTIPLIER. DODGE ROCKS (AND BEYONCE)!", 160, 197, { size: 5, color: "#fff2b0", outline: "#3a2080", ow: 2 });
     }
+    if (titleFlash > 0) { ctx.fillStyle = `rgba(255, 250, 255, ${Math.min(1, titleFlash / 700)})`; ctx.fillRect(0, 0, W, H); }
   }
+  /* ---------- The story intro: how Riot ended up in space ---------- */
+  const TYPE_MS = 30;
+  const STORY = [
+    { text: "One starry night in the garden, the whole coop was fast asleep... except Riot." },
+    { text: "Way up high, something sparkled. Mealworms! Corn! Passion fruit! A whole trail of snacks, floating between the stars!", cue: [[300, () => SFX.puff()]] },
+    { text: "So Riot borrowed the rocket from the garden shed. (Nobody knows why there was a rocket in the garden shed.)", cue: [[500, () => SFX.mile()]] },
+    { text: "Beyonce saw the whole thing. And the top hen of the coop does NOT like being left out.", cue: [[450, () => SFX.bey()]] },
+    { text: "3... 2... 1... Up, up and away! Next stop: the snacks of outer space!", min: 3200, cue: [[0, () => SFX.rumble()], [1100, () => SFX.blast()]] },
+    { text: "Beyonce got to work: a forked stick, Yvy's stretchy garden hose, and one VERY determined hen.", min: 3000, cue: [[1250, () => SFX.pluckMiss()], [1600, () => tone(300, 160, 1.1, "triangle", 0.05)]] },
+    { text: "BOING! Beyonce was already top hen of the coop. Now she was going to be top hen of the ENTIRE universe!", min: 2600, cue: [[200, () => SFX.beyBonk()], [700, () => SFX.bey()]] },
+  ];
+  // Where Riot's rocket is, ms after the blast-off page starts
+  const launchAt = (ms) => { const l = Math.max(0, ms - 1100) / 1000, r = l * l * 160; return { x: 64 + r * 0.42, y: 161 - r }; };
+  // The slingshot: a forked stick stuck in the grass, with the garden hose for a band
+  const SLING = { x: 150, base: 160, l: [136, 94], r: [166, 94], rest: [151, 100], pulled: [122, 134] };
+  function slingshot(pocket, front) {
+    const band = (arm) => { ctx.strokeStyle = "#2f8a46"; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(arm[0], arm[1]); ctx.lineTo(pocket[0], pocket[1]); ctx.stroke(); ctx.strokeStyle = "#6cd07a"; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(arm[0], arm[1] - 1); ctx.lineTo(pocket[0], pocket[1] - 1); ctx.stroke(); };
+    if (front) { band(SLING.l); return; }
+    ctx.lineCap = "round";
+    ctx.strokeStyle = "#5a3a22"; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(SLING.x, SLING.base); ctx.lineTo(SLING.x, 122); ctx.lineTo(SLING.l[0], SLING.l[1]); ctx.moveTo(SLING.x, 122); ctx.lineTo(SLING.r[0], SLING.r[1]); ctx.stroke();
+    ctx.strokeStyle = "#8a6038"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(SLING.x - 1, SLING.base); ctx.lineTo(SLING.x - 1, 122); ctx.lineTo(SLING.l[0] - 1, SLING.l[1]); ctx.stroke();
+    ctx.lineCap = "butt";
+    band(SLING.r);
+  }
+  // Riot's rainbow, still fading in the sky where the rocket went
+  function rocketTrail() {
+    for (let q = 1100; q < 2600; q += 16) { const p = launchAt(q); ctx.globalAlpha = 0.06 + 0.12 * Math.min(1, (q - 1100) / 700); RAINBOW.forEach((c, i) => { ctx.fillStyle = c; ctx.fillRect(Math.round(p.x - 9 + i * 3), Math.round(p.y), 3, 6); }); }
+    ctx.globalAlpha = 1;
+  }
+  function updateIntro(dt) {
+    const sc = STORY[scene], prev = sceneT, done = sc.text.length * TYPE_MS;
+    sceneT += dt;
+    if (heard) (sc.cue || []).forEach(([at, fn]) => { if (prev <= at && sceneT > at) fn(); });
+    // A soft blip as the words type out
+    if (heard && !reduceMotion && sceneT < done) {
+      const a = Math.floor(prev / TYPE_MS), b = Math.floor(sceneT / TYPE_MS);
+      if (b > a && b % 2 === 0 && sc.text[b] && sc.text[b] !== " ") tone(1100 + (b % 5) * 70, 0, 0.025, "square", 0.012);
+    }
+    if (sceneT > Math.max(done, sc.min || 0) + 2600) introNext();
+  }
+  // Click, tap, Space or Enter: finish the line, then go to the next page
+  function introNext() {
+    const done = STORY[scene].text.length * TYPE_MS;
+    if (!reduceMotion && sceneT < done) { sceneT = done; return; }
+    if (scene < STORY.length - 1) { scene++; sceneT = 0; } else endIntro();
+  }
+  function endIntro() {
+    if (state !== "intro") return;
+    const focused = document.activeElement === skipBtn;
+    titleStep = 0;
+    titleFlash = reduceMotion ? 0 : 700;
+    setState("title");
+    if (focused) startBtn.focus({ preventScroll: true });
+  }
+  skipBtn.addEventListener("click", endIntro);
+
+  // The garden at night, painted once: sky, moon, hills, fence, grass and a veggie bed
+  function paintGarden(g, withCoop) {
+    const sky = g.createLinearGradient(0, 0, 0, 156);
+    sky.addColorStop(0, "#120c3a"); sky.addColorStop(0.6, "#2e2278"); sky.addColorStop(1, "#6a4aa8");
+    g.fillStyle = sky; g.fillRect(0, 0, W, 160);
+    let seed = 11; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    for (let i = 0; i < 90; i++) { g.fillStyle = i % 4 ? "#d8c8ff" : "#ffffff"; g.globalAlpha = 0.3 + rnd() * 0.7; g.fillRect(Math.floor(rnd() * W), Math.floor(rnd() * 128), 1, 1); }
+    g.globalAlpha = 0.16; g.fillStyle = "#fff6c2"; g.beginPath(); g.arc(262, 36, 24, 0, Math.PI * 2); g.fill();
+    g.globalAlpha = 1; g.fillStyle = "#fff6d8"; g.beginPath(); g.arc(262, 36, 13, 0, Math.PI * 2); g.fill();
+    g.fillStyle = "#ece0b4"; [[258, 32, 3], [266, 40, 2], [265, 30, 1.5]].forEach(([x, y, r]) => { g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill(); });
+    g.fillStyle = "#3a2a6e"; [[50, 152, 110, 24], [250, 154, 140, 22]].forEach(([x, y, rx, ry]) => { g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2); g.fill(); });
+    // The fence
+    g.fillStyle = "#4e4080"; g.fillRect(0, 130, W, 3); g.fillRect(0, 142, W, 3);
+    for (let x = 2; x < W; x += 14) {
+      g.fillStyle = "#5a4a8e"; g.fillRect(x, 126, 8, 28); g.beginPath(); g.moveTo(x, 126); g.lineTo(x + 4, 121); g.lineTo(x + 8, 126); g.fill();
+      g.fillStyle = "#7a6ab4"; g.fillRect(x, 126, 2, 28);
+    }
+    // Grass
+    g.fillStyle = "#1f4a3e"; g.fillRect(0, 152, W, H - 152);
+    g.fillStyle = "#2c6450"; g.fillRect(0, 152, W, 2);
+    for (let i = 0; i < 70; i++) { g.fillStyle = i % 3 ? "#2c6450" : "#3a7a5a"; const x = Math.floor(rnd() * W), y = 156 + Math.floor(rnd() * 80); g.fillRect(x, y, 1, 2); g.fillRect(x + 2, y + 1, 1, 2); }
+    // A veggie bed: leaves, tomatoes and a sleepy sunflower
+    g.fillStyle = "#5a3a2a"; g.fillRect(8, 160, 84, 12); g.fillStyle = "#7a5038"; g.fillRect(8, 160, 84, 2);
+    for (let x = 14; x < 88; x += 11) { g.fillStyle = "#2f7a46"; g.beginPath(); g.ellipse(x, 156, 6, 4, 0, 0, Math.PI * 2); g.fill(); g.fillStyle = "#3f9a56"; g.beginPath(); g.ellipse(x - 1, 155, 3, 2, 0, 0, Math.PI * 2); g.fill(); }
+    g.fillStyle = "#d8483a"; [[20, 152], [42, 154], [64, 151]].forEach(([x, y]) => g.fillRect(x, y, 3, 3));
+    g.fillStyle = "#2f7a46"; g.fillRect(14, 124, 2, 34);
+    g.fillStyle = "#c8a030"; g.beginPath(); g.arc(15, 122, 6, 0, Math.PI * 2); g.fill(); g.fillStyle = "#6a4020"; g.beginPath(); g.arc(15, 122, 3, 0, Math.PI * 2); g.fill();
+    if (!withCoop) return;
+    // The coop, everyone asleep inside
+    g.fillStyle = "#7a3458"; g.fillRect(220, 96, 80, 58);
+    g.fillStyle = "#6a2a4c"; for (let y = 104; y < 154; y += 8) g.fillRect(220, y, 80, 1);
+    g.fillStyle = "#43265e"; g.beginPath(); g.moveTo(212, 98); g.lineTo(260, 66); g.lineTo(308, 98); g.fill();
+    g.fillStyle = "#5a3a7a"; g.fillRect(212, 96, 96, 3);
+    g.fillStyle = "#2a1638"; g.fillRect(250, 120, 22, 34); g.fillRect(230, 106, 14, 10);
+    g.fillStyle = "#9a5478"; g.fillRect(248, 118, 26, 2); g.fillRect(248, 118, 2, 36); g.fillRect(272, 118, 2, 36); g.fillRect(228, 104, 18, 2);
+    g.fillStyle = "#6a4a3a"; g.beginPath(); g.moveTo(250, 154); g.lineTo(272, 154); g.lineTo(282, 164); g.lineTo(240, 164); g.fill();
+  }
+  const GARDEN = [false, true].map((coop) => { const c = document.createElement("canvas"); c.width = W; c.height = H; paintGarden(c.getContext("2d"), coop); return c; });
+  // The rocket standing on its tail, with Riot perched on the nose
+  function uprightRocket(cx, baseY, s, now, flame, riotKey) {
+    ctx.save();
+    ctx.translate(cx, baseY - 35 * s);
+    ctx.scale(s, s);
+    if (flame) {
+      const f = reduceMotion ? 1 : Math.floor(now / 45) % 3, n = flame * (1 + f * 0.2);
+      [[n, 12, "#ff5a8a"], [n * 0.75, 8, "#ffa24a"], [n * 0.5, 4, "#fff6c2"]].forEach(([len, w, c]) => { ctx.fillStyle = c; ctx.fillRect(-w / 2, 33, w, Math.round(len)); });
+    }
+    ctx.save(); ctx.rotate(-Math.PI / 2); ctx.drawImage(ROCKET, -35, -14); ctx.restore();
+    if (riotKey) riotAt(riotKey, -21, -35 - 27, 0.55, now);
+    ctx.restore();
+  }
+  // Beyonce peeking out of the coop door
+  function beyPeek(now, mad) {
+    ctx.save();
+    ctx.beginPath(); ctx.rect(232, 118, 40, 36); ctx.clip();
+    ctx.translate(262, 155); ctx.scale(-1, 1);
+    const k = 0.5, wing = mad && !reduceMotion ? ["up", "back", "down", "back"][Math.floor(now / 110) % 4] : "rest";
+    ctx.drawImage(BEY["calm" + wing] || BEY.calmrest, -12, -64 * k, 72 * k, 64 * k);
+    ctx.restore();
+    ctx.fillStyle = "#9a5478"; ctx.fillRect(272, 118, 2, 36);
+  }
+  function bubble(x, y, str, col) {
+    pill(x - 7, y - 7, 14, 14, "#ffffff", INK);
+    ctx.fillStyle = "#ffffff"; ctx.beginPath(); ctx.moveTo(x - 2, y + 6); ctx.lineTo(x + 3, y + 6); ctx.lineTo(x - 3, y + 11); ctx.fill();
+    text(str, x, y + 1, { font: "logo", size: 12, color: col || "#ff5a8a", outline: false });
+  }
+  function wrapLines(str, maxW) {
+    const lines = []; let line = "";
+    str.split(" ").forEach((w) => { const t = line ? line + " " + w : w; if (line && ctx.measureText(t).width > maxW) { lines.push(line); line = w; } else line = t; });
+    if (line) lines.push(line);
+    return lines;
+  }
+  // The story box, like a picture book page
+  function storyBox(str, shown, now) {
+    pill(10, 186, 300, 50, "rgba(255, 248, 228, .97)", INK);
+    ctx.font = '12px "Chewy", "Comic Sans MS", cursive';
+    const lines = wrapLines(str, 272);
+    let left = shown;
+    const top = 198 + Math.max(0, 3 - lines.length) * 6.5;
+    lines.forEach((ln, i) => {
+      if (left <= 0) return;
+      text(ln.slice(0, left), 24, Math.round(top + i * 13), { font: "logo", size: 12, align: "left", color: INK, outline: false });
+      left -= ln.length + 1;
+    });
+    if (shown >= str.length) {
+      const b = reduceMotion ? 0 : Math.round(Math.abs(Math.sin(now / 220)) * 2);
+      ctx.fillStyle = "#ff5a8a"; ctx.beginPath(); ctx.moveTo(292, 224 + b); ctx.lineTo(300, 224 + b); ctx.lineTo(296, 229 + b); ctx.fill();
+    }
+    // Which page it is
+    STORY.forEach((q, i) => { ctx.fillStyle = i === scene ? "#ff5a8a" : "#d8c8f0"; ctx.fillRect(140 + i * 8, 232, 5, 2); });
+  }
+  function drawIntro(now) {
+    const sc = STORY[scene], t = sceneT, T = reduceMotion ? 1e9 : t;
+    ctx.save();
+    if (scene === 0) {
+      // Everyone's asleep... except Riot, looking up at the stars
+      ctx.drawImage(GARDEN[1], 0, 0);
+      TWINKLES.filter(([, y]) => y < 110).forEach(([x, y, n]) => { const p = reduceMotion ? 0.6 : (Math.sin(now / 320 + n * 1.7) + 1) / 2; ctx.globalAlpha = 0.3 + p * 0.7; ctx.fillStyle = "#ffffff"; ctx.fillRect(x - 1 - Math.round(p * 2), y, 3 + Math.round(p * 4), 1); ctx.fillRect(x, y - 1 - Math.round(p * 2), 1, 3 + Math.round(p * 4)); });
+      ctx.globalAlpha = 1;
+      for (let i = 0; i < 3; i++) { const p = reduceMotion ? i / 3 : (now / 1800 + i / 3) % 1; ctx.globalAlpha = 1 - p; text("z", 240 + p * 16, 102 - p * 30, { font: "logo", size: Math.round(7 + p * 6), color: "#d8c8ff", outline: false }); }
+      ctx.globalAlpha = 1;
+      if (T > 2200 && T < 3000) { const k = (T - 2200) / 800, x = 200 - k * 150, y = 14 + k * 30; for (let i = 0; i < 16; i++) { ctx.globalAlpha = (1 - i / 16) * (1 - k * 0.5); ctx.fillStyle = i < 3 ? "#ffffff" : "#ffd6f4"; ctx.fillRect(Math.round(x + i * 3), Math.round(y - i), 2, 1); } ctx.globalAlpha = 1; }
+      riotAt("calmrest", 104, 112 + (reduceMotion ? 0 : Math.round(Math.sin(now / 700))), 0.8, now);
+    } else if (scene === 1) {
+      // A trail of snacks way up in the sky
+      ctx.fillStyle = "#120c3a"; ctx.fillRect(0, 0, W, 40);
+      ctx.drawImage(GARDEN[1], 0, 34);
+      const yAt = (x) => 122 - (x - 70) * 0.5 + Math.sin(x / 26 + (reduceMotion ? 0 : now / 500)) * 4;
+      ribbon(60, 330, yAt, 2, 120);
+      const SN = [() => IMG.worm[0], () => IMG.corn, () => IMG.fruit, () => IMG.corn, () => IMG.worm[1], () => IMG.gold, () => IMG.corn, () => IMG.fruit];
+      SN.forEach((img, i) => {
+        const x = 96 + i * 29, on = Math.min(1, Math.max(0, (T - i * 120) / 300));
+        if (on <= 0) return;
+        const y = yAt(x) - 3 + (reduceMotion ? 0 : Math.sin(now / 400 + i) * 2);
+        ctx.globalAlpha = on; centered(img(), x, y, i === 5 ? 0.7 : 1); sparkles(x, y, 12, now + i * 200, "#fff6c2");
+      });
+      ctx.globalAlpha = 1;
+      const wing = reduceMotion ? "back" : ["up", "back", "down", "back"][Math.floor(now / 100) % 4];
+      riotAt("calm" + wing, 8, 116, 0.7, now);
+      if (T > 250) bubble(48, 106, "!");
+    } else if (scene === 2) {
+      // The garden shed, with something shiny inside
+      ctx.drawImage(GARDEN[0], 0, 0);
+      ctx.fillStyle = "rgba(255, 216, 138, .18)"; ctx.beginPath(); ctx.moveTo(148, 154); ctx.lineTo(192, 154); ctx.lineTo(222, 186); ctx.lineTo(118, 186); ctx.fill();
+      ctx.fillStyle = "#5e4234"; ctx.fillRect(124, 84, 92, 70);
+      ctx.fillStyle = "#4e3428"; for (let x = 128; x < 216; x += 8) ctx.fillRect(x, 84, 1, 70);
+      ctx.fillStyle = "#3a2a4e"; ctx.beginPath(); ctx.moveTo(116, 88); ctx.lineTo(170, 58); ctx.lineTo(224, 88); ctx.fill();
+      ctx.fillStyle = "#54406e"; ctx.fillRect(116, 86, 108, 3);
+      const glow = ctx.createLinearGradient(0, 100, 0, 154); glow.addColorStop(0, "#ffe7a8"); glow.addColorStop(1, "#e8a04a");
+      ctx.fillStyle = glow; ctx.fillRect(148, 100, 44, 54);
+      ctx.fillStyle = "#b07a3a"; ctx.fillRect(150, 112, 10, 2); ctx.fillRect(180, 112, 10, 2);
+      ctx.fillStyle = "#c8603a"; ctx.fillRect(152, 107, 5, 5); ctx.fillRect(183, 107, 5, 5);
+      ctx.fillStyle = "#7a5644"; ctx.fillRect(134, 100, 14, 54); ctx.fillRect(192, 100, 14, 54);
+      ctx.fillStyle = "#6a4838"; ctx.fillRect(140, 126, 2, 4); ctx.fillRect(198, 126, 2, 4);
+      uprightRocket(170, 153, 0.72, now, 0, null);
+      if (T > 500) sparkles(176, 116, 16, now, "#ffffff");
+      ctx.strokeStyle = "#8a7a6a"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(224, 154); ctx.lineTo(232, 108); ctx.stroke();
+      ctx.fillStyle = "#8a7a6a"; ctx.fillRect(227, 104, 10, 3);
+      const walk = Math.min(1, T / 1400), wing = reduceMotion ? "back" : ["up", "back", "down", "back"][Math.floor(now / 120) % 4];
+      riotAt("calm" + (walk < 1 ? "rest" : wing), 30 + walk * 46, 114 + (walk < 1 && !reduceMotion ? -Math.abs(Math.round(Math.sin(now / 90) * 2)) : 0), 0.72, now);
+    } else if (scene === 3) {
+      // Up close at the coop: Beyonce is watching
+      const z = 2;
+      ctx.scale(z, z); ctx.translate(-150, -66);
+      ctx.drawImage(GARDEN[1], 0, 0);
+      beyPeek(now, T > 450);
+      if (T > 450) {
+        bubble(240, 108, "!", "#e8352e");
+        ctx.fillStyle = "#ff4a5a"; [[251, 121, 3, 1], [251, 125, 3, 1], [250, 122, 1, 3], [254, 122, 1, 3]].forEach(([x, y, w, h]) => ctx.fillRect(x, y, w, h));
+      }
+    } else if (scene === 4) {
+      // Blast off! Up out of the garden, with a rainbow behind her
+      const lift = Math.max(0, (reduceMotion ? 1500 : t) - 1100) / 1000, rise = lift * lift * 160, tilt = Math.min(0.32, lift * 0.28);
+      if (!reduceMotion && t < 1400) ctx.translate(Math.round(rand(-1, 1)), Math.round(rand(-1, 1)));
+      ctx.drawImage(GARDEN[1], 0, 0);
+      beyPeek(now, true);
+      const posAt = launchAt;
+      // The rainbow she leaves behind
+      if (lift > 0) for (let q = (reduceMotion ? 1500 : t); q > 1100; q -= 16) {
+        const p = posAt(q), age = ((reduceMotion ? 1500 : t) - q) / 1600;
+        ctx.globalAlpha = Math.max(0, 1 - age);
+        RAINBOW.forEach((c, i) => { ctx.fillStyle = c; ctx.fillRect(Math.round(p.x - 9 + i * 3), Math.round(p.y), 3, 6); });
+      }
+      ctx.globalAlpha = 1;
+      // Puffs of smoke rolling out along the grass
+      const grow = Math.min(1, (reduceMotion ? 1500 : t) / 1200);
+      for (let i = 0; i < 8; i++) {
+        const side = i % 2 ? 1 : -1, d = 6 + Math.floor(i / 2) * 10 * grow;
+        ctx.globalAlpha = 0.85 * (1 - Math.min(1, lift * 0.8));
+        ctx.fillStyle = i % 3 ? "#ffffff" : "#e6dcff";
+        ctx.beginPath(); ctx.arc(64 + side * d, 160 - (i % 3), 4 + grow * 5, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      const p = posAt(reduceMotion ? 1500 : t);
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(tilt);
+      uprightRocket(0, 0, 1, now, lift > 0 ? 24 : 8, lift > 0 ? "calmback" : "calmrest");
+      ctx.restore();
+      if (!reduceMotion && t > 2300 && t < 3100) { const k = (t - 2300) / 800; ctx.globalAlpha = 1 - k; sparkles(170, 12, 10 + k * 20, now, "#ffffff"); ctx.globalAlpha = 1; }
+    } else if (scene === 5) {
+      // Beyonce marches out of the coop, hops into her slingshot and pulls it waaay back
+      ctx.drawImage(GARDEN[1], 0, 0);
+      rocketTrail();
+      const walk = Math.min(1, T / 1200), hop = clamp((T - 1200) / 300, 0, 1), pull = clamp((T - 1600) / 1100, 0, 1);
+      const ease = 1 - Math.pow(1 - pull, 2), pocket = [SLING.rest[0] + (SLING.pulled[0] - SLING.rest[0]) * ease, SLING.rest[1] + (SLING.pulled[1] - SLING.rest[1]) * ease];
+      slingshot(hop < 1 ? SLING.rest : pocket, false);
+      const k = 0.55, step = walk < 1 && !reduceMotion ? -Math.abs(Math.round(Math.sin(now / 90) * 2)) : 0;
+      let bx, by;
+      if (hop < 1) { bx = 250 - walk * 70 + (hop * (pocket[0] - 180)); by = 158 - hop * (158 - pocket[1]) - Math.sin(hop * Math.PI) * 18 + step; }
+      else { bx = pocket[0]; by = pocket[1] + 6; }
+      const wing = hop > 0 && hop < 1 && !reduceMotion ? "up" : "rest";
+      if (hop <= 0) { ctx.save(); ctx.translate(Math.round(bx), 0); ctx.scale(-1, 1); ctx.drawImage(BEY.calmrest, -20, Math.round(by - 33), 72 * k, 64 * k); ctx.restore(); }   // marching over
+      else ctx.drawImage(BEY["calm" + wing] || BEY.calmrest, Math.round(bx - 20), Math.round(by - 33), 72 * k, 64 * k);
+      if (hop >= 1) slingshot(pocket, true);
+      if (pull >= 1) { bubble(bx + 4, by - 44, "!", "#e8352e"); if (!reduceMotion) { ctx.fillStyle = "#9fd8f2"; ctx.fillRect(Math.round(bx + 16), Math.round(by - 30 + (now / 60) % 6), 2, 3); } }
+    } else if (scene === 6) {
+      // BOING! Off she goes, spinning, after Riot
+      ctx.drawImage(GARDEN[1], 0, 0);
+      rocketTrail();
+      const snap = clamp((T - 150) / 120, 0, 1), u = clamp((T - 200) / 1000, 0, 1);
+      const wob = snap >= 1 && T < 900 && !reduceMotion ? Math.sin(T / 30) * 6 * (1 - (T - 270) / 630) : 0;
+      const pocket = snap < 1 ? [SLING.pulled[0] + (SLING.rest[0] - SLING.pulled[0]) * snap, SLING.pulled[1] + (SLING.rest[1] - SLING.pulled[1]) * snap] : [SLING.rest[0] + wob, SLING.rest[1] - wob * 0.4];
+      slingshot(pocket, false); slingshot(pocket, true);
+      const path = (v) => ({ x: 122 + v * 230, y: 128 - v * 170 + v * v * 10 });
+      // Feathers she leaves behind, drifting down
+      for (let i = 0; i < 6; i++) {
+        const at = 0.08 + i * 0.12; if (u < at) continue;
+        const p = path(at), age = (T - 200 - at * 1000) / 1000;
+        ctx.globalAlpha = Math.max(0, 1 - age / 2.2);
+        const fx = Math.round(p.x + Math.sin(age * 3 + i) * 6), fy = Math.round(p.y + age * 22);
+        ctx.save(); ctx.translate(fx, fy); ctx.rotate(Math.sin(age * 3 + i) * 0.6);
+        ctx.fillStyle = i % 2 ? "#3a2418" : "#8a5428"; ctx.beginPath(); ctx.ellipse(0, 0, 2.2, 4.5, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#c88a48"; ctx.fillRect(0, -4, 1, 8);
+        ctx.restore();
+      }
+      ctx.globalAlpha = 1;
+      if (u > 0 && u < 1) {
+        const p = path(u);
+        ctx.strokeStyle = "rgba(255, 255, 255, .7)"; ctx.lineWidth = 1;
+        [[-6, 4], [-2, 9], [-9, -1]].forEach(([dx, dy]) => { ctx.beginPath(); ctx.moveTo(p.x + dx - 4, p.y + dy + 6); ctx.lineTo(p.x + dx - 16, p.y + dy + 15); ctx.stroke(); });
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(reduceMotion ? -0.5 : u * 9);
+        ctx.drawImage(BEY.calmup || BEY.calmrest, -20, -18, 72 * 0.55, 64 * 0.55);
+        ctx.restore();
+      } else if (u <= 0) ctx.drawImage(BEY.calmrest, SLING.pulled[0] - 20, SLING.pulled[1] - 27, 72 * 0.55, 64 * 0.55);
+      if (!reduceMotion && T > 1250 && T < 2000) { const k = (T - 1250) / 750; ctx.globalAlpha = 1 - k; sparkles(304, 10, 8 + k * 18, now, "#ffd6e6"); ctx.globalAlpha = 1; }
+      if (reduceMotion) { const p = path(0.5); ctx.drawImage(BEY.calmup || BEY.calmrest, p.x - 20, p.y - 18, 72 * 0.55, 64 * 0.55); }
+    }
+    ctx.restore();
+    // A quick fade in on each new page
+    if (!reduceMotion && t < 300) { ctx.fillStyle = `rgba(10, 6, 32, ${1 - t / 300})`; ctx.fillRect(0, 0, W, 186); }
+    storyBox(sc.text, reduceMotion ? sc.text.length : Math.floor(t / TYPE_MS), now);
+    if (scene === STORY.length - 1 && !reduceMotion && t > Math.max(sc.text.length * TYPE_MS, sc.min) + 2000) { ctx.fillStyle = `rgba(255, 250, 255, ${Math.min(1, (t - Math.max(sc.text.length * TYPE_MS, sc.min) - 2000) / 600)})`; ctx.fillRect(0, 0, W, H); }
+  }
+
   // The blast-off: Riot rides her rocket in, revs up, and zooms across the stars
   function rocketAt(ms) {
     const t = clamp(ms / LAUNCH_MS, 0, 1);
@@ -1632,6 +1994,7 @@
     if (dlg && dlg.paint) dlg.paint(now);
     ctx.setTransform(K, 0, 0, K, 0, 0);
     ctx.imageSmoothingEnabled = false;
+    if (state === "intro") { drawIntro(now); return; }
     if (state === "title") { drawTitle(now); return; }
     if (state === "launch") { drawLaunch(now); return; }
     if (shakeT > 0) ctx.translate(Math.round(rand(-2, 2)), Math.round(rand(-2, 2)));
@@ -1676,7 +2039,8 @@
   window.addEventListener("blur", () => { if (state === "paused") song(false); });
   function primary() {
     if (scoresOpen() || dialogOpen()) return;
-    if (state === "title") titleNext();
+    if (state === "intro") introNext();
+    else if (state === "title") titleNext();
     else if (state === "launch") { if (stateT < LAUNCH_MS - 250) stateT = LAUNCH_MS - 250; }
     else if (state === "paused") resume();
     else if (state === "over" && stateT > 900) startGame();
@@ -1823,6 +2187,7 @@
     e.preventDefault();
     canvas.focus({ preventScroll: true });
     if (e.pointerType === "touch" && !touch) { touch = true; if (playing()) pad.hidden = false; }
+    if (state === "title" && !dialogOpen() && shooPeek(toX(e), toY(e))) return;   // shoo, Beyonce!
     if (!playing()) { primary(); return; }
     if (state === "play" && pluck(toX(e), toY(e))) return;   // tapped a rotten tomato
     dragId = e.pointerId;
@@ -1853,6 +2218,7 @@
     else if (key === "p") (state === "paused" ? resume() : pause());
     else if (key === "escape") {
       if (playing()) pause();
+      else if (state === "intro") endIntro();
       else if (state === "title" && titleStep) { titleStep = 0; syncMenus(); startBtn.focus({ preventScroll: true }); }
       else if (embedded) { try { window.parent.postMessage({ yvyArcade: "close" }, location.origin); } catch (err) { /* ignore */ } }
     } else handled = false;

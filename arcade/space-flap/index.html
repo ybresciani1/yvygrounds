@@ -55,6 +55,19 @@
     .arcade-menu.space button.side { background: linear-gradient(#ffc4e8, #e07ac8); font-size: max(2.5cqw, 11px); padding: max(.8cqw, 3px) max(2.4cqw, 9px) max(1cqw, 4px); }
     .arcade-menu.space button:active { transform: translateY(.3cqw); }
 
+    /* "Skip intro" while the story plays */
+    .skip {
+      position: absolute; top: 2.4%; left: 2%; z-index: 3; cursor: pointer; touch-action: manipulation;
+      padding: max(.6cqw, 3px) max(1.8cqw, 8px) max(.8cqw, 3px);
+      border: max(.25cqw, 2px) solid #fff; border-radius: 99px;
+      background: rgba(58, 32, 128, .8); color: #fff;
+      font: max(2.2cqw, 12px)/1.1 "Chewy", cursive; letter-spacing: .03em;
+      box-shadow: 0 0 1.2cqw rgba(255, 214, 246, .6);
+    }
+    .skip[hidden] { display: none; }
+    .skip:hover { background: rgba(122, 74, 200, .9); }
+    .skip:focus-visible { outline: .5cqw dashed #fff; outline-offset: .3cqw; }
+
     /* Achievements and wardrobe panels */
     .sf-dlg { position: absolute; inset: 0; z-index: 5; display: grid; place-items: center; background: rgba(22, 14, 64, .7); }
     .sf-panel {
@@ -121,7 +134,8 @@
 
   <div class="stage">
     <canvas id="game" width="960" height="720" tabindex="0"
-      aria-label="Riot's Space Flap. Riot the Buff Laced Polish hen flaps through outer space with a rainbow behind her. Steer up and down to eat mealworms, corn and passion fruit, and dodge the space rocks. The farther she flies, the more garden surprises show up: crumbling compost clods, rotten tomatoes to pluck, slippery sprinkler mist, squirrels, thistles, dust baths and flowerpot saucers. Beyonce sometimes follows her; touching Beyonce costs a feather. Achievements unlock outfits for Riot in the Wardrobe."></canvas>
+      aria-label="Riot's Space Flap. Riot the Buff Laced Polish hen flaps through outer space with a rainbow behind her. Steer up and down to eat mealworms, corn and passion fruit, and dodge the space rocks. The farther she flies, the more garden surprises show up: crumbling compost clods, rotten tomatoes to pluck, slippery sprinkler mist, squirrels, thistles, dust baths and flowerpot saucers. Beyonce sometimes follows her; touching Beyonce costs a feather. Achievements unlock outfits for Riot in the Wardrobe. A short story plays first; click for the next page, or Skip intro."></canvas>
+    <button type="button" class="skip" id="skipIntro" hidden>Skip intro ⏭</button>
     <!-- Menus sit at the bottom of the title and results screens (positions match the canvas layout) -->
     <div class="arcade-menu space" id="sideMenu" style="bottom: 14.2%;">
       <button type="button" id="achBtn" class="side">🏆 Achievements</button>
@@ -145,11 +159,12 @@
     <button class="mute" id="mute" type="button" aria-pressed="false" aria-label="Mute sound">🔊</button>
   </div>
 
+  <p class="arcade-help">📖 A little story plays first: click (or press <kbd>Space</kbd>) for the next page, or <b>Skip intro</b> (<kbd>Esc</kbd>) to jump to the title.</p>
   <p class="arcade-help">Riot is off to space! Steer with <kbd>↑</kbd> and <kbd>↓</kbd> (or <kbd>W</kbd> and <kbd>S</kbd>), or hold the mouse or your finger on the game and drag, and Riot follows. Mealworms and corn build a snack multiplier with no top, but every bump cuts it in half. The farther Riot flies, the wilder the garden gets: each new zone brings something new. Compost clods crumble apart, rotten tomatoes float toward Riot (press <kbd>X</kbd> or <kbd>Space</kbd>, click them, or tap them or the 🍅 button to pluck them), sprinkler mist is slippery, space squirrels zigzag in, thistles prick even a Rainbow Riot, and flowerpot saucers beam her up. Grab rainbow stars (smash everything), dandelion puffs (a shield), worm charms (snacks come to you) and golden pumpkins (x3), but skip the dust baths and sleepy chamomile. Beyonce followed Riot all the way up here, so avoid her. Hearts give a feather back. <kbd>P</kbd> pauses, <kbd>M</kbd> mutes.</p>
   <p class="arcade-help">🏆 Earn achievements to unlock outfits for Riot: hats, glasses, scarves, a cape, even a jetpack! Dress her up in the 👗 Wardrobe on the title screen.</p>
 
   <script src="../scores.js"></script>
   <script src="../fullscreen.js?v=2026-12-20e"></script>
-  <script src="game.js?v=2026-12-21a"></script>
+  <script src="game.js?v=2026-12-23"></script>
 </body>
 </html>
