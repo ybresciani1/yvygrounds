@@ -1,12 +1,12 @@
 # YvyGrounds open items
 
-Live now at **http://yvygrounds.com/** (HTTPS certificate provisioning is pending).
+Live now at **https://yvygrounds.com/** (HTTPS enforced).
 
 ## 1. Connect the domains
 
 - [x] **Connect `yvygrounds.com`** (October 18, 2026): active in Cloudflare, with the DNS-only records below. GitHub Pages custom domain is set, and its `CNAME` commit is synced locally. HTTP loads the site; `www` redirects to the apex domain.
 - [x] **Install and sign in to the official Cloudflare CLI** globally (`cf` / `cloudflare`, version `1.0.0-beta.18`). Credentials stay in the user's Cloudflare CLI configuration, outside this repository. Inspect DNS with `cf dns records list --zone yvygrounds.com`.
-- [ ] **Enable HTTPS enforcement for `yvygrounds.com`** after GitHub finishes issuing its certificate.
+- [x] **Enable HTTPS enforcement for `yvygrounds.com`** (October 25, 2026): restarted stalled GitHub Pages certificate provisioning by removing and re-adding the custom domain. GitHub approved the certificate for the apex and `www` domains, and HTTPS enforcement is enabled.
 - [ ] **Buy/connect `ybresciani.com`** for the redirect site. It currently returns NXDOMAIN; its GitHub Pages custom domain is not set.
 
   DNS records (`yvygrounds.com` is done; use the same values for `ybresciani.com` when available):
