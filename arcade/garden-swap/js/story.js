@@ -37,6 +37,10 @@ const TEXT = {
   gotit: ['You have it! Take it over.', '¡Ya lo tienes! Llévaselo.'],
   mighthave: ['Hint: {who} has something like that. Try a swap!', 'Pista: {who} tiene algo así. ¡Haz un trueque!'],
   switchto: ['Switch to {who}!', '¡Cambia a {who}!'],
+  // (when the friend you're playing as is needed back at their own spot, to swap)
+  myspot: ['This is my spot! But I can’t wait here and walk with you at the same time. Switch to a friend with the face button up top, and I’ll be right here, ready to swap.', '¡Este es mi lugar! Pero no puedo esperar aquí y caminar contigo a la vez. Cambia de personaje con el botón de la carita, allá arriba, y aquí te espero para el trueque.'],
+  notme: ['Hint: {who} is walking with you! Switch to a friend, then go see {who}.', 'Pista: ¡{who} va contigo! Cambia de personaje y luego ve a ver a {who}.'],
+  switchany: ['Switch to a friend!', '¡Cambia de personaje!'],
   newfriend: ['You need a new friend for this', 'Para esto necesitas otra amiga'],
   across: ['Hop across!', '¡Cruza saltando!'],
   stop: ['Put the compass away', 'Guardar la brújula'],

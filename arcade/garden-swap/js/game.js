@@ -43,8 +43,14 @@
   }
   const CREATURES = { worm: 'worm', snail: 'snail', toad: 'toad', bee: 'bee', crow: 'crow', lola: 'lola', nico: 'nico', monty: 'monty', fluff: 'fluff', burt: 'burt', skipper: 'skipper', merry: 'merry', pop: 'pop' };
   const swapped = (id, n = 1) => (S.swaps[id] ?? 0) >= n;
+  /** Widow, in all eight socks and the silver hat once she has them; the hat bobs along with her head. */
+  function widow(anim, t, x, y, flip = false, c = g) {
+    const { frames, fps } = SHEETS.spider.anims[anim], bob = { hang: [0, 0, 1, 1, 0, 0], walk: [0, -1, 0, -1] }[anim][Math.floor(t * fps) % frames];
+    actor(swapped('spider') ? 'spidersocks' : 'spider', anim, t, x, y, flip, c);
+    if (swapped('spider', 2)) pic('thimble', x, y - (anim === 'hang' ? 31 : 40) + bob, 0, c);
+  }
   function person(id, x, y, t, c = g, still = false) {
-    if (id === 'spider') { still || !(S.party || S.fair) ? actor(id, 'hang', t, x, y, false, c) : actor(id, 'walk', 0.15, x, y, false, c); if (swapped(id)) { c.drawImage(img.world, ATLAS.sock.x, ATLAS.sock.y, 16, 16, Math.round(x) + 18, Math.round(y) - ((S.party || S.fair) && !still ? 22 : 19), 16, 16); } if (swapped(id, 2)) pic('thimble', x, y - ((S.party || S.fair) && !still ? 40 : 31), 0, c); return; }
+    if (id === 'spider') return widow(still || !(S.party || S.fair) ? 'hang' : 'walk', still || !(S.party || S.fair) ? t : 0.15, x, y, false, c);
     if (!CREATURES[id]) actor(id, 'idle', t, x, y, false, c);
     else pic(CREATURES[id], x, y, [0, 1, 0, 1, 0, 1, 0, 3][Math.floor(t * 3 + x) % 8], c);
     // (what they got from Suny, worn proudly)
@@ -52,7 +58,7 @@
     if (id === 'toad') pic(swapped(id) ? 'duck' : 'can', x, y - 31, 0, c);
     if (id === 'crow' && swapped(id)) pic(swapped(id, 2) ? 'marble' : 'spoon', x + 18, y - 18, 0, c);
     if (id === 'snail' && swapped(id, 2)) pic('skate', x, y + 4, 0, c);
-    if (id === 'bee' && swapped(id, 2)) pic('whistle', x + 10, y - 14, 0, c);
+    if (id === 'bee' && swapped(id, 2)) pic('whistle', x + 17, y - 9, 0, c);
     if (id === 'monty' && swapped(id)) pic('glasses', x, y - 22, 0, c);
     if (id === 'lola' && swapped(id)) { c.fillStyle = '#2b211f'; c.beginPath(); c.arc(Math.round(x - 6), Math.round(y - 16), 3.4, 0, 7); c.fill(); }
   }
@@ -137,6 +143,11 @@
       if (!['spider', 'bee'].includes(id) || together) wall(x - 13, y - 7, 26, 7);
       put(y, () => person(id, x, y, clock));
       act.push({ id, who: id, x, y: id === 'spider' && !together ? y + 10 : y, top: y - (id === 'spider' ? 50 : 44), w: id === 'spider' ? 34 : 18, h: id === 'spider' ? 54 : 46, reach: id === 'spider' ? 46 : 0, run: () => talk(id) });
+    });
+    // (the empty spot of the friend you're playing as, if somebody has to meet them there)
+    if (needed()) m.people.filter(([id]) => id === S.hero).forEach(([id, x, y]) => {
+      put(y, () => { if (id === 'spider') { g.fillStyle = '#4a4650'; g.fillRect(x, y - 78, 1, 48); } pic('i_what', x, y - 16 + Math.sin(clock * 3) * 2); });
+      act.push({ id, x, y: y + 10, top: y - 50, w: 24, h: 54, reach: 46, run: () => say([[id, TEXT.myspot]], () => heroButton(true)) });
     });
     // the travelers' sprouts, where they landed
     Object.entries(TRIPS).filter(([id, t]) => t.land === key && S.land[id]).forEach(([id, { at: [x, y] }]) => {
@@ -255,7 +266,8 @@
   const blocked = (x, y) => scene.solid.some((s) => !s.water && inside(s, x, y));
   function enter(key, x = S.x, y = S.y) {
     if (!MAP[key]) { if (scene) { S.x = Math.max(12, Math.min(W - 12, S.x)); S.y = Math.max(16, Math.min(H - 10, S.y)); walk = null; return; } [key, x, y] = ['1,1', 196, 166]; } // (there's nothing out there)
-    if (key !== S.at) floats = [];
+    const arrived = key !== S.at;
+    if (arrived) floats = [];
     S.at = key; S.x = x; S.y = y;
     scene = build(key);
     walk = jump = lastUsed = null;
@@ -265,6 +277,7 @@
     for (let r = 4; r < 90 && hits(S.x, S.y); r += 4) for (let a = 0; a < 6.3; a += 0.4) { const u = S.x + Math.cos(a) * r, v = S.y + Math.sin(a) * r; if (u > 26 && u < W - 26 && v > 34 && v < H - 22 && !hits(u, v)) { S.x = u; S.y = v; r = 99; break; } }
     $('place').textContent = T(scene.m.name);
     save();
+    if (arrived && !queue && needed() && homeOf(S.hero) === key) say([[S.hero, TEXT.myspot]], () => heroButton(true));
   }
   // (clear: following a route that's already known to be free, so there's nothing to bump into)
   function step(dx, dy, dt, clear = false) {
@@ -352,7 +365,7 @@
     
     if (who === 'plant') pic('plant' + S.plant, 20, S.plant >= 5 ? 67 : S.plant === 4 ? 56 : 44, 0, k);
     else if (who === 'spider') person(who, 20, 48, 0, k, true);
-    else person(who, who === 'crow' ? 18 : who === 'snail' ? 14 : who === 'lola' ? 12 : 20, ['nico', 'skipper', 'pop', 'merry', 'monty', 'fluff', 'burt'].includes(who) ? 45 : who === 'suny' || who === 'pepita' ? 44 : who === 'toad' ? 46 : who === 'crow' ? 46 : 41, 0, k);
+    else person(who, who === 'bee' ? 11 : who === 'crow' ? 18 : who === 'snail' ? 14 : who === 'lola' ? 12 : 20, ['nico', 'skipper', 'pop', 'merry', 'monty', 'fluff', 'burt'].includes(who) ? 45 : who === 'suny' || who === 'pepita' ? 44 : who === 'toad' ? 46 : who === 'crow' ? 46 : who === 'bee' ? 43 : 41, 0, k);
     return c;
   }
   function portrait(id, small = false) { const c = face(id); c.className = small ? 'pic' : 'pic face'; if (small) c.style.width = '30px'; return c; }
@@ -617,15 +630,19 @@
   }
   const track = (target) => { S.target = target; $('notes').hidden = true; save(); };
   const pointer = (target) => { const b = button('', () => track(target), 'point'); b.append(picture('i_compass', 2, 14, 14), el('span', '', T(TEXT.showme))); b.setAttribute('aria-label', T(TEXT.showme)); return b; };
+  // (does the friend you're playing as still have a swap to make back home?)
+  const needed = () => { const p = PEOPLE[S.hero], swap = p?.swaps[S.swaps[S.hero] ?? 0]; return !!swap && (swap.part ?? 1) <= S.part && !S.party && !S.fair; };
   const homeOf = (id) => Object.keys(MAP).find((k) => MAP[k].people.some(([p]) => p === id));
   /** Where to look for what a neighbor wants: [compass target, hint]. */
   function lookFor(id) {
     const item = PEOPLE[id].swaps[S.swaps[id] ?? 0].want;
-    if (has(item)) return [id === S.hero ? null : { key: homeOf(id), id }, T(TEXT.gotit)];
+    const notme = (who) => [{ key: homeOf(who), id: who, item }, T(TEXT.notme).replaceAll('{who}', nameOf(who))];
+    if (has(item)) return id === S.hero ? notme(id) : [{ key: homeOf(id), id }, T(TEXT.gotit)];
     if (item === 'flowers' && !S.found.includes('seeds')) return [{ key: '2,0', id: 'stump', item: 'seeds' }, T(WHERE.flowers[2])];
     if (WHERE[item]) { const [key, what, hint, who] = WHERE[item]; return [{ key, id: what, item, who }, T(hint)]; }
     const giver = Object.keys(PEOPLE).find((p) => PEOPLE[p].swaps.some((s) => s.give.includes(item)));
-    return [giver === S.hero ? null : { key: homeOf(giver), id: giver, item }, T(TEXT.mighthave).replace('{who}', nameOf(giver))];
+    if (giver === S.hero) return notme(giver);
+    return [{ key: homeOf(giver), id: giver, item }, T(TEXT.mighthave).replace('{who}', nameOf(giver))];
   }
   function notes(box) {
     const list = (title, rows) => {
@@ -728,6 +745,7 @@
   function pointing() {
     const p = toward();
     if (!p) return null;
+    if (S.target.id === S.hero && S.target.key === S.at) return Object.assign(p, { words: TEXT.switchany, swap: true });
     const door = p.a && MAP[DOORS[p.a.id]]?.only, who = door ?? (p.a && S.target.key === S.at ? S.target.who ?? (S.target.fact && ONLY[p.a.id]) : null) ?? (p.hop ? 'suny' : null);
     if (who && who !== S.hero) Object.assign(p, team().includes(who) ? { words: TEXT.switchto.map((w) => w.replace('{who}', nameOf(who))), swap: true } : { words: TEXT.newfriend });
     return p;
@@ -949,7 +967,7 @@
   function hero(x, y, up) {
     const id = S.hero, wide = id === 'spider' ? 20 : 11;
     g.fillStyle = 'rgba(40, 60, 20, 0.25)'; g.beginPath(); g.ellipse(Math.round(x), Math.round(y - 1), wide, 3.4, 0, 0, 7); g.fill();
-    if (id === 'spider') { actor(id, 'walk', moving ? clock : 0.15, x, y - up, moving && left); pic('sock', x + 26, y - 6 - up); if (swapped(id, 2)) pic('thimble', x, y - 40 - up); } else actor(id, up > 0 ? 'jump' : moving ? 'walk' : 'idle', up > 0 ? 0.3 : clock, x, y - up, moving && left);
+    if (id === 'spider') widow('walk', moving ? clock : 0.15, x, y - up, moving && left); else actor(id, up > 0 ? 'jump' : moving ? 'walk' : 'idle', up > 0 ? 0.3 : clock, x, y - up, moving && left);
     if (id === 'fresita') pic('cap', x, y - 25 - up);
     if (S.crown) pic('crown', x, y - (id === 'spider' ? 34 : id === 'fresita' ? 34 : 29) - up);
   }
