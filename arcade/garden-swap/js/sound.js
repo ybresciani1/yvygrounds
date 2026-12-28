@@ -1,6 +1,6 @@
 // All the sound effects and the music are made here, out of simple tones (there are no sound files).
 const Sound = (() => {
-  let ac = null, out = null, on = localStorage.getItem('garden-swap-sound') !== 'off', timer = 0, step = 0, at = 0;
+  let ac = null, out = null, on = localStorage.getItem('garden-swap-sound') !== 'off', timer = 0, step = 0, at = 0, mouth = null;
   const hz = (n) => 440 * 2 ** ((n - 69) / 12);
   function tone(note, when, length, { type = 'square', vol = 0.05, slide = 0 } = {}) {
     const o = ac.createOscillator(), g = ac.createGain();
@@ -47,9 +47,13 @@ const Sound = (() => {
     toggle() { on = !on; localStorage.setItem('garden-swap-sound', on ? 'on' : 'off'); music(on); return on; },
     /** Each chapter has its own tune. */
     tune(n) { which = n; step = 0; },
-    hop: () => fx([[64, 0, 0.16]], { type: 'triangle', vol: 0.1, slide: 12 }),
+    /** A character's own voice (see voices.js). Whoever was speaking before stops. */
+    voice(who, mood = 'talk', text = '', wait = 0) {
+      if (!ac || !on) return;
+      if (mood !== 'land') { mouth?.gain.setTargetAtTime(0, ac.currentTime, 0.015); mouth = ac.createGain(); mouth.connect(out); }
+      Voices.speak(ac, mouth ?? out, who, mood, ac.currentTime + 0.01 + wait, text);
+    },
     bonk: () => fx([[45, 0, 0.12]], { vol: 0.07, slide: -9 }),
-    talk: () => fx([[70 + Math.random() * 8, 0, 0.05], [74 + Math.random() * 8, 0.06, 0.05]], { vol: 0.025 }),
     get: () => fx([[72, 0], [76, 0.08], [79, 0.16], [84, 0.24, 0.25]], { vol: 0.05 }),
     no: () => fx([[58, 0, 0.14], [54, 0.14, 0.22]], { vol: 0.045 }),
     grow: () => fx([[60, 0], [64, 0.1], [67, 0.2], [72, 0.3], [76, 0.4], [79, 0.5], [84, 0.6, 0.5]], { type: 'triangle', vol: 0.12 }),

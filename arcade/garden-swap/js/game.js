@@ -330,8 +330,9 @@
     walk = null;
     const far = TEAM[S.hero].hop, here = padAt(S.x, S.y), reachable = (p) => Math.hypot(p.x - S.x, p.y - S.y), toward = (p) => ((p.x - S.x) * dx + (p.y - S.y) * dy) / (reachable(p) || 1);
     const near = (max) => scene.pads.filter((p) => p !== here && reachable(p) < max && toward(p) > 0.62).sort((a, b) => reachable(a) - reachable(b))[0];
-    const go = (x, y, splash = false) => { jump = { x0: S.x, y0: S.y, x1: x, y1: y, t: 0, splash, then, to: pad }; if (dx) left = dx < 0; Sound.hop(); };
+    const go = (x, y, splash = false) => { jump = { x0: S.x, y0: S.y, x1: x, y1: y, t: 0, splash, then, to: pad }; if (dx) left = dx < 0; Sound.voice(S.hero, 'hop'); };
     pad ??= near(TEAM.suny.hop);
+    if (pad && S.hero !== 'suny') feel('upset');
     if (pad && S.hero !== 'suny') return say([[S.hero, TEXT.nohop]]);
     if (pad && reachable(pad) <= far) return go(pad.x, pad.y);
     pad = null;
@@ -346,11 +347,11 @@
     const { x0, y0, splash, then, to } = jump;
     jump = null;
     if (to) { S.x = to.x; S.y = to.y; }
-    if (!splash) return then?.();
+    if (!splash) { Sound.voice(S.hero, 'land'); return then?.(); }
     for (let i = 0; i < 7; i++) floats.push({ x: S.x + (Math.random() - 0.5) * 26, y: S.y - Math.random() * 14, t: -Math.random() * 0.15, drop: true });
     Sound.water();
     S.x = x0; S.y = y0;
-    if (!wetOnce) { wetOnce = true; say([[S.hero, TEXT.splash]]); }
+    if (!wetOnce) { wetOnce = true; feel('upset'); say([[S.hero, TEXT.splash]]); } else Sound.voice(S.hero, 'upset', '', 0.3);
   }
   function use(a) { lastUsed = a; walk = null; left = spot(a)[0] < S.x; a.run(); }
 
@@ -376,6 +377,9 @@
   function say(lines, then) { queue = { lines: lines.map(([who, ...rest]) => [who === 'suny' && !SCENES.talking ? S.hero : who, ...rest]), i: 0, then }; line(); }
   /** A scene from the story, where Suny is always Suny. */
   function tell(lines, then) { SCENES.talking = true; say(lines, then); SCENES.talking = false; }
+  // (how the next line is said: happy or upset, instead of just talking)
+  let feeling = null;
+  const feel = (mood) => { feeling = mood; };
   function line() {
     const { lines, i } = queue, [who, text, note] = lines[i], box = $('talk');
     walk = null;
@@ -393,7 +397,8 @@
     box.append(acts);
     box.hidden = false;
     next.focus({ preventScroll: true });
-    Sound.talk();
+    Sound.voice(who, feeling ?? 'talk', T(text));
+    feeling = null;
   }
   function shut() { $('talk').hidden = true; queue = null; window.speechSynthesis?.cancel(); cv.focus?.(); }
   function advance() {
@@ -423,7 +428,7 @@
     if (ids.includes(S.target?.item)) S.target = null; // (the compass found it)
     ids.forEach((id, i) => { S.bag.push(id); floats.push({ x: S.x + (i - (ids.length - 1) / 2) * 20, y: S.y - 46, t: -i * 0.15, item: id }); });
     hop = 1;
-    Sound.get();
+    Sound.get(); Sound.voice(S.hero, 'happy', '', 0.3);
     pockets();
     save();
   }
@@ -441,6 +446,7 @@
       learn(swap.lesson);
       if (swap.want !== 'flowers') take(swap.want);
       hop = 1;
+      feel('happy');
       say([[id, swap.thanks]], () => {
         if (id === 'spider') { S.bridge = true; Sound.grow(); }
         if (TRIPS[id]) S.land[id] = 1;
@@ -455,7 +461,7 @@
     if (swap.want === 'flowers') return S.bed === 2 ? (hello.length ? say(hello, thanks) : thanks()) : say([...hello, [id, swap.ask]]);
     const ask = () => offer(id, swap.ask, (given) => {
       if (given === swap.want) return thanks();
-      Sound.no();
+      Sound.no(); feel('upset');
       say([[id, given === 'pebble' ? PEBBLE : WRONG[Math.floor(Math.random() * WRONG.length)]]]);
     });
     if (hello.length) say(hello, ask); else ask();
@@ -533,11 +539,12 @@
     if (!thirsty()) { learn('toomuch'); save(); return say([['plant', PLANT_SAYS.notthirsty]]); }
     pour(); dry = 0; S.hearts++;
     burst(...MAP['1,1'].plant); save();
+    feel('happy');
     say([['plant', PLANT_SAYS.happydrink]]);
   }
   function plant() {
     const extra = has('canfull') && !S.lessons.includes('toomuch') ? [['plant', PLANT_SAYS.notthirsty, 'toomuch']] : [];
-    if (S.plant === 5) { burst(...MAP['1,1'].plant); Sound.get(); return say([['plant', PLANT_SAYS.bloom], ...extra], S.party ? ending : null); }
+    if (S.plant === 5) { burst(...MAP['1,1'].plant); Sound.get(); feel('happy'); return say([['plant', PLANT_SAYS.bloom], ...extra], S.party ? ending : null); }
     if (S.plant === 6) {
       if (S.fair) return say([['plant', LOOK.bigflower2], ...extra]);
       if (Object.keys(TRIPS).every((t) => S.land[t] === 2)) return fair();
@@ -547,9 +554,10 @@
     const ask = () => offer('plant', now.clue, (id) => {
       if (id === now.need) return helped(now);
       if (id === 'canfull' && S.plant > 1) return drink();
-      Sound.no();
+      Sound.no(); feel('upset');
       say([['plant', id === 'can' ? PLANT_SAYS.empty : PLANT_SAYS.wrong]]);
     });
+    if (thirsty()) feel('upset');
     if (thirsty()) return say([['plant', PLANT_SAYS.thirsty]], ask);
     ask();
   }
@@ -557,6 +565,7 @@
     if (now.need === 'canfull') pour(); else take(now.need);
     pockets();
     learn(now.lesson);
+    feel('happy');
     say([['plant', now.yes]], () => {
       S.plant++;
       dry = 0;
@@ -714,7 +723,7 @@
     S.hero = id;
     enter(S.at);
     for (let i = 0; i < 8; i++) floats.push({ x: S.x + Math.cos(i * 0.785) * 16, y: S.y - 20 + Math.sin(i * 0.785) * 16, t: 0, puff: true });
-    Sound.get();
+    Sound.voice(id, 'happy');
     heroButton();
   }
   function heroButton(shine = false) {
@@ -915,7 +924,7 @@
     if (!best) return false;
     jump = { x0: S.x, y0: S.y, x1: best.x, y1: best.y, t: 0, then: again, to: best.dry ? null : best };
     walk = null;
-    Sound.hop();
+    Sound.voice(S.hero, 'hop');
     return true;
   }
   const over = (e) => { const r = cv.getBoundingClientRect(); return [((e.clientX - r.left) / r.width) * W, ((e.clientY - r.top) / r.height) * H]; };
