@@ -70,6 +70,7 @@ so a game can be built and pushed early. (The files are still reachable by direc
 | Oct 24, 2026 | ✅ Street Fluffers (bonus) | Pick any critter and fight up the ladder, Street Fighter style; released early, outside the monthly schedule |
 | Nov 18, 2026 | Egg Catch | Riot and Beyonce lay eggs from the coop roof; catch them in a basket (teaser already listed) |
 | Dec 18, 2026 | Bojjii's Pancake Catch | Holiday pancakes flip off the pan; Bojjii jumps for the tiny ones |
+| Dec 27, 2026 | ✅ Suny's Garden Swap (bonus) | Pixel swapping adventure about seeds, in English and Spanish; released outside the monthly schedule |
 | Jan 18, 2027 | Handstand Hero | New Year's resolution: hold Yvy's handstand longer than one hiccup |
 | Feb 18, 2027 | Kibble Rush | Peaches races Lychee to gobble spilled kibble |
 | Mar 18, 2027 | Watering Can Dash | Spring planting! Water wilting plants before they droop |

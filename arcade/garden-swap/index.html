@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Suny's Garden Swap · El trueque de Suny</title>
+<meta name="description" content="Help Suny the sunflower seed grow a giant flower: explore the garden, find things and swap them with silly neighbors. In English and Spanish.">
+<link rel="icon" href="art/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+15&display=swap">
+<link rel="stylesheet" href="style.css?v=9">
+</head>
+<body>
+<div id="game">
+  <header id="bar">
+    <span id="place"></span>
+    <button id="hero" type="button" hidden></button>
+    <button id="map" type="button"></button>
+    <button id="book" type="button"></button>
+    <button id="lang" type="button"></button>
+    <button id="mute" type="button"></button>
+    <button id="pause" type="button"></button>
+  </header>
+  <div id="stage">
+    <canvas id="screen" width="384" height="216"></canvas>
+    <div id="compass" hidden><canvas id="dial" width="40" height="40"></canvas><span id="way"></span><button id="stopway" type="button">✕</button></div>
+    <button id="hop" type="button"></button>
+    <div id="title" class="cover" hidden></div>
+    <div id="menu" class="cover" hidden></div>
+    <section id="talk" aria-live="polite" hidden></section>
+  </div>
+  <div id="pockets"></div>
+  <section id="notes" hidden></section>
+</div>
+<script src="js/atlas.js?v=9"></script>
+<script src="js/story.js?v=9"></script>
+<script src="js/story2.js?v=9"></script>
+<script src="js/sound.js?v=9"></script>
+<script src="js/game.js?v=9"></script>
+</body>
+</html>

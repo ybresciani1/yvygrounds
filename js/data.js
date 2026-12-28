@@ -495,6 +495,8 @@ window.YVY = {
     { title: "Rabbit & Frog: Gardenbound", type: "garden", date: "2026-10-18", featured: true, badge: "still updating ✨",
       url: "https://gardenbound.vercel.app/", thumb: "images/games/rabbit-and-frog.webp",
       blurb: "A watercolor garden adventure all about seeds: how they pop, travel and get saved for next year. Play in English or Español!" },
+    { title: "Suny's Garden Swap", type: ["garden", "story"], date: "2026-12-27", play: "arcade/garden-swap/", thumb: "images/games/garden-swap.png",
+      blurb: "Help Suny the sunflower seed grow a giant flower! Hunt for treasures, swap them with silly neighbors, and team up with friends who each have their own power. Two chapters, in English or Español!" },
     { title: "Tomato Tussle", type: ["garden", "silly"], date: "2026-10-18", play: "arcade/tomato-tussle/", icon: "tomato",
       blurb: "Squirrels, crows and raccoons are raiding the garden. Splat them with tomatoes, but don't splat Riot or Beyonce!" },
     { title: "Master Composter Quest", type: "garden", date: "2026-10-07",
