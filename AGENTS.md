@@ -101,4 +101,4 @@ Only when Yvy asks, in this order:
 2. **Site**: push `main` of `ybresciani1/yvygrounds`. GitHub Pages publishes it. Check what else is waiting first (`git log origin/main..main`), because every unpushed commit goes live too.
 
 - `_config.yml` lists what stays off the live site. Notes named `README.md` are excluded in every folder.
-- `yvygrounds.com` is the main address. `ybresciani.com` redirects to it through a separate one-page Pages site, `ybresciani1/ybresciani-redirect`. DNS records and connection status are in `OPEN_ITEMS.md`.
+- `yvygrounds.com` is the main address. `ybresciani.com` **isn't connected yet**; once it is, it will redirect there through a separate one-page Pages site that's already set up, `ybresciani1/ybresciani-redirect`. DNS records and connection status are in `OPEN_ITEMS.md`.
