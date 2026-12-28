@@ -69,4 +69,6 @@ SOCIETY_PASSCODE=some-test-passcode
 ADMIN_PASSWORD=some-test-admin-password
 ```
 
-The site switches to the local API automatically when opened from `http://localhost:8080`.
+On localhost the site uses this local API automatically. `npm run dev` accepts the site on `http://localhost:8080`.
+The `society-api-local` setup in `.claude/launch.json` only accepts port 8093 (`yvygrounds-3`) and keeps its data in
+`.wrangler/state`, the same place `npm run migrate:local` sets up.
