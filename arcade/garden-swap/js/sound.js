@@ -17,16 +17,20 @@ const Sound = (() => {
   let which = 1;
   const TUNE2 = [67, 0, 0, 71, 74, 0, 71, 0, 72, 0, 76, 0, 74, 72, 71, 0, 69, 0, 0, 72, 76, 0, 72, 0, 74, 0, 71, 0, 67, 0, 0, 0,
     67, 0, 0, 71, 74, 0, 79, 0, 78, 0, 76, 0, 74, 0, 72, 0, 71, 0, 72, 74, 76, 74, 72, 71, 69, 0, 66, 0, 67, 0, 0, 0];
+  // (chapter 3: tiptoeing through the mushrooms)
+  const TUNE3 = [69, 0, 72, 0, 76, 0, 0, 75, 76, 0, 72, 0, 69, 0, 0, 0, 67, 0, 71, 0, 74, 0, 0, 73, 74, 0, 71, 0, 67, 0, 0, 0,
+    65, 0, 69, 0, 72, 0, 76, 0, 74, 0, 72, 0, 69, 0, 72, 0, 71, 0, 0, 68, 71, 0, 76, 0, 69, 0, 0, 72, 69, 0, 0, 0];
+  const BASS3 = [45, 45, 43, 43, 41, 41, 40, 45];
   const BASS2 = [43, 48, 45, 43, 43, 50, 48, 43];
   const TUNE = [72, 0, 76, 0, 79, 0, 76, 0, 77, 0, 81, 79, 77, 0, 74, 0, 76, 0, 79, 0, 84, 0, 79, 0, 81, 79, 77, 76, 74, 0, 0, 0,
     72, 0, 76, 0, 79, 0, 76, 0, 77, 0, 81, 79, 77, 0, 81, 0, 79, 0, 84, 83, 81, 79, 77, 74, 72, 0, 76, 0, 72, 0, 0, 0];
   const BASS = [48, 53, 48, 55, 48, 53, 55, 48];
   function play() {
     while (at < ac.currentTime + 0.4) {
-      const n = (which === 2 ? TUNE2 : TUNE)[step % 64], root = (which === 2 ? BASS2 : BASS)[Math.floor((step % 64) / 8)];
+      const n = [TUNE, TUNE2, TUNE3][which - 1][step % 64], root = [BASS, BASS2, BASS3][which - 1][Math.floor((step % 64) / 8)];
       if (n) tone(n, at, 0.24, { type: 'triangle', vol: 0.06 });
       if (step % 4 === 0) tone(root, at, 0.3, { type: 'triangle', vol: 0.08 });
-      if (step % 4 === 2) { tone(root + 12, at, 0.1, { type: 'triangle', vol: 0.035 }); tone(root + 16, at, 0.1, { type: 'triangle', vol: 0.03 }); }
+      if (step % 4 === 2) { tone(root + 12, at, 0.1, { type: 'triangle', vol: 0.035 }); tone(root + (which === 3 && step % 64 < 16 || which === 3 && step % 64 > 55 ? 15 : 16), at, 0.1, { type: 'triangle', vol: 0.03 }); }
       step++;
       at += 0.2;
     }

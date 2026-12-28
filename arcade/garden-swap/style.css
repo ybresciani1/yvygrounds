@@ -21,7 +21,7 @@ button:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
 span.item { background: #8b5b34; box-shadow: inset 3px 3px 0 #744a28; }
 canvas.pic { image-rendering: pixelated; display: block; }
 #pockets p { margin: 0 6px; color: var(--paper); font-size: 16px; white-space: nowrap; }
-.cover { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; padding: 3%; overflow: auto; }
+.cover { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: safe center; gap: 12px; text-align: center; padding: 3%; overflow: auto; }
 .row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
 #title { justify-content: space-between; }
 #title h1 { margin: 0 0 8px; font: 400 clamp(34.7px, 8.68vw, 94.2px)/1 var(--pixel); color: var(--sun); text-shadow: 0 3px 0 var(--ink), 3px 0 0 var(--ink), -3px 0 0 var(--ink), 0 -3px 0 var(--ink), 3px 3px 0 var(--ink), -3px 3px 0 var(--ink), 3px -3px 0 var(--ink), -3px -3px 0 var(--ink), 0 7px 0 var(--ink); }
@@ -86,7 +86,7 @@ canvas.pic { image-rendering: pixelated; display: block; }
   #bar { gap: 4px; padding: 0 4px; } #bar button { min-width: 34px; padding: 0 3px 3px; } #place { font-size: 21px; }
   body { font-size: 16px; }
   #talk { border-width: 22px; border-image-width: 30px; gap: 6px 10px; padding: 4px; }
-  #talk .card { width: 84px; } #talk .face { width: 70px; height: 70px; outline-width: 3px; border-width: 3px; } #talk .who { font-size: 18px; }
+  #talk .card { width: 84px; } #talk .face { width: 70px; height: 70px; outline-width: 3px; border-width: 3px; } #talk .who { font-size: 16px; padding: 4px 1px; }
   #talk .says { font-size: 17px; min-height: 4.2em; }
 }
 /* (on a phone held upright the talking box goes under the picture, where there's room) */

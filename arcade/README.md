@@ -31,7 +31,7 @@ by itself that day, so it can be built and pushed early. Anyone with the direct 
 ## Suny's Garden Swap (`garden-swap/`)
 
 A longer pixel adventure with its own look, so it doesn't use `arcade.css`, `scores.js` or `fullscreen.js`, and has no high
-scores. Its words, swaps, facts and maps are in `js/story.js` and `js/story2.js` (chapter 2). The pictures in `art/` and
+scores. Its words, swaps, facts and maps are in `js/story.js`, `js/story2.js` (chapter 2) and `js/story3.js` (chapter 3). The pictures in `art/` and
 `js/atlas.js` are generated in the game's own project (`Garden-Swap`, not in this repo), so make changes there and copy
 `index.html`, `style.css`, `js/` and `art/` over. It keeps its own `?v=` number in its `index.html`.
 
