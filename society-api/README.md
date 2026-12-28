@@ -27,6 +27,9 @@ page, photos stored in KV under `hall/`).
 | `SOCIETY_PASSCODE` | What members type on the submit form. Share it in person; change it any time. |
 | `ADMIN_PASSWORD` | What Yvy types on `society-admin.html`. Use a long one. 8 wrong tries locks it for 15 minutes. |
 
+20 wrong Society passcodes from one address in 15 minutes also means a 15 minute break (higher, because a
+whole school can share one address). Dates sent to the API have to be real days that have already happened.
+
 ## First deploy
 
 ```bash

@@ -69,14 +69,26 @@
     </article>`;
   }
 
-  // Fetch members' posts of one kind, trying twice (a blip shouldn't hide them). null = didn't load.
-  async function feed(kind) {
+  // Fetch all of members' posts of one kind, 50 at a time, trying each batch twice (a blip shouldn't hide
+  // them). null = didn't load; .partial = the newest ones loaded but some older ones didn't.
+  const FEED_BATCH = 50;
+  async function feedBatch(kind, offset) {
     for (let attempt = 0; attempt < 2; attempt++) {
-      try { return (await api(`/api/feed?kind=${kind}&limit=30`)).posts || []; } catch (e) {
+      try { return (await api(`/api/feed?kind=${kind}&limit=${FEED_BATCH}&offset=${offset}`)).posts || []; } catch (e) {
         if (attempt === 0) await new Promise((r) => setTimeout(r, 1500));
       }
     }
     return null;
+  }
+  async function feed(kind) {
+    const all = new Map(); // by id, in case a new post shifts the batches along
+    for (let offset = 0; ; offset += FEED_BATCH) {
+      const posts = await feedBatch(kind, offset);
+      if (!posts) return all.size ? Object.assign([...all.values()], { partial: true }) : null;
+      const before = all.size;
+      posts.forEach((p) => all.set(p.id, p));
+      if (posts.length < FEED_BATCH || all.size === before) return [...all.values()];
+    }
   }
 
   // The "book" the Journal and Compost tabs share: cards newest first, 6 a page,
@@ -123,11 +135,12 @@
       return;
     }
     renderBook(panel, items, { what: "journal", retryTab: "journal",
-      missing: posts ? "" : "📓 The written journal entries didn't load." });
+      missing: !posts ? "📓 The written journal entries didn't load." : posts.partial ? "📓 Some older entries didn't load." : "" });
   }
 
   async function showProjects(panel) {
-    const [projects, { posts }] = await Promise.all([getProjects(), api("/api/feed?kind=project&limit=50")]);
+    const [projects, posts] = await Promise.all([getProjects(), feed("project")]);
+    if (!posts) throw new Error("Project updates didn't load.");
     if (!projects.length) {
       panel.innerHTML = '<p class="society-empty">No projects yet. Yvy will add them soon 🛠️</p>';
       return;
@@ -200,7 +213,7 @@
       return;
     }
     renderBook(book, items, { what: "compost", retryTab: "compost",
-      missing: posts ? "" : "🪱 Members' compost posts didn't load." });
+      missing: !posts ? "🪱 Members' compost posts didn't load." : posts.partial ? "🪱 Some older posts didn't load." : "" });
   }
 
   // Line chart: one line per pile, hot-zone band, crosshair tooltip (mouse + keyboard)
@@ -309,6 +322,8 @@
     Object.entries(STATIC).forEach(([tab, sel]) => { const el = $(sel); if (el) el.hidden = tab !== name; });
     panel.hidden = isStatic;
     $(".society-cta", root).hidden = isStatic;
+    // If the garden log didn't load earlier, opening the map asks for it again
+    if (name === "map" && window.YvySociety && !window.YvySociety.canReport()) window.YvySociety.retryLog();
     if (isStatic) return;
     // Each load draws into its own fresh box. If another tab is opened before this one finishes,
     // this box is no longer on the page, so a slow load can't overwrite the tab you picked.
@@ -442,10 +457,17 @@
     logKinds.concat(todoKind).forEach((l) => { l.hidden = true; });
     let canReport = false;
     // One /api/garden request for this form and the map (js/garden-map.js asks window.YvyGardenLog too).
-    // fresh asks the API again (after a report); otherwise the last answer is shared.
+    // fresh asks the API again (after a report); otherwise the last answer is shared. A failed one isn't kept,
+    // so the next ask tries again.
     let gardenLog = null;
-    window.YvyGardenLog = (fresh) => (!fresh && gardenLog) || (gardenLog = api("/api/garden"));
-    const loadGarden = (fresh) => window.YvyGardenLog(fresh).then((g) => {
+    window.YvyGardenLog = (fresh) => {
+      if (!fresh && gardenLog) return gardenLog;
+      const ask = api("/api/garden").then((g) => { useGarden(g); return g; });
+      gardenLog = ask;
+      ask.catch(() => { if (gardenLog === ask) gardenLog = null; });
+      return ask;
+    };
+    const useGarden = (g) => {
       logKinds.forEach((l) => { l.hidden = false; });
       canReport = Array.isArray(g.pending);
       todoKind.hidden = !canReport;
@@ -455,8 +477,18 @@
         pending: new Set((g.pending || []).map((d) => `${d.bed}:${d.item}`)),
       };
       showTodoList();
-    }).catch(() => { /* not deployed yet */ });
-    loadGarden();
+    };
+    // Ask, then redraw the map with the answer (if it's been built)
+    const loadGarden = (fresh) => window.YvyGardenLog(fresh)
+      .then(() => { if (window.YvyGarden && window.YvyGarden.reload) window.YvyGarden.reload(); return true; })
+      .catch(() => false);
+    // A blip on the first load shouldn't hide "I did some!" for the whole visit, so try a few more times
+    (async () => {
+      for (const wait of [0, 2000, 8000, 30000]) {
+        if (wait) await new Promise((r) => setTimeout(r, wait));
+        if (canReport || await loadGarden()) return;
+      }
+    })();
 
     const syncKind = async () => {
       const kind = form.elements.kind.value;
@@ -465,6 +497,11 @@
       $("#sfTempRow").hidden = kind !== "temp";
       $("#sfFeedRow").hidden = kind !== "feed";
       $("#sfTodoRow").hidden = kind !== "todo";
+      // Only the fields on screen are required (a hidden required field would block the form), and no future dates
+      [["temp", "logged_on"], ["temp", "temp_f"], ["feed", "fed_on"], ["todo", "done_on"]].forEach(([k, name]) => {
+        form.elements[name].required = kind === k;
+        if (name !== "temp_f") form.elements[name].max = today();
+      });
       if (kind === "todo" && !form.elements.done_on.value) form.elements.done_on.value = today();
       // Spots with only chores (the chicken run) need js/garden-map.js, which loads after this file: rebuild the list now
       if (kind === "todo") showTodoSpots();
@@ -486,6 +523,7 @@
       status.textContent = "";
       status.className = "sf-status";
       box.hidden = false;
+      if (!canReport) loadGarden();
       syncKind();
       $("#sfClose").focus();
     };
@@ -493,6 +531,7 @@
     // The garden map's "I did one!" button opens the form at that garden and spot (js/garden-map.js)
     window.YvySociety = {
       canReport: () => canReport,
+      retryLog: () => loadGarden(),
       reportFeed() {
         form.querySelector("[name=kind][value=feed]").checked = true;
         open();
@@ -575,8 +614,7 @@
           form.elements.other.value = "";
           form.elements.other.hidden = true;
           $("#sfOtherOn").checked = false;
-          loadGarden(true); // the ones just sent now show "waiting for Yvy"
-          if (window.YvyGarden && window.YvyGarden.reload) window.YvyGarden.reload(); // and get a ? on the map (same request)
+          loadGarden(true); // the ones just sent now show "waiting for Yvy", and get a ? on the map
         }
       } catch (err) {
         status.textContent = err.message;

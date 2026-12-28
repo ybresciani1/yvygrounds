@@ -262,6 +262,12 @@
     SFX.end();
     dragging = false;
     setState("over");
+    // High scores (arcade/scores.js): after the results panel has had a moment
+    if (score > 0 && window.YvyScores) {
+      setTimeout(() => {
+        if (state === "over") YvyScores.show({ game: "egg-catch", score, onPlayAgain: startGame, onClose: () => canvas.focus({ preventScroll: true }) });
+      }, 1400);
+    }
   }
 
   const progress = () => Math.min(1, elapsed / 120000);
@@ -729,7 +735,9 @@
   }
   function resume() { setState("play"); }
 
+  const scoresOpen = () => Boolean(window.YvyScores && YvyScores.isOpen());
   function primary() {
+    if (scoresOpen()) return;
     if (state === "title") startGame();
     else if (state === "over" && stateT > 900) startGame();
     else if (state === "paused") resume();
@@ -759,6 +767,7 @@
   canvas.addEventListener("pointercancel", () => { dragging = false; });
 
   window.addEventListener("keydown", (e) => {
+    if (scoresOpen()) return; // typing initials
     if (e.ctrlKey || e.metaKey || e.altKey || e.key === "Tab" || e.key === "Shift") return;
     if (e.target.tagName === "BUTTON" && (e.key === " " || e.key === "Enter")) return; // let buttons work
     const key = e.key.toLowerCase();

@@ -49,7 +49,8 @@ Live now at **http://yvygrounds.com/** (HTTPS certificate provisioning is pendin
 - [x] "Behind the Game" devlogs for every game (`js/data.js` → `devlogs`). Rewrite the "What I learned" lines in your own words when you get a chance.
 - [ ] Update the "Currently…" away message now and then (`js/data.js` → `currently`), especially the "playing" line.
 - [ ] Add Gardenbound graduates (and photos, with a parent's OK) on the admin page → 🏅 Hall of Fame.
-- [ ] When Egg Catch (or any new arcade game) gets a leaderboard: add it to `GAMES` in `society-api/src/index.js`, to `arcadeScores` in `js/data.js`, and call `YvyScores.show(...)` at the end of a round.
+- [x] Egg Catch leaderboard (December 27, 2026). **Deploy the API before pushing the site**, or its High Scores tab says "Scores are napping".
+- [ ] When a new arcade game gets a leaderboard: add it to `GAMES` in `society-api/src/index.js`, to `arcadeScores` in `js/data.js`, and call `YvyScores.show(...)` at the end of a round.
 
 ## 3. Double-checks
 

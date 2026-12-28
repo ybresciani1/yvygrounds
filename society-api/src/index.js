@@ -2,7 +2,7 @@
  * YvyGrounds Garden Society API (Cloudflare Worker + D1 database + KV photo storage)
  *
  * Public:
- *   GET  /api/feed?kind=journal|project|compost[&project=ID][&limit=N]   approved posts only
+ *   GET  /api/feed?kind=journal|project|compost[&project=ID][&limit=N][&offset=N]   approved posts only, newest first
  *   GET  /api/projects                                                     active + done projects
  *   GET  /api/compost                                                      compost temperature log (approved)
  *   GET  /api/photo/<key>                                                  photo of an approved post
@@ -55,6 +55,9 @@ const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const LIMITS = { author: 40, title: 120, body: 4000, name: 80, emoji: 8, description: 400, pile: 40, moisture: 40, notes: 600, other: 120 };
 const AUTH_WINDOW_MS = 15 * 60 * 1000;
 const AUTH_MAX_FAILURES = 8;
+// Wrong Society passcodes per address before a 15 minute break. Higher than the admin's, since a whole
+// school can share one address.
+const PASSCODE_MAX_FAILURES = 20;
 // Guestbook: anyone can sign, so keep spam down
 const GB_LIMITS = { name: 40, role: 40, message: 600 };
 const GB_AVATARS = ["chicken", "flower", "heart", "sprout", "tomato", "silly", "bowl", "mystery"];
@@ -66,6 +69,7 @@ const STATUSES = ["pending", "approved", "rejected"];
 const GAMES = {
   "tomato-tussle": { order: "high", min: 1, max: 20000 },
   "bowl-brawl": { order: "low", min: 90, max: 3000 },
+  "egg-catch": { order: "high", min: 1, max: 100000 },
   "street-fluffers": { order: "high", min: 1, max: 100000 },
   "pancake-catch": { order: "high", min: 1, max: 100000 },
   "handstand-hero": { order: "high", min: 1, max: 100000 },
@@ -230,6 +234,24 @@ async function requireAdmin(request, env) {
   }
 }
 
+// The Society passcode. Each try is counted as a miss before it's checked (in one statement, so lots of
+// guesses sent at once can't slip past the limit), then taken back off if it was right.
+async function requirePasscode(request, env, given) {
+  const who = `society:${request.headers.get("CF-Connecting-IP") || "local"}`;
+  const at = Date.now();
+  const since = at - AUTH_WINDOW_MS;
+  const { meta } = await env.DB.prepare(
+    "INSERT INTO auth_failures (ip, at) SELECT ?1, ?2 WHERE (SELECT COUNT(*) FROM auth_failures WHERE ip = ?1 AND at > ?3) < ?4"
+  ).bind(who, at, since, PASSCODE_MAX_FAILURES).run();
+  if (!meta.changes) throw new HttpError(429, "Too many wrong passcodes. Try again in 15 minutes.");
+  if (await sameSecret(given, env.SOCIETY_PASSCODE)) {
+    await env.DB.prepare("DELETE FROM auth_failures WHERE rowid = ?").bind(meta.last_row_id).run();
+    return;
+  }
+  await env.DB.prepare("DELETE FROM auth_failures WHERE at < ?").bind(since).run();
+  throw new HttpError(403, "That passcode isn't right. Ask Yvy for the Garden Society passcode.");
+}
+
 // Only accept real JPEG / PNG / WebP files (checked by their first bytes, not the name)
 function imageType(bytes) {
   const b = new Uint8Array(bytes.slice(0, 12));
@@ -261,11 +283,12 @@ function publicPost(row) {
 async function getFeed(url, env) {
   const kind = url.searchParams.get("kind");
   if (!KINDS.includes(kind)) throw new HttpError(400, "Unknown kind.");
-  const limit = Math.min(50, Math.max(1, Number(url.searchParams.get("limit")) || 20));
+  const limit = Math.min(50, Math.max(1, Math.floor(Number(url.searchParams.get("limit"))) || 20));
+  const offset = Math.min(100000, Math.max(0, Math.floor(Number(url.searchParams.get("offset"))) || 0));
   const project = url.searchParams.get("project");
   const stmt = project
-    ? env.DB.prepare("SELECT * FROM posts WHERE status = 'approved' AND kind = ? AND project_id = ? ORDER BY created_at DESC LIMIT ?").bind(kind, project, limit)
-    : env.DB.prepare("SELECT * FROM posts WHERE status = 'approved' AND kind = ? ORDER BY created_at DESC LIMIT ?").bind(kind, limit);
+    ? env.DB.prepare("SELECT * FROM posts WHERE status = 'approved' AND kind = ? AND project_id = ? ORDER BY created_at DESC, id LIMIT ? OFFSET ?").bind(kind, project, limit, offset)
+    : env.DB.prepare("SELECT * FROM posts WHERE status = 'approved' AND kind = ? ORDER BY created_at DESC, id LIMIT ? OFFSET ?").bind(kind, limit, offset);
   const { results } = await stmt.all();
   return json({ posts: results.map((r) => publicPost(r)) });
 }
@@ -307,9 +330,7 @@ async function getPhoto(env, key, isAdmin) {
 async function submit(request, env) {
   let form;
   try { form = await request.formData(); } catch { throw new HttpError(400, "Please send the form again."); }
-  if (!(await sameSecret(clean(form.get("passcode"), 100), env.SOCIETY_PASSCODE))) {
-    throw new HttpError(403, "That passcode isn't right. Ask Yvy for the Garden Society passcode.");
-  }
+  await requirePasscode(request, env, clean(form.get("passcode"), 100));
   const kind = clean(form.get("kind"), 20);
   if (LOG_KINDS.includes(kind)) return submitLog(form, kind, env);
   if (!KINDS.includes(kind)) throw new HttpError(400, "Pick journal, project or compost.");
@@ -410,13 +431,15 @@ async function addScore(request, env) {
 
   const who = await visitorHash(request, "scores");
   const hourAgo = Date.now() - 60 * 60 * 1000;
-  const { n } = await env.DB.prepare("SELECT COUNT(*) AS n FROM score_hits WHERE who = ? AND at > ?").bind(who, hourAgo).first();
-  if (n >= SCORES_PER_HOUR) throw new HttpError(429, "Whoa, lots of high scores! Try again in a bit.");
+  // Checked and counted in one statement, so scores sent all at once can't slip past the limit
+  const { meta } = await env.DB.prepare(
+    "INSERT INTO score_hits (who, at) SELECT ?1, ?2 WHERE (SELECT COUNT(*) FROM score_hits WHERE who = ?1 AND at > ?3) < ?4"
+  ).bind(who, Date.now(), hourAgo, SCORES_PER_HOUR).run();
+  if (!meta.changes) throw new HttpError(429, "Whoa, lots of high scores! Try again in a bit.");
 
   const id = newId();
   await env.DB.batch([
     env.DB.prepare("INSERT INTO scores (id, game, initials, score, created_at) VALUES (?, ?, ?, ?, ?)").bind(id, name, initials, score, now()),
-    env.DB.prepare("INSERT INTO score_hits (who, at) VALUES (?, ?)").bind(who, Date.now()),
     env.DB.prepare("DELETE FROM score_hits WHERE at < ?").bind(hourAgo),
   ]);
   const top = await topScores(env, name, 10);
@@ -507,11 +530,10 @@ async function adminAddHall(request, env) {
   try { form = await request.formData(); } catch { throw new HttpError(400, "Please send the form again."); }
   const name = clean(form.get("name"), 40);
   const grade = clean(form.get("grade"), 4).toUpperCase();
-  const finishedOn = clean(form.get("finished_on"), 10);
+  const finishedOn = clean(form.get("finished_on"), 10) && checkDate(form.get("finished_on"));
   const caption = clean(form.get("caption"), 200);
   if (!name) throw new HttpError(400, "Add the student's first name and last initial.");
   if (!GRADES.includes(grade)) throw new HttpError(400, "Pick a grade.");
-  if (finishedOn && !/^\d{4}-\d{2}-\d{2}$/.test(finishedOn)) throw new HttpError(400, "Pick a date.");
 
   const id = newId();
   let key = "";
@@ -665,15 +687,13 @@ async function adminUpdateProject(request, env, id) {
 
 async function adminAddCompost(request, env) {
   const data = await readJson(request);
-  const loggedOn = clean(data.logged_on, 10);
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(loggedOn)) throw new HttpError(400, "Pick a date.");
-  const temp = Number(data.temp_f);
-  if (!Number.isFinite(temp) || temp < 0 || temp > 200) throw new HttpError(400, "Temperature should be between 0 and 200 °F.");
+  const loggedOn = checkDate(data.logged_on);
+  const temp = checkTemp(data.temp_f);
   const id = newId();
   await env.DB.prepare(
     "INSERT INTO compost_logs (id, logged_on, pile, temp_f, turned, moisture, notes, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)"
   ).bind(
-    id, loggedOn, clean(data.pile, LIMITS.pile) || "Main pile", Math.round(temp * 10) / 10,
+    id, loggedOn, clean(data.pile, LIMITS.pile) || "Main pile", temp,
     data.turned ? 1 : 0, clean(data.moisture, LIMITS.moisture), clean(data.notes, LIMITS.notes), now()
   ).run();
   return json({ ok: true, id }, 201);
@@ -686,12 +706,17 @@ async function adminDeleteCompost(env, id) {
 
 /* ---------- Garden map: feedings, crossed-off to-dos, compost temps from members ---------- */
 
+// A real calendar day that has already happened. (A chore marked done in 2062 would never come due again.)
 function checkDate(value) {
   const d = clean(value, 10);
-  if (!DATE.test(d)) throw new HttpError(400, "Pick a date.");
+  const day = new Date(`${d}T12:00:00Z`);
+  if (!DATE.test(d) || Number.isNaN(+day) || day.toISOString().slice(0, 10) !== d) throw new HttpError(400, "Pick a date.");
+  if (d > gardenToday()) throw new HttpError(400, "That date hasn't happened yet. Double-check it!");
+  if (d < "2020-01-01") throw new HttpError(400, "That date is too long ago. Double-check the year!");
   return d;
 }
 function checkTemp(value) {
+  if (!clean(value, 10)) throw new HttpError(400, "Add the temperature."); // Number("") is 0, which would pass
   const temp = Number(value);
   if (!Number.isFinite(temp) || temp < 0 || temp > 200) throw new HttpError(400, "Temperature should be between 0 and 200 °F.");
   return Math.round(temp * 10) / 10;

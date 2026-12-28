@@ -1,5 +1,7 @@
 .claude/settings.local.json
 Thumbs.db
+# Cloudflare CLI cache (includes your approximate location)
+.wrangler/
 .DS_Store
 # Unblurred photos waiting on a parent OK (local only, never commit)
 images/club/originals/

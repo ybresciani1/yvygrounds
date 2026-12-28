@@ -19,6 +19,8 @@
   let reviewStatus = "pending";
   let gbStatus = "pending";
   const blobUrls = [];
+  // Everything logged here already happened, so the date pickers stop at today
+  const noFuture = (input) => { input.max = new Date().toLocaleDateString("en-CA"); };
 
   const fmt = (iso) => new Date(iso.length === 10 ? iso + "T12:00:00" : iso)
     .toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
@@ -201,6 +203,7 @@
   /* ---------- Compost log ---------- */
   async function loadReadings() {
     const form = $("#admNewReading");
+    noFuture(form.elements.logged_on);
     if (!form.elements.logged_on.value) form.elements.logged_on.value = new Date().toLocaleDateString("en-CA");
     const box = $("#admReadings");
     try {
@@ -278,6 +281,7 @@
 
   async function loadGarden() {
     const form = $("#admNewFeed");
+    noFuture(form.elements.fed_on);
     if (!form.elements.fed_on.value) form.elements.fed_on.value = new Date().toLocaleDateString("en-CA");
     const box = $("#admBeds");
     box.innerHTML = '<p class="society-empty">Loading…</p>';
@@ -464,6 +468,7 @@
   }
 
   async function loadHall() {
+    noFuture($("#admNewHall").elements.finished_on);
     const box = $("#admHall");
     try {
       const res = await fetch(`${API}/api/hall`);

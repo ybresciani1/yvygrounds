@@ -1,0 +1,42 @@
+<!doctype html>
+<!-- The picture that shows when someone shares a link to the site (images/share.jpg, 1200×630).
+     No photos in it on purpose. How to make it again: python tools/share-card/render.py -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>YvyGrounds share picture</title>
+  <link rel="stylesheet" href="../../css/fonts.css">
+  <link rel="stylesheet" href="../../css/style.css">
+  <style>
+    html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+    .wall { position: absolute; inset: -60px -40px; display: grid; grid-template-columns: repeat(9, 132px); gap: 20px 12px; justify-content: center; }
+    .wall div { height: 168px; border-radius: 50%; background: rgba(255,255,255,.38); border: 5px solid rgba(255,255,255,.75); display: grid; place-items: center; box-sizing: border-box; }
+    .wall div:nth-child(9n+2), .wall div:nth-child(9n+4), .wall div:nth-child(9n+6), .wall div:nth-child(9n+8) { transform: translateY(70px); }
+    .wall svg { opacity: .8; }
+    .card { position: absolute; left: 110px; right: 110px; top: 105px; height: 420px; background: #fff; border: 7px solid var(--ink); border-radius: 44px; box-shadow: 12px 14px 0 var(--ink); text-align: center; }
+    .card .logo { margin: 74px 0 0; font: 400 150px/1 "Chewy", cursive; letter-spacing: 3px; white-space: nowrap; }
+    .card p { margin: 34px 0 0; font: 600 38px "Fredoka", sans-serif; color: var(--ink); }
+    .buddy { position: absolute; top: 452px; filter: drop-shadow(5px 0 0 var(--ink)) drop-shadow(-5px 0 0 var(--ink)) drop-shadow(0 5px 0 var(--ink)) drop-shadow(0 -5px 0 var(--ink)); }
+  </style>
+</head>
+<body>
+  <div class="wall" id="wall"></div>
+  <div class="card">
+    <h1 class="logo" id="logo"></h1>
+    <p>Games, Gardens &amp; Goofs by Yvy</p>
+  </div>
+  <div class="buddy" id="left" style="left: 52px"></div>
+  <div class="buddy" id="right" style="right: 62px"></div>
+  <script src="../../js/pixels.js"></script>
+  <script>
+    const px = window.Pixel.svg;
+    const art = ["flower", "tomato", "sprout", "heart", "chicken"];
+    document.getElementById("wall").innerHTML = Array.from({ length: 45 }, (_, i) => `<div>${px(art[(i * 2 + Math.floor(i / 9)) % art.length], 4)}</div>`).join("");
+    const colors = ["#ff8cc6", "#ffb0d9", "#ff8cc6", "#c9b8f2", "#b39af0", "#d4c6f7", "#a98fe6", "#c9b8f2", "#b39af0", "#d4c6f7"];
+    const rot = [-8, 5, -4, 6, -5, 3, -6, 4, -3, 7], lift = [0, -6, 4, -2, 5, -5, 2, -4, 6, 0];
+    document.getElementById("logo").innerHTML = [..."YvyGrounds"].map((ch, i) => `<span class="ltr" style="--c:${colors[i]};--r:${rot[i]}deg;--y:${lift[i]}px">${ch}</span>`).join("");
+    document.getElementById("left").innerHTML = px("chicken", 11);
+    document.getElementById("right").innerHTML = px("flower", 13);
+  </script>
+</body>
+</html>

@@ -75,6 +75,7 @@ window.YVY = {
     { game: "tomato-tussle", title: "Tomato Tussle", unit: "pts" },
     { game: "bowl-brawl", title: "Bowl Brawl", low: true, unit: "s" },
     { game: "street-fluffers", title: "Street Fluffers", unit: "pts" },
+    { game: "egg-catch", title: "Egg Catch", unit: "pts" },
     { game: "pancake-catch", title: "Pancake Catch", unit: "pts" },   // its tab waits for the game's release date
     { game: "handstand-hero", title: "Handstand Hero", unit: "pts" },
     { game: "kibble-rush", title: "Kibble Rush", unit: "pts" },

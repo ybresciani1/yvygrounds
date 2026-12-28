@@ -145,6 +145,12 @@
   }
 
   /* ---------- Background photo wall ---------- */
+  // How many frames it takes to cover the window
+  const wallGrid = () => ({
+    cols: Math.ceil((window.innerWidth + 80) / 130) + 1,
+    rows: Math.ceil((window.innerHeight + 80) / 166) + 1,
+  });
+  let wallSize = { cols: 0, rows: 0 };
   function buildPhotoWall() {
     const wall = $("#photoWall");
     // Frames rotate through albums so chickens and pets always keep some spots:
@@ -170,8 +176,7 @@
     const emojiShare = Math.min(1, Math.max(0, Number(D.wallEmojiShare ?? 0.3)));
     const isBreather = (i) => ((Math.imul(i + 1, 2654435761) >>> 16) % 100) < emojiShare * 100;
 
-    const cols = Math.ceil((window.innerWidth + 80) / 130) + 1;
-    const rows = Math.ceil((window.innerHeight + 80) / 166) + 1;
+    const { cols, rows } = (wallSize = wallGrid());
     wall.style.gridTemplateColumns = `repeat(${cols}, 116px)`;
     let html = "";
     for (let i = 0; i < cols * rows; i++) {
@@ -1201,6 +1206,35 @@
     });
   }
 
+  /* ---------- Keep the keyboard inside an open pop-up ---------- */
+  // Every pop-up is a .lightbox. While one is open, Tab goes around inside it instead of wandering
+  // off to the page behind. (js/portfolio.js and js/society.js pop-ups too.)
+  function keepFocusInPopups() {
+    const openBoxes = () => [...document.querySelectorAll(".lightbox:not([hidden])")];
+    const stops = (box) => [...box.querySelectorAll("a[href], button, input, select, textarea, summary, iframe, [tabindex]")]
+      .filter((el) => el.tabIndex >= 0 && !el.disabled && el.getClientRects().length);
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Tab") return;
+      const boxes = openBoxes();
+      if (!boxes.length) return;
+      const at = document.activeElement;
+      const inside = boxes.find((b) => b.contains(at));
+      const list = stops(inside || boxes[boxes.length - 1]);
+      if (!list.length) return;
+      const first = list[0], last = list[list.length - 1];
+      if (inside && at !== (e.shiftKey ? first : last)) return;
+      e.preventDefault();
+      (e.shiftKey ? last : first).focus();
+    });
+    // Focus can still land outside without a Tab here to catch (leaving the arcade game's frame)
+    document.addEventListener("focusin", (e) => {
+      const boxes = openBoxes();
+      if (!boxes.length || boxes.some((b) => b.contains(e.target))) return;
+      const first = stops(boxes[boxes.length - 1])[0];
+      if (first) first.focus();
+    });
+  }
+
   /* ---------- Meadow: plant flowers + walking chicken ---------- */
   function buildMeadow() {
     const meadow = $("#meadow");
@@ -1301,6 +1335,7 @@
   buildArcade();
   buildAgeCheck();
   buildLightbox();
+  keepFocusInPopups();
   buildMeadow();
   buildSparkles();
   pauseOffscreen();
@@ -1309,6 +1344,10 @@
   let resizeTimer;
   window.addEventListener("resize", () => {
     clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(buildPhotoWall, 200);
+    resizeTimer = setTimeout(() => {
+      // Phones "resize" whenever the address bar hides while scrolling: only rebuild if the wall no longer fits
+      const { cols, rows } = wallGrid();
+      if (cols !== wallSize.cols || rows > wallSize.rows) buildPhotoWall();
+    }, 200);
   });
 })();
