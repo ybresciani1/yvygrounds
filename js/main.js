@@ -1150,7 +1150,9 @@
     });
     $("#arcadeClose").addEventListener("click", close);
     $("#arcadePop").addEventListener("click", () => setTimeout(close, 150));
-    box.addEventListener("click", (e) => { if (e.target === e.currentTarget) close(); });
+    // A stray thumb around the game does nothing: it doesn't close the pop-up, and it doesn't take
+    // focus from the game (games pause when they lose it). Only ✕, Esc or "Full page" leave the game.
+    box.addEventListener("mousedown", (e) => { if (!e.target.closest("a, button")) e.preventDefault(); });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
     // Pressing Esc inside a game (when it isn't mid-round) asks to close the pop-up
     window.addEventListener("message", (e) => {

@@ -14,7 +14,14 @@ body {
   color: #ccc;
   font: 13px/1.5 Verdana, Tahoma, Geneva, sans-serif;
   text-align: center;
+  /* Nothing on a game page can be highlighted. A thumb that lands or slips onto the instructions
+     used to select them, and the browser then cancelled the player's press mid-game. */
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
 }
+.scores-input { user-select: text; -webkit-user-select: text; } /* typing initials still works */
 
 .arcade-back { margin: 0 0 6px; text-align: left; max-width: 720px; margin-inline: auto; }
 .arcade-back a { color: #ffa31a; font-weight: bold; }

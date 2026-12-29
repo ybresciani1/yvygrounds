@@ -1460,7 +1460,8 @@ a.badge:hover { border-style: inset; }
 }
 
 /* ---------- Arcade pop-up (Newgrounds player) ---------- */
-body.arcade-open { overflow: hidden; }
+/* While a game is open, nothing behind or around it can be highlighted by a stray press */
+body.arcade-open { overflow: hidden; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 .arcade { background: rgba(20, 16, 28, .85); }
 .arcade-card {
   width: min(760px, 100%, calc((100vh - 120px) * 4 / 3));

@@ -22,10 +22,12 @@ by itself that day, so it can be built and pushed early. Anyone with the direct 
 ## How games fit in
 
 - **Pop-up player**: the portal opens a game in an iframe. The game page adds `body.embedded` and fills the frame. Opened directly, the same page is a standalone game page.
+- **Taps around the pop-up** do nothing, so a stray thumb can't close or pause a game. Only ✕, Esc and "Full page" leave it.
 - **Esc** pauses, then posts `{ yvyArcade: "close" }` to the parent to close the pop-up.
 - **Menus** over the canvas are real `<button>`s in an `.arcade-menu` (see `bowl-brawl/`).
 - **`fullscreen.js`** adds a full-screen button next to the game's `#mute` button: real full screen where allowed. On iPhones it fills the window, and inside the pop-up it asks `main.js` to fill the window too.
 - **`scores.js`** is the shared high-score box (3-letter initials, top 10): `YvyScores.show({ game, score, better, format, onPlayAgain, onClose })`. While `YvyScores.isOpen()`, the game ignores its own keys.
+- **No highlighting**: `arcade.css` turns off text selection on the whole game page, and `style.css` does the same around the pop-up, so a stray press can't select the instructions and cancel the player's move. Only `.scores-input` can be selected.
 - Game pages still load their fonts from Google.
 
 ## Suny's Garden Swap (`garden-swap/`)
