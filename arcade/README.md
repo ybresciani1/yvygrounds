@@ -16,8 +16,9 @@ Mini games that run right on the site: plain canvas and vanilla JS, no libraries
 
 ## Release dates
 
-New games come out **one a month, on the 18th**. A game with a future `date` shows as locked ("🔒 coming Nov 18") and unlocks
-by itself that day, so it can be built and pushed early. Anyone with the direct link can still open it before then.
+New games come out **one a month, on the 18th**. A game with a future `date` is hidden from the portal, high scores
+and ticker, and shows up by itself that day, so it can be built and pushed early. Keep upcoming games a surprise: only the
+"??? Mystery Game ???" entry hints at them. Anyone with the direct link can still open it before then.
 
 ## How games fit in
 

@@ -205,12 +205,8 @@
 
   /* ---------- Ticker ---------- */
   function buildTicker() {
-    // Plus the next arcade release (games dated in the future, see OPEN_ITEMS.md) and the season's line
-    const next = D.games.filter((g) => g.play && isLocked(g)).sort((a, b) => String(a.date).localeCompare(String(b.date)))[0];
-    const extra = [
-      next ? `🕹️ Next arcade game: ${next.title}, unlocking ${unlockDay(next)}!` : "",
-      (seasonNow() || {}).ticker || "",
-    ].filter(Boolean);
+    // Plus the season's line
+    const extra = [(seasonNow() || {}).ticker || ""].filter(Boolean);
     const items = [...D.ticker, ...extra].map((t) => `<span>${esc(t)}</span>`).join("");
     $("#ticker").innerHTML = items + items; // doubled for a seamless loop
   }
@@ -275,16 +271,17 @@
     return list;
   };
   const typeKey = (g) => typesOf(g)[0];
-  // A game dated in the future stays locked until that day ("🔒 coming Nov 18"), then
-  // unlocks by itself. That way games can be built ahead and released one a month.
+  // A game dated in the future stays hidden until that day, then shows up by itself. That way
+  // games can be built ahead and released one a month, and what's next stays a surprise
+  // (the "??? Mystery Game ???" entry is the only hint).
   const todayStr = () => {
     const d = new Date();
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
   };
   const isLocked = (g) => Boolean(g.date) && String(g.date) > todayStr();
-  const unlockDay = (g) => new Date(g.date + "T00:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" });
-  const sortedGames = () => D.games.filter((g) => !isLocked(g)).sort((a, b) => String(b.date).localeCompare(String(a.date)));
-  const isNew = (g) => g.date && !isLocked(g) && (Date.now() - new Date(g.date + "T00:00:00")) / 864e5 < 45;
+  const shownGames = () => D.games.filter((g) => !isLocked(g));
+  const sortedGames = () => shownGames().sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  const isNew = (g) => g.date && (Date.now() - new Date(g.date + "T00:00:00")) / 864e5 < 45;
   // Pixel icons draw 5x, or smaller if that wouldn't fit the 70px square
   const iconScale = (name) => {
     const art = window.Pixel.ART[name];
@@ -296,7 +293,7 @@
     const name = g.icon || TYPES[typeKey(g)].icon;
     return px(name, iconScale(name));
   };
-  const playable = (g) => !isLocked(g) && Boolean(g.play || g.url);
+  const playable = (g) => Boolean(g.play || g.url);
   // PG-13 games ask "are you 13 or older?" first (see buildAgeCheck).
   const isPG13 = (g) => g.rated === "PG-13";
   const ageAttrs = (g) => (isPG13(g) ? ` data-age13="${esc(g.title)}" data-age-why="${esc(g.ratedFor || "")}"` : "");
@@ -307,7 +304,7 @@
 
   function renderGames(filter) {
     // The portal lists games in the order they're written in data.js ("Latest 5" goes by date).
-    const games = D.games.filter((g) => filter === "all" || typesOf(g).includes(filter));
+    const games = shownGames().filter((g) => filter === "all" || typesOf(g).includes(filter));
     if (!games.length) {
       $("#gameList").innerHTML = `<li class="game-empty">Nothing here yet... something is still sprouting!</li>`;
       return;
@@ -319,13 +316,12 @@
         (isNew(g) ? `<span class="tag tag-new">NEW!</span>` : "") +
         (g.badge ? `<span class="tag tag-badge">${esc(g.badge)}</span>` : "") +
         (isPG13(g) ? `<span class="tag tag-rated">PG-13</span>` : "") +
-        (isLocked(g) ? `<span class="tag tag-soon">🔒 coming ${esc(unlockDay(g))}</span>`
-          : playable(g) ? "" : `<span class="tag tag-soon">coming soon</span>`);
+        (playable(g) ? "" : `<span class="tag tag-soon">coming soon</span>`);
       const inner =
         `<span class="game-thumb ${type}">${gameIcon(g)}</span>
          <span><span class="game-title">${esc(g.title)}</span> - ${esc(g.blurb)}<br>${tags}</span>`;
       // "Behind the Game" devlog button sits next to the row link (js/portfolio.js opens it)
-      const devlog = (D.devlogs || {})[g.title] && !isLocked(g)
+      const devlog = (D.devlogs || {})[g.title]
         ? `<button type="button" class="devlog-btn" data-devlog="${esc(g.title)}">📜 Behind the Game</button>`
         : "";
       return playable(g)
@@ -335,7 +331,7 @@
   }
 
   function buildGames() {
-    const present = Object.keys(TYPES).filter((t) => D.games.some((g) => typesOf(g).includes(t)));
+    const present = Object.keys(TYPES).filter((t) => shownGames().some((g) => typesOf(g).includes(t)));
     $("#filters").innerHTML = `<button type="button" class="filter is-on" data-filter="all">All</button>` +
       (present.length > 1 ? present.map((t) => `<button type="button" class="filter" data-filter="${t}">${TYPES[t].label}</button>`).join("") : "");
     renderGames("all");
@@ -350,7 +346,7 @@
       `<li>${playable(g) ? `<a ${gameLink(g)}>${esc(g.title)}</a>` : esc(g.title)}</li>`
     ).join("");
 
-    const featured = D.games.find((g) => g.featured && !isLocked(g)) || sortedGames()[0];
+    const featured = shownGames().find((g) => g.featured) || sortedGames()[0];
     if (featured) {
       $("#tvScreen").innerHTML = featured.thumb
         ? imgTag(featured.thumb, featured.title, "🎮", featured.focus)

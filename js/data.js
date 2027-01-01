@@ -485,7 +485,7 @@ window.YVY = {
    *  thumb:    optional image, e.g. "images/games/tomato.png". "" uses a pixel icon.
    *  icon:     optional pixel icon from js/pixels.js (e.g. "tomato") when there's no thumb.
    *  date:     "YYYY-MM-DD". "Latest 5 Sprouts" lists newest first; games from the last 45 days get a NEW! tag.
-   *            A date in the future locks the game until that day: it shows "🔒 coming <date>" and unlocks by itself.
+   *            A date in the future hides the game until that day, then it shows up by itself.
    *  featured: true puts it on the Game of the Week TV (first one wins).
    *  badge:    optional extra tag, e.g. "rough draft" or "still updating ✨"
    *  rated:    "PG-13" adds a PG-13 tag and asks players to confirm they're 13 or older before playing.
@@ -517,7 +517,7 @@ window.YVY = {
       rated: "PG-13", ratedFor: "drinking and grown-up jokes",
       url: "https://mike-yvy-love-adventure.vercel.app/", thumb: "images/games/mike-yvy-love-story.jpg",
       blurb: "A retro pixel RPG about how Mike and Yvy fell in love, from a chaotic airport trip all the way to moving in." },
-    // Monthly arcade releases: a future date keeps a game locked ("coming Nov 18") until that day.
+    // Monthly arcade releases: a future date keeps a game hidden until that day (the Mystery Game below is the only hint).
     // See OPEN_ITEMS.md for the release calendar.
     { title: "Egg Catch", type: "silly", date: "2026-11-18", play: "arcade/egg-catch/", icon: "chicken",
       blurb: "Riot and Beyonce are laying eggs from the coop roof. Catch them in your basket before they crack!" },

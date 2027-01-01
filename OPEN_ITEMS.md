@@ -60,7 +60,7 @@ Live now at **https://yvygrounds.com/** (HTTPS enforced).
 ## 4. Arcade release calendar (one new mini game on the 18th of each month)
 
 Each game lives in `arcade/<game>/` and gets an entry in `js/data.js` dated its release day.
-A future date keeps it locked in the portal ("🔒 coming Nov 18") and it unlocks by itself that day,
+A future date keeps it hidden from the site, and it shows up by itself that day,
 so a game can be built and pushed early. (The files are still reachable by direct link before then.)
 
 | Release | Game | Idea |
@@ -79,4 +79,4 @@ so a game can be built and pushed early. (The files are still reachable by direc
 | Jun 18, 2027 | Paddleboard Panic | Summer endless runner on the water: stay (mostly) standing |
 | Jul 18, 2027 | Battle for the Bowl | The big one: Peaches vs. Lychee mini fighting game with a Dignity Meter |
 
-- [ ] Build each game a few days before its release date, then push (it stays locked until the 18th)
+- [ ] Build each game a few days before its release date, then push (it stays hidden until the 18th)
