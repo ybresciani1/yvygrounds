@@ -577,6 +577,26 @@ window.YVY = {
       tools: ["three.js (3D)", "JavaScript", "Vite", "Custom watercolor shader", "Web Audio sound effects", "Read-aloud (browser speech)", "Playwright", "Vercel"],
       stats: [["🛠️", "commits", "390"], ["🏝️", "islands", "18"], ["📄", "lines of code", "~98k"], ["🗣️", "languages", "EN · ES"]],
     },
+    "Suny's Garden Swap": {
+      made: "Dec 2026", status: "three chapters and counting 🌻",
+      sketch: { src: "images/devlogs/garden-swap-friends.png", caption: "The four friends you can play as: Suny, Fresita, Pepita and Widow (in all eight socks)", alt: "Pixel art of a sunflower seed, a strawberry seed, a pumpkin seed and a fluffy spider in mismatched socks, standing in a row on the grass" },
+      idea: "My garden students drew a sunflower seed dog, two more seed dogs and a fluffy spider, and they were too good to stay on paper. So they got a whole game, like those old web adventures where you trade one weird thing for another until somebody finally has what you need. Suny swaps a bottle cap, a banana peel and a very important sock around the garden to grow one giant flower, and everybody teaches a garden fact along the way, in English or Español.",
+      wrong: [
+        "I got stuck in my own game! I couldn't find Nico's acorn or what the mole needed, and “Show me” only pointed back to whoever was asking. Now it points to the missing thing and says which friend to switch to.",
+        "If you were playing as Widow, she wasn't home at her web, so nobody could swap with her, and nothing told you why.",
+        "Widow's sock floated in one spot while her legs walked away without it. Now every sock is drawn onto its own foot, all eight of them.",
+        "Widow's first legs stuck out around her face like a sunburst, and the bee needed a makeover too. Now they're both built more like the real thing (the bee is just extra chunky).",
+        "Tapping while holding an arrow key let Suny walk right through the hedges, and that could freeze the game.",
+      ],
+      learned: [
+        "If I get stuck, my students will too. A hint should say where to look, not just who's asking.",
+        "A robot that plays the whole game by itself is the best helper: after every big change it makes all the swaps, finds all 69 facts and tells on anything it can't reach.",
+        "You don't need words to have a personality. A buzz, a croak or a very slow snail note does it.",
+        "Save a joke for later: the pebble nobody wanted in chapter 1 finally gets its big moment in chapter 3.",
+      ],
+      tools: ["JavaScript (no libraries)", "HTML canvas", "Pixel art in code", "Web Audio synth music and voices", "Read-aloud (browser speech)", "A robot playtester"],
+      stats: [["📖", "chapters", "3"], ["🗺️", "places", "24"], ["🔁", "swaps", "31"], ["💡", "garden facts", "69"], ["🎶", "character voices", "24"], ["📄", "lines of code", "~2,200"], ["🗣️", "languages", "EN · ES"]],
+    },
     "Master Composter Quest": {
       made: "Apr – Oct 2026",
       idea: "What if you fell asleep in Master Composter class and woke up inside the compost? Wallace the worm guides you through seven dream levels about soil, composting and worm bins, from “Don't Compost This!” to planting seeds.",
